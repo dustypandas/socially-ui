@@ -49,6 +49,20 @@ export function IndexPage() {
 
     <br/>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <a href='#/create-event-ui'>Create event</a>
+      <span>
+        &emsp;<a href='#/edit-event-ui'>Edit event</a>
+      </span>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <a href='#/create-community-ui'>Create community</a>
+      <span>
+        &emsp;<a href='#/edit-community-ui'>Edit community</a>
+      </span>
+    </div>
+
+    <br/>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <a href='#/login-ui'>Login ui</a>
       <span>
         &emsp;<a href='#/reset-password-ui'>Reset password ui</a>
@@ -61,14 +75,6 @@ export function IndexPage() {
       </span>
     </div>
 
-    <br/>
-    <br/>
-    <br/>
-
-    <a href='#/create-community-ui'>Create community</a>
-    <a href='#/create-event-ui'>Create event</a>
-    <br/>
-    <br/>
     <br/>
     <a href='#/emails-preview-ui'>Email templates</a>
     <br/>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import IconCheckOutline from '@src/assets/icon-check-outline.svg?react';
 import type { EventViewerStatus } from '@src/common-libs/types';
 import { Overlay } from '@src/components';
@@ -53,6 +54,7 @@ export function EventOverlayActions({
   onClose,
   onAttendanceUpdate,
 }: EventOverlayActionsProps) {
+  const navigate = useNavigate();
   const [actionStatus, setActionStatus] = useState<ActionStatus>('idle');
   const isBusy = actionStatus !== 'idle';
 
@@ -105,7 +107,12 @@ export function EventOverlayActions({
                 key={label}
                 type="button"
                 className="event-overlay-actions__option"
-                onClick={onClose}
+                onClick={() => {
+                  if (label === 'Edit event') {
+                    navigate('/edit-event-ui');
+                  }
+                  onClose();
+                }}
               >
                 {label}
               </button>

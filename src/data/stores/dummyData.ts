@@ -653,7 +653,7 @@ export const events: EventBasic[] = [
     ratingCount: 34,
     community: consciousCommunity,
     description: 'A facilitated sharing circle for open conversation on psychedelic experiences and integration.',
-    openTo: 'invite-only',
+    openTo: 'inviteOnly',
     // eventInterests: ['Psychedelics'],
   },
   {
@@ -698,7 +698,7 @@ export const events: EventBasic[] = [
     ratingCount: 56,
     community: freshersCommunity,
     description: 'Guided tasting of Spanish wines with light bites — meet fellow newcomers over a glass.',
-    openTo: 'invite-only',
+    openTo: 'inviteOnly',
     // eventInterests: ['Cooking'],
   }
 ];

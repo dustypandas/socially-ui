@@ -33,5 +33,6 @@
 .community-action-buttons__create-event-btn {
   display: inline-flex;
   align-items: center;
+  text-decoration: none;
   @apply btn-purple-white;
 }

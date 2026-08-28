@@ -1,6 +1,10 @@
+import { EventOpenTo } from '../types/event';
+
 export type TimeFilter = 'today' | 'thisWeek' | 'nextWeek' | 'anytime';
 
-export type OpenToFilter = 'any' | 'public' | 'selective' | 'inviteOnly';
+export type OpenToFilter =
+| 'any'
+| EventOpenTo;
 
 export type EventsFilterParams = {
   interestQuery: string;

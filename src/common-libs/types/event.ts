@@ -15,6 +15,11 @@ export type EventLink = {
   href: string;
 };
 
+export type EventOpenTo =
+| 'public' // anyone can join
+| 'selective' // only members can join 
+| 'inviteOnly'; // only manually invited/approved members can join
+
 export type EventBasic =
 & EventLink
 & {
@@ -25,7 +30,7 @@ export type EventBasic =
   ratingCount: number;
   startTime: Date;
   // startTimeCardLabel: string;
-  openTo: 'public' | 'selective' | 'invite-only';
+  openTo: EventOpenTo;
   community: Pick<CommunityAvatar, 'name' | 'href'>;
   description: string;
 };

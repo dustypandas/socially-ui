@@ -5,7 +5,7 @@ export type InterestsPageMode = 'explore' | 'follow';
 
 const MODE_OPTIONS = [
   { value: 'explore', label: 'Explore' },
-  { value: 'follow', label: 'Follow +' },
+  { value: 'follow', label: 'Edit +' },
 ] as const satisfies { value: InterestsPageMode; label: string }[];
 
 type InterestModeSelectProps = {

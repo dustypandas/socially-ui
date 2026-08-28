@@ -40,9 +40,9 @@ export function CommunityActionButtons({
         </button>
       )}
       {isOrganiser === true && (
-        <button type="button" className="community-action-buttons__create-event-btn">
+        <a href="#/create-event-ui" className="community-action-buttons__create-event-btn">
           Create event
-        </button>
+        </a>
       )}
     </div>
   );

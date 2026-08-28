@@ -22,6 +22,7 @@ import {
 import {
   CreateCommunityPage,
   CreateEventPage,
+  EditEventPage,
   PrevCommunityPage,
   PrevEventPage,
 } from './pages-ui';
@@ -66,6 +67,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/home-profile-ui' element={<HomeProfilePage />} />
         {/* part 0.3 - create content */}
         <Route path='/create-event-ui' element={<CreateEventPage />} />
+        <Route path='/edit-event-ui' element={<EditEventPage />} />
         <Route path='/create-community-ui' element={<CreateCommunityPage />} />
         {/* emails */}
         <Route path='/emails-preview-ui' element={<EmailPreviewPage />} />

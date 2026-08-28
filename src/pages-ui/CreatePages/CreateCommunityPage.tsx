@@ -1,5 +1,5 @@
 import { PageLayout } from '@src/components';
-import './create-page.css';
+import './create-community-page.css';
 
 export function CreateCommunityPage() {
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {

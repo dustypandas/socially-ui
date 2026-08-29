@@ -145,10 +145,13 @@
   overflow: hidden;
   width: 100%;
   aspect-ratio: 1;
-  cursor: pointer;
   background-color: var(--global-text-bg);
   @apply rounded-corners;
   @apply card-shadow;
+
+  &:hover { /* disable hover effect*/
+    box-shadow: 0 1px 2px var(--medium-shadow);
+  }
 }
 
 .event-editor__stacked-image {
@@ -161,6 +164,50 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
+}
+
+.event-editor__image-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.event-editor__image:hover .event-editor__image-mask,
+.event-editor__image:focus-within .event-editor__image-mask {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.event-editor__image-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.event-editor__image-action {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+  @apply clickable-text;
+}
+
+@media (hover: none) {
+  .event-editor__image-mask {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 .event-editor__image-input {

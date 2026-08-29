@@ -65,6 +65,7 @@ export function EventEditorForm({
   const [isAddingInterest, setIsAddingInterest] = useState(false);
   const [interestDraft, setInterestDraft] = useState('');
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {
     const field = descriptionRef.current;
@@ -93,6 +94,7 @@ export function EventEditorForm({
 
   const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) {
       return;
     }
@@ -104,6 +106,18 @@ export function EventEditorForm({
       }
       return { ...current, imageUrl: nextUrl };
     });
+  };
+
+  const handleImageRemove = () => {
+    setValues(current => {
+      if (current.imageUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(current.imageUrl);
+      }
+      return { ...current, imageUrl: '' };
+    });
+    if (imageInputRef.current) {
+      imageInputRef.current.value = '';
+    }
   };
 
   const commitInterest = () => {
@@ -122,9 +136,37 @@ export function EventEditorForm({
     });
   };
 
-  const imagePreview = values.imageUrl ? (
-    <img className="event-editor__image-img" src={values.imageUrl} alt="" />
-  ) : null;
+  const imageInputId = fieldId('image');
+
+  const imageTile = (className: string) => (
+    <div className={`event-editor__image ${className}`}>
+      {values.imageUrl ? (
+        <img className="event-editor__image-img" src={values.imageUrl} alt="" />
+      ) : null}
+      <div className="event-editor__image-mask">
+        <div className="event-editor__image-actions">
+          {values.imageUrl ? (
+            <>
+              <label className="event-editor__image-action" htmlFor={imageInputId}>
+                change
+              </label>
+              <button
+                type="button"
+                className="event-editor__image-action"
+                onClick={handleImageRemove}
+              >
+                remove
+              </button>
+            </>
+          ) : (
+            <label className="event-editor__image-action" htmlFor={imageInputId}>
+              add image
+            </label>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 
   const intro = (
     <div className="event-editor__intro">
@@ -278,7 +320,8 @@ export function EventEditorForm({
     return (
       <form className="event-editor__form" onSubmit={handleSubmit}>
         <input
-          id={fieldId('image')}
+          ref={imageInputRef}
+          id={imageInputId}
           name="image"
           type="file"
           accept="image/*"
@@ -288,9 +331,7 @@ export function EventEditorForm({
         <ColumnsLayout mainPosition="right">
           <ColumnsLayout.Main>
             <div className="event-editor__hero">
-              <label className="event-editor__image event-editor__stacked-image" htmlFor={fieldId('image')}>
-                {imagePreview}
-              </label>
+              {imageTile('event-editor__stacked-image')}
               {intro}
             </div>
             {details}
@@ -298,9 +339,7 @@ export function EventEditorForm({
           <ColumnsLayout.Aside className="event-editor__aside-slot">
             <div className="event-editor__aside">
               <h1 className="event-editor__aside-title">Create New Event</h1>
-              <label className="event-editor__image event-editor__aside-image" htmlFor={fieldId('image')}>
-                {imagePreview}
-              </label>
+              {imageTile('event-editor__aside-image')}
               {peopleFields}
             </div>
           </ColumnsLayout.Aside>

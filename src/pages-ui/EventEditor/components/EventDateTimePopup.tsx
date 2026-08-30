@@ -1,0 +1,234 @@
+import { useEffect, useState } from 'react';
+import { Overlay } from '@src/components';
+
+const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const TIME_START_MINUTES = 9 * 60;
+const TIME_END_MINUTES = 22 * 60;
+const TIME_STEP_MINUTES = 30;
+const DEFAULT_TIME = '19:00';
+const TIME_OPTIONS = buildTimeOptions();
+
+type Draft = {
+  visibleMonth: Date;
+  selectedDay: Date;
+  time: string;
+};
+
+type EventDateTimePopupProps = {
+  isOpen: boolean;
+  value: string;
+  onClose: () => void;
+  onSet: (value: string) => void;
+};
+
+export function EventDateTimePopup({
+  isOpen,
+  value,
+  onClose,
+  onSet,
+}: EventDateTimePopupProps) {
+  const [draft, setDraft] = useState<Draft>(() => draftFromValue(value));
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    setDraft(draftFromValue(value));
+  }, [isOpen, value]);
+
+  const timeOptions = TIME_OPTIONS.includes(draft.time)
+    ? TIME_OPTIONS
+    : [...TIME_OPTIONS, draft.time].sort();
+  const monthLabel = draft.visibleMonth.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  });
+  const days = getMonthDays(draft.visibleMonth);
+
+  const shiftMonth = (delta: number) => {
+    setDraft(current => ({
+      ...current,
+      visibleMonth: new Date(
+        current.visibleMonth.getFullYear(),
+        current.visibleMonth.getMonth() + delta,
+        1,
+      ),
+    }));
+  };
+
+  const handleSet = () => {
+    const [hours, minutes] = draft.time.split(':').map(Number);
+    const next = new Date(
+      draft.selectedDay.getFullYear(),
+      draft.selectedDay.getMonth(),
+      draft.selectedDay.getDate(),
+      hours,
+      minutes,
+    );
+    onSet(formatLocalDateTime(next));
+  };
+
+  return (
+    <Overlay isOpen={isOpen} onClose={onClose} title="Date & Time">
+      <div className="event-editor__datetime-popup">
+        <div className="event-editor__datetime-month">
+          <button
+            type="button"
+            className="event-editor__datetime-nav"
+            onClick={() => shiftMonth(-1)}
+          >
+            Prev
+          </button>
+          <div className="event-editor__datetime-month-label">{monthLabel}</div>
+          <button
+            type="button"
+            className="event-editor__datetime-nav"
+            onClick={() => shiftMonth(1)}
+          >
+            Next
+          </button>
+        </div>
+        <div className="event-editor__datetime-weekdays">
+          {WEEKDAYS.map(weekday => (
+            <div key={weekday} className="event-editor__datetime-weekday">{weekday}</div>
+          ))}
+        </div>
+        <div className="event-editor__datetime-days">
+          {days.map((day, index) => (
+            day ? (
+              <button
+                key={day.getTime()}
+                type="button"
+                className={[
+                  'event-editor__datetime-day',
+                  isSameDay(day, draft.selectedDay) && 'event-editor__datetime-day--selected',
+                ].filter(Boolean).join(' ')}
+                onClick={() => setDraft(current => ({ ...current, selectedDay: day }))}
+              >
+                {day.getDate()}
+              </button>
+            ) : (
+              <span key={`empty-${index}`} />
+            )
+          ))}
+        </div>
+        <div className="event-editor__datetime-time">
+          <span className="event-editor__datetime-time-label">Time:</span>
+          <select
+            className="event-editor__datetime-select"
+            value={draft.time}
+            onChange={event => setDraft(current => ({
+              ...current,
+              time: event.target.value,
+            }))}
+          >
+            {timeOptions.map(time => (
+              <option key={time} value={time}>{time}</option>
+            ))}
+          </select>
+        </div>
+        <button
+          type="button"
+          className="event-editor__datetime-set"
+          onClick={handleSet}
+        >
+          Set Date & Time
+        </button>
+      </div>
+    </Overlay>
+  );
+}
+
+export function formatReadableStartTime(value: string): string {
+  const date = parseLocalDateTime(value);
+  if (!date) {
+    return '';
+  }
+
+  const weekday = date.toLocaleDateString('en-US', { weekday: 'long' });
+  const month = date.toLocaleDateString('en-US', { month: 'short' });
+  const time = date.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).toLowerCase().replace(/\s/g, '');
+
+  return `${weekday} ${month} ${date.getDate()}, ${time}`;
+}
+
+function draftFromValue(value: string): Draft {
+  const parsed = parseLocalDateTime(value) ?? tomorrowAtDefaultTime();
+  return {
+    visibleMonth: startOfMonth(parsed),
+    selectedDay: new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()),
+    time: `${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`,
+  };
+}
+
+function tomorrowAtDefaultTime(): Date {
+  const tomorrow = new Date();
+  const [hours, minutes] = DEFAULT_TIME.split(':').map(Number);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(hours, minutes, 0, 0);
+  return tomorrow;
+}
+
+function buildTimeOptions(): string[] {
+  const options: string[] = [];
+  for (
+    let minutes = TIME_START_MINUTES;
+    minutes <= TIME_END_MINUTES;
+    minutes += TIME_STEP_MINUTES
+  ) {
+    options.push(`${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`);
+  }
+  return options;
+}
+
+function parseLocalDateTime(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+  if (!match) {
+    return null;
+  }
+
+  const date = new Date(
+    Number(match[1]),
+    Number(match[2]) - 1,
+    Number(match[3]),
+    Number(match[4]),
+    Number(match[5]),
+  );
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatLocalDateTime(date: Date): string {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function startOfMonth(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), 1);
+}
+
+function getMonthDays(month: Date): Array<Date | null> {
+  const year = month.getFullYear();
+  const monthIndex = month.getMonth();
+  const leading = new Date(year, monthIndex, 1).getDay();
+  const count = new Date(year, monthIndex + 1, 0).getDate();
+  const days: Array<Date | null> = Array.from({ length: leading }, () => null);
+
+  for (let day = 1; day <= count; day += 1) {
+    days.push(new Date(year, monthIndex, day));
+  }
+
+  return days;
+}
+
+function isSameDay(a: Date, b: Date): boolean {
+  return a.getFullYear() === b.getFullYear()
+    && a.getMonth() === b.getMonth()
+    && a.getDate() === b.getDate();
+}
+
+function pad(value: number): string {
+  return String(value).padStart(2, '0');
+}

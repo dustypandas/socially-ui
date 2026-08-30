@@ -17,9 +17,9 @@ export function HomePage() {
   const [homePageData, setHomePageData] = useState<HomePageData | null>(null);
   // ui-orchestration states
   const [shouldPlayEntry] = useState(() => getShouldPlayEntry());
-  const [isEntryRevealed1, setIsEntryRevealed1] = useState(!shouldPlayEntry);
-  const [isEntryRevealed2, setIsEntryRevealed2] = useState(!shouldPlayEntry);
-  const [isEntryRevealed3, setIsEntryRevealed3] = useState(!shouldPlayEntry);
+  const [isEntryRevealed, setIsEntryRevealed] = useState(!shouldPlayEntry);
+  // const [isEntryCarouselStarted, setIsEntryCarouselStarted] = useState(!shouldPlayEntry);
+  const [isEntryContentShown, setIsEntryContentShown] = useState(!shouldPlayEntry);
   const heroRef = useRef<HTMLElement>(null);
   const shouldShowHeader = useScrolledPastDistance({
     ref: heroRef,
@@ -33,14 +33,14 @@ export function HomePage() {
   useEffect(() => {
     if (!shouldPlayEntry) return;
 
-    const timer1 = setTimeout(() => setIsEntryRevealed1(true), 2200); // 1.2s reveal
-    const timer2 = setTimeout(() => setIsEntryRevealed2(true), 2800);
-    const timer3 = setTimeout(() => setIsEntryRevealed3(true), 3400);
+    const timer1EntryyReveal = setTimeout(() => setIsEntryRevealed(true), 2200); // 1.2s reveal
+    // const timer2CarouselStart = setTimeout(() => setIsEntryCarouselStarted(true), 2800);
+    const timer3ContentShow = setTimeout(() => setIsEntryContentShown(true), 3400);
 
     return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
+      clearTimeout(timer1EntryyReveal);
+      // clearTimeout(timer2CarouselStart);
+      clearTimeout(timer3ContentShow);
     };
   }, [shouldPlayEntry]);
 
@@ -52,26 +52,26 @@ export function HomePage() {
     <PageLayout
       isHomePage
       shouldShowHomePageHeader={shouldShowHeader}
-      shouldShowHomePageFooter={isEntryRevealed3}
+      shouldShowHomePageFooter={isEntryContentShown}
     >
       <div className={[
         'home__entry-cover',
-        isEntryRevealed1 && 'home-page--entry-revealed1',
-        isEntryRevealed3 && 'home-page--entry-revealed3',
+        isEntryRevealed && 'home-page--entry-revealed1',
+        isEntryContentShown && 'home-page--entry-revealed3',
       ].filter(Boolean).join(' ')}>
         <div className="home__entry-logo-image" />
       </div>
       <div id="home-top" />
       <HomeHero
         ref={heroRef}
-        carouselEnabled={isEntryRevealed2}
+        // carouselEnabled={isEntryCarouselStarted}
         syncInitialDelayWithEntry={shouldPlayEntry}
       />
       <main className="layout__main">
         <section className={[
           'home-page',
-          isEntryRevealed1 && 'home-page--entry-revealed1',
-          isEntryRevealed2 && 'home-page--entry-revealed2',
+          isEntryRevealed && 'home-page--entry-revealed1',
+          isEntryContentShown && 'home-page--entry-revealed2',
         ].filter(Boolean).join(' ')}>
           <HomeInterests popularInterests={homePageData.popularInterests} />
           <HomeEvents upcomingEvents={homePageData.upcomingEvents} />

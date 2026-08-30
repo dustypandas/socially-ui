@@ -9,8 +9,8 @@ import './page-layout.css';
 type PageLayoutProps = {
   children?: React.ReactNode;
   isHomePage?: boolean;
-  isEntryRevealed1?: boolean;
-  isEntryRevealed2?: boolean;
+  // isEntryRevealed1?: boolean;
+  // isEntryRevealed2?: boolean;
   shouldShowHomePageHeader?: boolean;
   shouldShowHomePageFooter?: boolean;
   hasStaticHeader?: boolean;

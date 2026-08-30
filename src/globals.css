@@ -145,7 +145,8 @@
 
 @utility btn-half-white-grey { /* semi-transparent white bg, secondary */
   @apply btn-white-purple;
-  background: rgba(255, 255, 255, 0.5);
+  /* background: rgba(255, 255, 255, 0.5); */
+  background: #fbf5ea; /* half transparent white on cream bg */
   color: var(--global-text-muted);
 
   &:disabled {
@@ -158,6 +159,14 @@
   background: transparent;
   color: var(--global-text-muted);
   border: 1px solid var(--light-shadow);
+}
+
+@utility btn-dark-opacity {
+  @apply btn-text;
+  @apply rounded-circle;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: var(--font-size-sm);
 }
 
 @utility btn-icon {

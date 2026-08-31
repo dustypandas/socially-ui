@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MapContainer, Overlay } from '@src/components';
+import './event-venue-overlay.css';
 
 type MadridVenue = {
   id: string;
@@ -101,19 +102,19 @@ const MADRID_VENUES: MadridVenue[] = [
   },
 ];
 
-type EventVenuePopupProps = {
+type EventVenueOverlayProps = {
   isOpen: boolean;
   value: string;
   onClose: () => void;
   onSet: (value: string) => void;
 };
 
-export function EventVenuePopup({
+export function EventVenueOverlay({
   isOpen,
   value,
   onClose,
   onSet,
-}: EventVenuePopupProps) {
+}: EventVenueOverlayProps) {
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -136,11 +137,11 @@ export function EventVenuePopup({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Venue & Address">
-      <div className="event-editor__venue-popup">
-        <div className="event-editor__venue-search">
+      <div className="event-venue-overlay">
+        <div className="event-venue-overlay__search">
           <input
             type="text"
-            className="event-editor__venue-search-input"
+            className="event-venue-overlay__search-input"
             placeholder="Search Madrid..."
             value={query}
             onChange={event => {
@@ -149,12 +150,12 @@ export function EventVenuePopup({
             }}
           />
           {showMatches ? (
-            <ul className="event-editor__venue-results">
+            <ul className="event-venue-overlay__results">
               {matches.map(venue => (
-                <li key={venue.id} className="event-editor__venue-result">
+                <li key={venue.id} className="event-venue-overlay__result">
                   <button
                     type="button"
-                    className="event-editor__venue-result-button"
+                    className="event-venue-overlay__result-button"
                     onClick={() => {
                       setSelectedId(venue.id);
                       setQuery(venueLabel(venue));
@@ -167,7 +168,7 @@ export function EventVenuePopup({
             </ul>
           ) : null}
         </div>
-        <div className="event-editor__venue-map">
+        <div className="event-venue-overlay__map">
           <MapContainer
             key={selected ? `${selected.lat},${selected.lng}` : 'madrid'}
             locations={selected ? [{
@@ -181,7 +182,7 @@ export function EventVenuePopup({
         </div>
         <button
           type="button"
-          className="event-editor__venue-set"
+          className="event-venue-overlay__set"
           onClick={() => {
             if (!selected) {
               return;

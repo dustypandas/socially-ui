@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+@import '../../../globals.css';
+
+.event-datetime-overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.event-datetime-overlay__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.event-datetime-overlay__month-label {
+  @apply heading-h3;
+  margin: 0;
+}
+
+.event-datetime-overlay__nav {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-md);
+  color: var(--global-purple-dark);
+  @apply clickable-text;
+}
+
+.event-datetime-overlay__weekdays,
+.event-datetime-overlay__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.event-datetime-overlay__weekday {
+  font-size: var(--font-size-sm);
+  color: var(--global-text-muted);
+}
+
+.event-datetime-overlay__day {
+  margin: 0;
+  padding: 0.4rem 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-md);
+  color: var(--global-text);
+  cursor: pointer;
+  @apply rounded-corners;
+}
+
+.event-datetime-overlay__day--selected {
+  background: var(--global-btn-purple);
+  color: white;
+}
+
+.event-datetime-overlay__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.event-datetime-overlay__time-label {
+  @apply heading-h3;
+  margin: 0;
+}
+
+.event-datetime-overlay__select {
+  width: 10rem;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--light-shadow);
+  background: white;
+  color: var(--global-text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  text-align: center;
+  text-align-last: center;
+  @apply rounded-corners;
+}
+
+.event-datetime-overlay__set {
+  @apply btn-purple-white;
+  /* align-self: flex-start; */
+}

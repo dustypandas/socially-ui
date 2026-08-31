@@ -71,15 +71,6 @@
   /* margin: 0; */
 }
 
-/* .event-page .columns-layout--stacked .event-page__hero .event-intro {
-  flex: 1;
-  min-width: 0;
-}
-
-.event-page .columns-layout--stacked .event-intro__title {
-  text-align: left;
-} */
-
 @media (max-width: theme(--breakpoint-md)) {
   .event-page {
     padding-bottom: 5rem;

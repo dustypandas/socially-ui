@@ -2,20 +2,22 @@ import { useEffect, useState } from 'react';
 import { Overlay } from '@src/components';
 import { interests } from '@src/data/stores/dummyData';
 import '../../../pages/InterestsPage/components/InterestsList/interests-list.css';
+import './event-hosts-overlay.css';
+import './event-interests-overlay.css';
 
-type EventInterestsPopupProps = {
+type EventInterestsOverlayProps = {
   isOpen: boolean;
   selected: string[];
   onClose: () => void;
   onSet: (interests: string[]) => void;
 };
 
-export function EventInterestsPopup({
+export function EventInterestsOverlay({
   isOpen,
   selected,
   onClose,
   onSet,
-}: EventInterestsPopupProps) {
+}: EventInterestsOverlayProps) {
   const [draft, setDraft] = useState(selected);
   const [query, setQuery] = useState('');
 
@@ -49,9 +51,9 @@ export function EventInterestsPopup({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Select #interests">
-      <div className="event-editor__interests-popup">
+      <div className="event-interests-overlay">
         {draft.length > 0 ? (
-          <ul className="event-editor__interests-choices">
+          <ul className="event-interests-overlay__choices">
             {draft.map(label => (
               <InterestChoice
                 key={label}
@@ -65,13 +67,13 @@ export function EventInterestsPopup({
         ) : null}
         <input
           type="text"
-          className="event-editor__hosts-search"
+          className="event-interests-overlay__search"
           placeholder="Search..."
           value={query}
           onChange={event => setQuery(event.target.value)}
         />
-        <div className="event-editor__hosts-scroll">
-          <ul className="event-editor__interests-choices">
+        <div className="event-interests-overlay__scroll">
+          <ul className="event-interests-overlay__choices">
             {otherInterests.map(interest => (
               <InterestChoice
                 key={interest.label}
@@ -84,7 +86,7 @@ export function EventInterestsPopup({
         </div>
         <button
           type="button"
-          className="event-editor__hosts-set"
+          className="event-interests-overlay__set"
           onClick={() => onSet(draft)}
         >
           Confirm #interests

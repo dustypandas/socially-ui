@@ -5,6 +5,7 @@ export * from './CommunitiesPage/CommunitiesPageClient';
 export * from './CommunityPage/CommunityPageClient';
 export * from './EventsPage/EventsPageClient';
 export * from './EventPage/EventPageClient';
+export * from './EventEditPage/EventEditPageClient';
 export * from './InterestsPage/InterestsPageClient';
 export * from './InterestPage/InterestPageClient';
 export * from './MemberPage/MemberPageClient';

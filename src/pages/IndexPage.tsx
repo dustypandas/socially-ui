@@ -49,9 +49,9 @@ export function IndexPage() {
 
     <br/>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <a href='#/create-event-ui'>Create event</a>
       <span>
-        &emsp;<a href='#/edit-event-ui'>Edit event</a>
+        <a href='#/create-event-ui'>Create event</a>
+        &emsp;&emsp;&emsp;<a href='#/edit-event-ui'>(edit existing)</a>
       </span>
     </div>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>

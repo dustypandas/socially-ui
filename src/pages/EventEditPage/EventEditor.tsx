@@ -4,9 +4,7 @@ import IconLocation from '@src/assets/icon-map-marker-outline.svg?react';
 import type { EventOpenTo } from '@src/common-libs/types';
 import { ButtonsGroup, ColumnsLayout } from '@src/components';
 import { communities, members } from '@src/data/stores/dummyData';
-import { EventDateTimePopup, EventHostsPopup, EventInterestsPopup, EventOrganiserPopup, EventVenuePopup, formatReadableStartTime } from './components';
-import '../../pages/EventPage/components/EventCommunity/event-community.css';
-import '../../pages/EventPage/components/EventHosts/event-hosts.css';
+import { EventDateTimeOverlay, EventHostsOverlay, EventInterestsOverlay, EventOrganiserOverlay, EventVenueOverlay, formatReadableStartTime } from './components';
 import './event-editor.css';
 
 const OPEN_TO_LABELS: Record<EventOpenTo, string> = {
@@ -18,7 +16,7 @@ const OPEN_TO_LABELS: Record<EventOpenTo, string> = {
 const OPEN_TO_OPTIONS = (Object.keys(OPEN_TO_LABELS) as EventOpenTo[])
   .map(value => ({ value, label: OPEN_TO_LABELS[value] }));
 
-export type EventEditorFormValues = {
+export type EventEditorValues = {
   title: string;
   imageUrl: string;
   startTime: string;
@@ -31,12 +29,12 @@ export type EventEditorFormValues = {
   interests: string[];
 };
 
-export type EventEditorFormPropValues = Partial<Omit<EventEditorFormValues, 'community' | 'hosts'>> & {
+export type EventEditorPropValues = Partial<Omit<EventEditorValues, 'community' | 'hosts'>> & {
   community: string;
   hosts: string[];
 };
 
-const EMPTY_VALUES: EventEditorFormValues = {
+const EMPTY_VALUES: EventEditorValues = {
   title: '',
   imageUrl: '',
   startTime: '',
@@ -49,18 +47,18 @@ const EMPTY_VALUES: EventEditorFormValues = {
   interests: [],
 };
 
-type EventEditorFormProps = {
+type EventEditorProps = {
   mode: 'create' | 'edit';
-  initialValues: EventEditorFormPropValues;
+  initialValues: EventEditorPropValues;
   submitLabel: string;
 };
 
-export function EventEditorForm({
+export function EventEditor({
   mode,
   initialValues,
   submitLabel,
-}: EventEditorFormProps) {
-  const [values, setValues] = useState<EventEditorFormValues>(() => {
+}: EventEditorProps) {
+  const [values, setValues] = useState<EventEditorValues>(() => {
     const next = { ...EMPTY_VALUES, ...initialValues };
     if (next.streetArea) {
       next.venueName = next.venueName
@@ -92,9 +90,9 @@ export function EventEditorForm({
   const pageTitle = mode === 'edit' ? 'Update event' : 'Create an Event';
   const calendar = getCalendarParts(values.startTime);
 
-  const update = <K extends keyof EventEditorFormValues>(
+  const update = <K extends keyof EventEditorValues>(
     key: K,
-    value: EventEditorFormValues[K],
+    value: EventEditorValues[K],
   ) => {
     setValues(current => ({ ...current, [key]: value }));
   };
@@ -138,7 +136,7 @@ export function EventEditorForm({
   const imageInputId = fieldId('image');
 
   const imageTile = (className: string) => (
-    <div className={`event-editor__image ${className}`}>
+    <div className={['event-editor__image', className].filter(Boolean).join(' ')}>
       <img
         className="event-editor__image-img"
         src={values.imageUrl || eventPhotoPlaceholder}
@@ -189,7 +187,7 @@ export function EventEditorForm({
       />
       <div className="event-editor__attributes">
         <div className="event-editor__calendar-row">
-          <div className="event-editor__calendar">
+          <div className="event-intro__calendar">
             <div className="event-editor__calendar-month">{calendar.month}</div>
             <div className="event-editor__calendar-date">{calendar.day}</div>
           </div>
@@ -220,8 +218,8 @@ export function EventEditorForm({
           />
         </div>
         <div className="event-editor__location-row">
-          <div className="event-editor__icon-box">
-            <IconLocation className="event-editor__icon" />
+          <div className="event-intro__icon-box">
+            <IconLocation className="event-intro__icon" />
           </div>
           <button
             type="button"
@@ -352,7 +350,7 @@ export function EventEditorForm({
       <button type="submit" className="event-editor__submit">
         {submitLabel}
       </button>
-      <EventDateTimePopup
+      <EventDateTimeOverlay
         isOpen={isDateOpen}
         value={values.startTime}
         onClose={() => setIsDateOpen(false)}
@@ -361,7 +359,7 @@ export function EventEditorForm({
           setIsDateOpen(false);
         }}
       />
-      <EventVenuePopup
+      <EventVenueOverlay
         isOpen={isVenueOpen}
         value={values.venueName}
         onClose={() => setIsVenueOpen(false)}
@@ -370,7 +368,7 @@ export function EventEditorForm({
           setIsVenueOpen(false);
         }}
       />
-      <EventOrganiserPopup
+      <EventOrganiserOverlay
         isOpen={isOrganiserOpen}
         onClose={() => setIsOrganiserOpen(false)}
         onSelect={name => {
@@ -378,7 +376,7 @@ export function EventEditorForm({
           setIsOrganiserOpen(false);
         }}
       />
-      <EventHostsPopup
+      <EventHostsOverlay
         isOpen={isHostsOpen}
         selectedIds={values.hosts}
         onClose={() => setIsHostsOpen(false)}
@@ -387,7 +385,7 @@ export function EventEditorForm({
           setIsHostsOpen(false);
         }}
       />
-      <EventInterestsPopup
+      <EventInterestsOverlay
         isOpen={isInterestsOpen}
         selected={values.interests}
         onClose={() => setIsInterestsOpen(false)}
@@ -412,17 +410,21 @@ export function EventEditorForm({
       />
       <ColumnsLayout mainPosition="right">
         <ColumnsLayout.Main>
-          <div className="event-editor__hero">
-            {imageTile('event-editor__stacked-image')}
+          <h1 className="event-editor__stacked-title">{pageTitle}</h1>
+          <div className="event-page__hero">
+            <div className="event-page__stacked-image">{imageTile('')}</div>
             {introSection}
           </div>
           {detailsSection}
         </ColumnsLayout.Main>
-        <ColumnsLayout.Aside className="event-editor__aside-slot">
+        <ColumnsLayout.Aside>
           <div className="event-editor__aside">
             <h1 className="event-editor__aside-title">{pageTitle}</h1>
-            {imageTile('event-editor__aside-image')}
+            <div className="event-page__aside-image">{imageTile('')}</div>
             {asideFields}
+            <button type="submit" className="event-editor__stacked-submit">
+              {submitLabel}
+            </button>
           </div>
         </ColumnsLayout.Aside>
       </ColumnsLayout>

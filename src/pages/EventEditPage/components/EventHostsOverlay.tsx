@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Overlay } from '@src/components';
 import { members } from '@src/data/stores/dummyData';
+import './event-hosts-overlay.css';
 
-type EventHostsPopupProps = {
+type EventHostsOverlayProps = {
   isOpen: boolean;
   selectedIds: string[];
   onClose: () => void;
   onSet: (ids: string[]) => void;
 };
 
-export function EventHostsPopup({
+export function EventHostsOverlay({
   isOpen,
   selectedIds,
   onClose,
   onSet,
-}: EventHostsPopupProps) {
+}: EventHostsOverlayProps) {
   const [draft, setDraft] = useState(selectedIds);
   const [query, setQuery] = useState('');
 
@@ -52,27 +53,27 @@ export function EventHostsPopup({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Select Event Hosts">
-      <div className="event-editor__hosts-popup">
+      <div className="event-hosts-overlay">
         <input
           type="text"
-          className="event-editor__hosts-search"
+          className="event-interests-overlay__search"
           placeholder="Search..."
           value={query}
           onChange={event => setQuery(event.target.value)}
         />
-        <div className="event-editor__hosts-scroll">
+        <div className="event-interests-overlay__scroll">
           {currentHosts.length > 0 ? (
-            <ul className="event-editor__organiser-list">
+            <ul className="event-organiser-overlay__list">
               {currentHosts.map(member => (
-                <li key={member.id} className="event-editor__hosts-current-row">
+                <li key={member.id} className="event-hosts-overlay__current-row">
                   <img className="event-hosts__img" src={member.avatar} alt="" />
-                  <span className="event-editor__hosts-current-text">
-                    <span className="event-editor__organiser-option-name">{member.name}</span>
-                    <span className="event-editor__hosts-popup-host">Host</span>
+                  <span className="event-hosts-overlay__current-text">
+                    <span className="event-organiser-overlay__option-name">{member.name}</span>
+                    <span className="event-hosts-overlay__host">Host</span>
                   </span>
                   <button
                     type="button"
-                    className="event-editor__hosts-remove"
+                    className="event-hosts-overlay__remove"
                     onClick={() => removeHost(member.id)}
                   >
                     remove
@@ -81,16 +82,16 @@ export function EventHostsPopup({
               ))}
             </ul>
           ) : null}
-          <ul className="event-editor__organiser-list">
+          <ul className="event-organiser-overlay__list">
             {otherMembers.map(member => (
               <li key={member.id}>
                 <button
                   type="button"
-                  className="event-editor__organiser-option"
+                  className="event-organiser-overlay__option"
                   onClick={() => addHost(member.id)}
                 >
                   <img className="event-hosts__img" src={member.avatar} alt="" />
-                  <span className="event-editor__organiser-option-name">{member.name}</span>
+                  <span className="event-organiser-overlay__option-name">{member.name}</span>
                 </button>
               </li>
             ))}
@@ -98,7 +99,7 @@ export function EventHostsPopup({
         </div>
         <button
           type="button"
-          className="event-editor__hosts-set"
+          className="event-interests-overlay__set"
           disabled={draft.length === 0}
           onClick={() => onSet(draft)}
         >

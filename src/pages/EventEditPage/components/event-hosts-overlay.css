@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '../../../globals.css';
+@import './event-interests-overlay.css';
+@import './event-organiser-overlay.css';
+
+.event-hosts-overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.event-hosts-overlay__current-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem;
+}
+
+.event-hosts-overlay__current-row .event-hosts__img,
+.event-hosts-overlay .event-organiser-overlay__option .event-hosts__img {
+  flex-shrink: 0;
+}
+
+.event-hosts-overlay__current-row .event-organiser-overlay__option-name,
+.event-hosts-overlay .event-organiser-overlay__option .event-organiser-overlay__option-name {
+  min-width: 0;
+}
+
+.event-hosts-overlay__current-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.event-hosts-overlay__host {
+  font-family: 'Courier Prime', monospace;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--global-orange);
+}
+
+.event-hosts-overlay__remove {
+  margin-left: auto;
+  @apply btn-half-white-grey;
+  @apply rounded-circle;
+  /* @apply btn-dark-opacity; */
+}

@@ -19,16 +19,29 @@ const HERO_WORDS = [
 ]; // meaningful, intimate, enduring, nourishing, co-created, diverse, reflective 🧘‍♀️,
 
 type HomeHeroProps = {
-  carouselEnabled?: boolean;
-  syncInitialDelayWithEntry?: boolean;
+  isCarouselEnabled?: boolean;
+  // syncInitialDelayWithEntry?: boolean;
+  onMediaLoaded?: () => void;
 };
 
 export const HomeHero = forwardRef<HTMLElement, HomeHeroProps>(function HomeHero(
-  { carouselEnabled = false, syncInitialDelayWithEntry = false },
+  {
+    isCarouselEnabled = false,
+    // syncInitialDelayWithEntry = false,
+    onMediaLoaded,
+  },
   forwardedRef,
 ) {
   const heroRef = useRef<HTMLElement>(null);
   useHeroParallax(heroRef);
+
+  const handleMediaSettled = useCallback(() => {
+    onMediaLoaded?.();
+  }, [onMediaLoaded]);
+
+  const setMediaRef = useCallback((node: HTMLImageElement | null) => {
+    if (node?.complete) handleMediaSettled();
+  }, [handleMediaSettled]);
 
   const setHeroRef = useCallback((node: HTMLElement | null) => {
     heroRef.current = node;
@@ -45,18 +58,28 @@ export const HomeHero = forwardRef<HTMLElement, HomeHeroProps>(function HomeHero
   const { word, index, outgoingIndex, outgoingWord } = useWordCarousel(HERO_WORDS, {
     intervalMs,
     exitMs,
-    initialDelayMs: syncInitialDelayWithEntry ? exitMs : intervalMs,
-    isEnabled: carouselEnabled,
+    // initialDelayMs: syncInitialDelayWithEntry ? exitMs : intervalMs,
+    isEnabled: isCarouselEnabled,
   });
 
   return (
     <>
       <section className="home-hero" id="home-hero" ref={setHeroRef}>
         <div className="home-hero__media">
+          <img
+            ref={setMediaRef}
+            className="home-hero__media-image"
+            src="/assets/hero-malasana-extended.jpg"
+            onLoad={handleMediaSettled}
+            onError={handleMediaSettled}
+          />
           <div className="home-hero__overlay" />
         </div>
         <div className="home-hero__content width-container">
           <div className="home-hero__copy">
+            <p className="home-hero__subtitle">
+              Welcome to Socially,
+            </p>            
             <h1 className="home-hero__title">
               A home of{' '}
               <span className="home-hero__word-carousel">

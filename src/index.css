@@ -354,14 +354,3 @@ a, button, input, textarea {
   80% { transform: translateY(-2px) scale(1.02); }
   100% { transform: translateY(-2px) scale(1.01); }
 }
-
-/* @keyframes hover-zoom {
-  0% {
-    transform-origin: center bottom;
-    transform: scale(1);
-  }
-  100% {
-    transform-origin: center bottom;
-    transform: scale(1.01);
-  }
-} */

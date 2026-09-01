@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PageLayout } from '@src/components';
 import { getHomePageData } from '@src/data';
 import type { HomePageData } from '@src/common-libs/types';
@@ -20,6 +20,10 @@ export function HomePage() {
   const [isEntryRevealed, setIsEntryRevealed] = useState(!shouldPlayEntry);
   // const [isEntryCarouselStarted, setIsEntryCarouselStarted] = useState(!shouldPlayEntry);
   const [isEntryContentShown, setIsEntryContentShown] = useState(!shouldPlayEntry);
+  const [isHeroMediaLoaded, setIsHeroMediaLoaded] = useState(false);
+  const handleHeroMediaLoaded = useCallback(() => {
+    setIsHeroMediaLoaded(true);
+  }, []);
   const heroRef = useRef<HTMLElement>(null);
   const shouldShowHeader = useScrolledPastDistance({
     ref: heroRef,
@@ -33,12 +37,12 @@ export function HomePage() {
   useEffect(() => {
     if (!shouldPlayEntry) return;
 
-    const timer1EntryyReveal = setTimeout(() => setIsEntryRevealed(true), 2200); // 1.2s reveal
-    // const timer2CarouselStart = setTimeout(() => setIsEntryCarouselStarted(true), 2800);
-    const timer3ContentShow = setTimeout(() => setIsEntryContentShown(true), 3400);
+    const timer1EntryReveal = setTimeout(() => setIsEntryRevealed(true), 1400); // 1.2s reveal
+    // const timer2CarouselStart = setTimeout(() => setIsEntryCarouselStarted(true), 2000);
+    const timer3ContentShow = setTimeout(() => setIsEntryContentShown(true), 2600);
 
     return () => {
-      clearTimeout(timer1EntryyReveal);
+      clearTimeout(timer1EntryReveal);
       // clearTimeout(timer2CarouselStart);
       clearTimeout(timer3ContentShow);
     };
@@ -56,22 +60,23 @@ export function HomePage() {
     >
       <div className={[
         'home__entry-cover',
-        isEntryRevealed && 'home-page--entry-revealed1',
-        isEntryContentShown && 'home-page--entry-revealed3',
+        isHeroMediaLoaded && isEntryRevealed && 'home-page--entry1-slide-cover',
+        isHeroMediaLoaded && isEntryContentShown && 'home-page--entry3-hide-cover',
       ].filter(Boolean).join(' ')}>
         <div className="home__entry-logo-image" />
       </div>
       <div id="home-top" />
       <HomeHero
         ref={heroRef}
-        // carouselEnabled={isEntryCarouselStarted}
-        syncInitialDelayWithEntry={shouldPlayEntry}
+        // isCarouselEnabled={isEntryCarouselStarted}
+        // syncInitialDelayWithEntry={shouldPlayEntry}
+        onMediaLoaded={handleHeroMediaLoaded}
       />
       <main className="layout__main">
         <section className={[
           'home-page',
-          isEntryRevealed && 'home-page--entry-revealed1',
-          isEntryContentShown && 'home-page--entry-revealed2',
+          isHeroMediaLoaded && isEntryRevealed && 'home-page--entry1-slide-cover',
+          isHeroMediaLoaded && isEntryContentShown && 'home-page--entry2-show-content',
         ].filter(Boolean).join(' ')}>
           <HomeInterests popularInterests={homePageData.popularInterests} />
           <HomeEvents upcomingEvents={homePageData.upcomingEvents} />

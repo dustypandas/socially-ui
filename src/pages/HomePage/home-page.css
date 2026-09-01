@@ -39,7 +39,7 @@
   transition: transform 1.2s cubic-bezier(.3,.8,.4,.9);
   @apply texture-bg;
 
-  &.home-page--entry-revealed1 {
+  &.home-page--entry1-slide-cover {
     transform: translateY(calc(-1 * var(--home-entry-cover-height) + 4px));
 
     .home__entry-logo-image {
@@ -49,7 +49,7 @@
     }    
   }
 
-  &.home-page--entry-revealed3 {
+  &.home-page--entry3-hide-cover {
     display: none;
   }
 }
@@ -65,7 +65,7 @@
     transition: opacity 0.6s ease-out;
   }
 
-  &.home-page--entry-revealed1 {
+  &.home-page--entry1-slide-cover {
     .home-interests,
     .home-events,
     .home-why-socially,
@@ -74,7 +74,7 @@
     }
   }
 
-  &.home-page--entry-revealed2 {
+  &.home-page--entry2-show-content {
     .home-interests,
     .home-events,
     .home-why-socially,

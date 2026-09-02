@@ -15,6 +15,7 @@ export { MapContainer } from './MapContainer/MapContainer';
 export { MemberItemBasic } from './MemberItem/MemberItemBasic';
 export { MemberItemNew } from './MemberItem/MemberItemNew';
 export { MemberItemRequest } from './MemberItem/MemberItemRequest';
+export { MembersSmallList } from './MembersSmallList/MembersSmallList';
 export { Overlay } from './Overlay/Overlay';
 export { PageLayout } from './PageLayout/PageLayout';
 export { PageTitle } from './PageTitle/PageTitle';

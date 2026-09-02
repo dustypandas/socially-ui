@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '../../globals.css';
+
+.member-small-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.member-small-item--link {
+  @apply clickable-text;
+
+  &:hover {
+    transform: scale(1.03); /* more noticeable hover */
+  }
+}
+
+.member-small-item__img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+  background-color: var(--global-text-bg);
+  border: 1px solid white;
+  border-radius: 100%;
+  display: block;
+}
+
+.member-small-item__name {
+  color: var(--global-text);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  @apply text-ellipsis;
+}

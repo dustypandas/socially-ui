@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Overlay } from '@src/components';
-import './event-datetime-overlay.css';
+import './editor-datetime-overlay.css';
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const TIME_START_MINUTES = 9 * 60;
@@ -71,38 +71,38 @@ export function EventDateTimeOverlay({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Date & Time">
-      <div className="event-datetime-overlay">
-        <div className="event-datetime-overlay__month">
+      <div className="editor-datetime-overlay">
+        <div className="editor-datetime-overlay__month">
           <button
             type="button"
-            className="event-datetime-overlay__nav"
+            className="editor-datetime-overlay__nav"
             onClick={() => shiftMonth(-1)}
           >
             Prev
           </button>
-          <div className="event-datetime-overlay__month-label">{monthLabel}</div>
+          <div className="editor-datetime-overlay__month-label">{monthLabel}</div>
           <button
             type="button"
-            className="event-datetime-overlay__nav"
+            className="editor-datetime-overlay__nav"
             onClick={() => shiftMonth(1)}
           >
             Next
           </button>
         </div>
-        <div className="event-datetime-overlay__weekdays">
+        <div className="editor-datetime-overlay__weekdays">
           {WEEKDAYS.map(weekday => (
-            <div key={weekday} className="event-datetime-overlay__weekday">{weekday}</div>
+            <div key={weekday} className="editor-datetime-overlay__weekday">{weekday}</div>
           ))}
         </div>
-        <div className="event-datetime-overlay__days">
+        <div className="editor-datetime-overlay__days">
           {days.map((day, index) => (
             day ? (
               <button
                 key={day.getTime()}
                 type="button"
                 className={[
-                  'event-datetime-overlay__day',
-                  isSameDay(day, draft.selectedDay) && 'event-datetime-overlay__day--selected',
+                  'editor-datetime-overlay__day',
+                  isSameDay(day, draft.selectedDay) && 'editor-datetime-overlay__day--selected',
                 ].filter(Boolean).join(' ')}
                 onClick={() => setDraft(current => ({ ...current, selectedDay: day }))}
               >
@@ -113,10 +113,10 @@ export function EventDateTimeOverlay({
             )
           ))}
         </div>
-        <div className="event-datetime-overlay__time">
-          <span className="event-datetime-overlay__time-label">Time:</span>
+        <div className="editor-datetime-overlay__time">
+          <span className="editor-datetime-overlay__time-label">Time:</span>
           <select
-            className="event-datetime-overlay__select"
+            className="editor-datetime-overlay__select"
             value={draft.time}
             onChange={event => setDraft(current => ({
               ...current,
@@ -130,7 +130,7 @@ export function EventDateTimeOverlay({
         </div>
         <button
           type="button"
-          className="event-datetime-overlay__set"
+          className="editor-datetime-overlay__set"
           onClick={handleSet}
         >
           Set Date & Time

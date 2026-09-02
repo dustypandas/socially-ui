@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 @import '../../../globals.css';
-@import './event-interests-overlay.css';
-@import './event-organiser-overlay.css';
+@import './editor-interests-overlay.css';
+@import './editor-communities-overlay.css';
 
-.event-hosts-overlay {
+.editor-hosts-overlay {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -12,7 +12,7 @@
   overflow: hidden;
 }
 
-.event-hosts-overlay__current-row {
+.editor-hosts-overlay__current-row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -20,30 +20,30 @@
   padding: 0.5rem;
 }
 
-.event-hosts-overlay__current-row .event-hosts__img,
-.event-hosts-overlay .event-organiser-overlay__option .event-hosts__img {
+.editor-hosts-overlay__current-row .member-small-item__img,
+.editor-hosts-overlay .editor-communities-overlay__option .member-small-item__img {
   flex-shrink: 0;
 }
 
-.event-hosts-overlay__current-row .event-organiser-overlay__option-name,
-.event-hosts-overlay .event-organiser-overlay__option .event-organiser-overlay__option-name {
+.editor-hosts-overlay__current-row .editor-communities-overlay__option-name,
+.editor-hosts-overlay .editor-communities-overlay__option .editor-communities-overlay__option-name {
   min-width: 0;
 }
 
-.event-hosts-overlay__current-text {
+.editor-hosts-overlay__current-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.event-hosts-overlay__host {
+.editor-hosts-overlay__host {
   font-family: 'Courier Prime', monospace;
   font-size: var(--font-size-sm);
   font-weight: 700;
   color: var(--global-orange);
 }
 
-.event-hosts-overlay__remove {
+.editor-hosts-overlay__remove {
   margin-left: auto;
   @apply btn-half-white-grey;
   @apply rounded-circle;

@@ -1,4 +1,5 @@
 import { PageLayout } from '@src/components';
+import { communities, members } from '@src/data/stores/dummyData';
 import { EventEditor, type EventEditorPropValues } from './EventEditor';
 import './event-editor.css';
 
@@ -35,6 +36,7 @@ export function EventEditPageClient({ variant }: EventEditPageClientProps) {
             mode={isEdit ? 'edit' : 'create'}
             initialValues={isEdit ? EDIT_EVENT_MOCK_INITIAL_VALUES : CREATE_EVENT_MOCK_INITIAL_VALUES}
             submitLabel={isEdit ? 'Save event' : 'Create event'}
+            data={{ communities, members }}
           />
         </div>
       </section>

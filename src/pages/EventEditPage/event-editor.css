@@ -3,7 +3,6 @@
 @import '../../pages/EventPage/event-page.css';
 @import '../../pages/EventPage/components/EventIntro/event-intro.css';
 @import '../../pages/EventPage/components/EventCommunity/event-community.css';
-@import '../../pages/EventPage/components/EventHosts/event-hosts.css';
 @import '../../pages/InterestPage/interest-page.css';
 
 .event-editor__form {
@@ -187,16 +186,14 @@
 
 .event-editor__hosts {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
 }
 
-.event-editor__hosts .event-hosts__row {
-  cursor: default;
-  transform: none;
-}
-
-.event-editor__hosts .event-hosts__row:hover {
-  transform: none;
+.event-editor__hosts-title {
+  @apply heading-h3;
+  margin: 0.75rem 0;
 }
 
 .event-editor__hosts-change {

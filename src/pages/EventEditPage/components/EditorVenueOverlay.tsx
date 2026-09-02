@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MapContainer, Overlay } from '@src/components';
-import './event-venue-overlay.css';
+import './editor-venue-overlay.css';
 
 type MadridVenue = {
   id: string;
@@ -137,11 +137,11 @@ export function EventVenueOverlay({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Venue & Address">
-      <div className="event-venue-overlay">
-        <div className="event-venue-overlay__search">
+      <div className="editor-venue-overlay">
+        <div className="editor-venue-overlay__search">
           <input
             type="text"
-            className="event-venue-overlay__search-input"
+            className="editor-venue-overlay__search-input"
             placeholder="Search Madrid..."
             value={query}
             onChange={event => {
@@ -150,12 +150,12 @@ export function EventVenueOverlay({
             }}
           />
           {showMatches ? (
-            <ul className="event-venue-overlay__results">
+            <ul className="editor-venue-overlay__results">
               {matches.map(venue => (
-                <li key={venue.id} className="event-venue-overlay__result">
+                <li key={venue.id} className="editor-venue-overlay__result">
                   <button
                     type="button"
-                    className="event-venue-overlay__result-button"
+                    className="editor-venue-overlay__result-button"
                     onClick={() => {
                       setSelectedId(venue.id);
                       setQuery(venueLabel(venue));
@@ -168,7 +168,7 @@ export function EventVenueOverlay({
             </ul>
           ) : null}
         </div>
-        <div className="event-venue-overlay__map">
+        <div className="editor-venue-overlay__map">
           <MapContainer
             key={selected ? `${selected.lat},${selected.lng}` : 'madrid'}
             locations={selected ? [{
@@ -182,7 +182,7 @@ export function EventVenueOverlay({
         </div>
         <button
           type="button"
-          className="event-venue-overlay__set"
+          className="editor-venue-overlay__set"
           onClick={() => {
             if (!selected) {
               return;

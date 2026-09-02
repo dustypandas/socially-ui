@@ -1,6 +1,6 @@
 import { Overlay } from '@src/components';
 import { communities } from '@src/data/stores/dummyData';
-import './event-organiser-overlay.css';
+import './editor-communities-overlay.css';
 
 type EventOrganiserOverlayProps = {
   isOpen: boolean;
@@ -11,16 +11,16 @@ type EventOrganiserOverlayProps = {
 export function EventOrganiserOverlay({ isOpen, onClose, onSelect }: EventOrganiserOverlayProps) {
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Select Community">
-      <ul className="event-organiser-overlay__list">
+      <ul className="editor-communities-overlay__list">
         {communities.map(community => (
           <li key={community.id}>
             <button
               type="button"
-              className="event-organiser-overlay__option"
+              className="editor-communities-overlay__option"
               onClick={() => onSelect(community.name)}
             >
               <img className="event-community__img" src={community.image} alt="" />
-              <span className="event-organiser-overlay__option-name">{community.name}</span>
+              <span className="editor-communities-overlay__option-name">{community.name}</span>
             </button>
           </li>
         ))}

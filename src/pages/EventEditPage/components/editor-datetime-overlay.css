@@ -1,25 +1,25 @@
 @import 'tailwindcss';
 @import '../../../globals.css';
 
-.event-datetime-overlay {
+.editor-datetime-overlay {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.event-datetime-overlay__month {
+.editor-datetime-overlay__month {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.event-datetime-overlay__month-label {
+.editor-datetime-overlay__month-label {
   @apply heading-h3;
   margin: 0;
 }
 
-.event-datetime-overlay__nav {
+.editor-datetime-overlay__nav {
   margin: 0;
   padding: 0;
   border: none;
@@ -30,20 +30,20 @@
   @apply clickable-text;
 }
 
-.event-datetime-overlay__weekdays,
-.event-datetime-overlay__days {
+.editor-datetime-overlay__weekdays,
+.editor-datetime-overlay__days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 0.25rem;
   text-align: center;
 }
 
-.event-datetime-overlay__weekday {
+.editor-datetime-overlay__weekday {
   font-size: var(--font-size-sm);
   color: var(--global-text-muted);
 }
 
-.event-datetime-overlay__day {
+.editor-datetime-overlay__day {
   margin: 0;
   padding: 0.4rem 0;
   border: none;
@@ -55,24 +55,24 @@
   @apply rounded-corners;
 }
 
-.event-datetime-overlay__day--selected {
+.editor-datetime-overlay__day--selected {
   background: var(--global-btn-purple);
   color: white;
 }
 
-.event-datetime-overlay__time {
+.editor-datetime-overlay__time {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
 }
 
-.event-datetime-overlay__time-label {
+.editor-datetime-overlay__time-label {
   @apply heading-h3;
   margin: 0;
 }
 
-.event-datetime-overlay__select {
+.editor-datetime-overlay__select {
   width: 10rem;
   margin: 0;
   padding: 0.4rem 0.75rem;
@@ -86,7 +86,7 @@
   @apply rounded-corners;
 }
 
-.event-datetime-overlay__set {
+.editor-datetime-overlay__set {
   @apply btn-purple-white;
   /* align-self: flex-start; */
 }

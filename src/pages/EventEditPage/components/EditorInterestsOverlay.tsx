@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Overlay } from '@src/components';
 import { interests } from '@src/data/stores/dummyData';
 import '../../../pages/InterestsPage/components/InterestsList/interests-list.css';
-import './event-hosts-overlay.css';
-import './event-interests-overlay.css';
+import './editor-hosts-overlay.css';
+import './editor-interests-overlay.css';
 
 type EventInterestsOverlayProps = {
   isOpen: boolean;
@@ -51,9 +51,9 @@ export function EventInterestsOverlay({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Select #interests">
-      <div className="event-interests-overlay">
+      <div className="editor-interests-overlay">
         {draft.length > 0 ? (
-          <ul className="event-interests-overlay__choices">
+          <ul className="editor-interests-overlay__choices">
             {draft.map(label => (
               <InterestChoice
                 key={label}
@@ -67,13 +67,13 @@ export function EventInterestsOverlay({
         ) : null}
         <input
           type="text"
-          className="event-interests-overlay__search"
+          className="editor-interests-overlay__search"
           placeholder="Search..."
           value={query}
           onChange={event => setQuery(event.target.value)}
         />
-        <div className="event-interests-overlay__scroll">
-          <ul className="event-interests-overlay__choices">
+        <div className="editor-interests-overlay__scroll">
+          <ul className="editor-interests-overlay__choices">
             {otherInterests.map(interest => (
               <InterestChoice
                 key={interest.label}
@@ -86,7 +86,7 @@ export function EventInterestsOverlay({
         </div>
         <button
           type="button"
-          className="event-interests-overlay__set"
+          className="editor-interests-overlay__set"
           onClick={() => onSet(draft)}
         >
           Confirm #interests

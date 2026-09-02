@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import eventPhotoPlaceholder from '@src/assets/event-photo-placeholder.webp';
 import IconLocation from '@src/assets/icon-map-marker-outline.svg?react';
-import type { EventOpenTo } from '@src/common-libs/types';
-import { ButtonsGroup, ColumnsLayout } from '@src/components';
-import { communities, members } from '@src/data/stores/dummyData';
+import type { CommunityBasic, EventOpenTo } from '@src/common-libs/types';
+import { ButtonsGroup, ColumnsLayout, MembersSmallList } from '@src/components';
 import { EventDateTimeOverlay, EventHostsOverlay, EventInterestsOverlay, EventOrganiserOverlay, EventVenueOverlay, formatReadableStartTime } from './components';
 import './event-editor.css';
 
@@ -47,16 +46,29 @@ const EMPTY_VALUES: EventEditorValues = {
   interests: [],
 };
 
+type EventEditorMember = {
+  id: string;
+  name: string;
+  avatar: string;
+};
+
+export type EventEditorData = {
+  communities: CommunityBasic[];
+  members: EventEditorMember[];
+};
+
 type EventEditorProps = {
   mode: 'create' | 'edit';
   initialValues: EventEditorPropValues;
   submitLabel: string;
+  data: EventEditorData;
 };
 
 export function EventEditor({
   mode,
   initialValues,
   submitLabel,
+  data,
 }: EventEditorProps) {
   const [values, setValues] = useState<EventEditorValues>(() => {
     const next = { ...EMPTY_VALUES, ...initialValues };
@@ -251,7 +263,7 @@ export function EventEditor({
     </div>
   );
 
-  const communityItem = communities.find(entry => entry.name === values.community);
+  const communityItem = data.communities.find(entry => entry.name === values.community);
 
   const asideFields = (
     <div className="event-editor__aside-fields">
@@ -278,22 +290,14 @@ export function EventEditor({
         </section>
       ) : null}
       <div className="event-page__divider--reverse-hidden" />
-      <section className="event-hosts event-editor__hosts">
-        <h3 className="event-hosts__title">Hosted by</h3>
-        <div className="event-hosts__list">
-          {values.hosts.flatMap(id => {
-            const host = members.find(member => member.id === id);
-            if (!host) {
-              return [];
-            }
-            return [(
-              <div key={host.id} className="event-hosts__row">
-                <img className="event-hosts__img" src={host.avatar} alt="" />
-                <span className="event-hosts__name">{host.name}</span>
-              </div>
-            )];
+      <section className="event-editor__hosts">
+        <h3 className="event-editor__hosts-title">Hosted by</h3>
+        <MembersSmallList
+          members={values.hosts.map(id => {
+            const host = data.members.find(member => member.id === id)!;
+            return { id: host.id, label: host.name, image: host.avatar };
           })}
-        </div>
+        />
         <button
           type="button"
           className="event-editor__hosts-change"

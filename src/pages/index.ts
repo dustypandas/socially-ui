@@ -3,6 +3,7 @@ export * from './HomePage/HomePage';
 export * from './HomeProfilePage/HomeProfilePage';
 export * from './CommunitiesPage/CommunitiesPageClient';
 export * from './CommunityPage/CommunityPageClient';
+export * from './CommunityEditPage/CommunityEditPageClient';
 export * from './EventsPage/EventsPageClient';
 export * from './EventPage/EventPageClient';
 export * from './EventEditPage/EventEditPageClient';

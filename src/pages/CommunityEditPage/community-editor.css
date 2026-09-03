@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@import '../../globals.css';
+@import '../CommunityPage/community-page.css';
+@import '../CommunityPage/components/CommunityHero/community-hero.css';
+@import '../CommunityPage/components/CommunityIntro/community-intro.css';
+@import '../CommunityPage/components/CommunityPanelAbout/community-panel-about.css';
+@import '../CommunityPage/components/CommunityPanelAbout/community-section-about.css';
+@import '../CommunityPage/components/CommunityPanelAbout/community-organisers.css';
+
+.community-editor__form {
+  width: 100%;
+}
+
+.community-editor__page-title {
+  @apply heading-h2;
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.community-editor__title-input {
+  @apply text-input--content;
+  text-align: left;
+}
+
+.community-editor__image {
+  position: relative;
+}
+
+.community-editor__image-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+}
+
+.community-editor__image-action {
+  @apply btn-dark-opacity;
+}
+
+.community-editor__image-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.community-editor__description {
+  @apply text-input--content;
+  text-align: left;
+  resize: none;
+  overflow: hidden;
+  min-height: 6rem;
+  margin: 0;
+}
+
+.community-editor__organisers {
+  position: relative;
+  width: 100%;
+}
+
+.community-editor__organisers-change {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.75rem;
+  @apply btn-half-white-grey;
+  @apply rounded-circle;
+}
+
+.community-editor__submit,
+.community-editor__stacked-submit {
+  @apply btn-purple-white;
+  align-self: flex-start;
+  margin-top: 1rem;
+}
+
+.community-editor__stacked-submit {
+  width: 100%;
+}
+
+@media (max-width: theme(--breakpoint-md)) {
+  /* .community-editor__submit {
+    display: none;
+  } */
+}
+
+@media (max-width: theme(--breakpoint-sm)) {
+  .community-editor__title-input {
+    text-align: center;
+  }
+}

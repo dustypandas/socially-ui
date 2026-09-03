@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react';
+import type { VenueBasic } from '@src/common-libs/types';
 import { MapContainer, Overlay } from '@src/components';
 import './editor-venue-overlay.css';
 
-type MadridVenue = {
-  id: string;
-  name: string;
-  street: string;
-  area: string;
-  lat: number;
-  lng: number;
-};
-
-const MADRID_VENUES: MadridVenue[] = [
+const VENUES: VenueBasic[] = [
   {
     id: 'polylogue',
     name: 'Espacio Polylogue',
@@ -123,15 +115,15 @@ export function EventVenueOverlay({
       return;
     }
 
-    const match = MADRID_VENUES.find(venue => venueLabel(venue) === value);
+    const match = VENUES.find(venue => venueLabel(venue) === value);
     setSelectedId(match?.id ?? null);
     setQuery(match ? venueLabel(match) : '');
   }, [isOpen, value]);
 
-  const selected = MADRID_VENUES.find(venue => venue.id === selectedId) ?? null;
+  const selected = VENUES.find(venue => venue.id === selectedId) ?? null;
   const normalizedQuery = query.trim().toLowerCase();
   const matches = normalizedQuery
-    ? MADRID_VENUES.filter(venue => venueSearchText(venue).includes(normalizedQuery))
+    ? VENUES.filter(venue => venueSearchText(venue).includes(normalizedQuery))
     : [];
   const showMatches = matches.length > 0 && (!selected || query !== venueLabel(selected));
 
@@ -198,7 +190,7 @@ export function EventVenueOverlay({
   );
 }
 
-function venueLabel(venue: MadridVenue): string {
+function venueLabel(venue: VenueBasic): string {
   const parts = [venue.name];
   if (venue.street) {
     parts.push(venue.street);
@@ -209,6 +201,6 @@ function venueLabel(venue: MadridVenue): string {
   return parts.join(', ');
 }
 
-function venueSearchText(venue: MadridVenue): string {
+function venueSearchText(venue: VenueBasic): string {
   return [venue.name, venue.street, venue.area, venueLabel(venue)].join(' ').toLowerCase();
 }

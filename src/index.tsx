@@ -5,6 +5,7 @@ import './index.css';
 import { SessionProvider } from './providers/SessionProvider';
 import {
   CommunitiesPageClient,
+  CommunityEditPageClient,
   CommunityPageClient,
   EventEditPageClient,
   EventPageClient,
@@ -21,7 +22,6 @@ import {
   SignupPage,
 } from './pages';
 import {
-  CreateCommunityPage,
   PrevCommunityPage,
   PrevEventPage,
 } from './pages-ui';
@@ -67,7 +67,8 @@ createRoot(document.getElementById('root')!).render(
         {/* part 0.3 - create content */}
         <Route path='/create-event-ui' element={<EventEditPageClient />} />
         <Route path='/edit-event-ui' element={<EventEditPageClient variant="edit" />} />
-        <Route path='/create-community-ui' element={<CreateCommunityPage />} />
+        <Route path='/create-community-ui' element={<CommunityEditPageClient />} />
+        <Route path='/edit-community-ui' element={<CommunityEditPageClient variant="edit" />} />
         {/* emails */}
         <Route path='/emails-preview-ui' element={<EmailPreviewPage />} />
         {/* prev */}

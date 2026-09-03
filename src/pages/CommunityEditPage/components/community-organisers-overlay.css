@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@import '../../../globals.css';
+
+.community-organisers-overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.community-organisers-overlay__search,
+.community-organisers-overlay__set {
+  flex-shrink: 0;
+}
+
+.community-organisers-overlay__search {
+  @apply text-input--content;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: var(--font-size-md);
+  border: none;
+}
+
+.community-organisers-overlay__set {
+  @apply btn-purple-white;
+  align-self: flex-start;
+}
+
+.community-organisers-overlay__scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 0;
+  max-height: calc(100vh - 15rem);
+  overflow-y: auto;
+}
+
+.community-organisers-overlay__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.community-organisers-overlay__option,
+.community-organisers-overlay__current-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem;
+}
+
+.community-organisers-overlay__option {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  @apply rounded-corners;
+}
+
+.community-organisers-overlay__option:hover {
+  background: var(--global-text-bg);
+}
+
+.community-organisers-overlay__avatar {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 100%;
+}
+
+.community-organisers-overlay__name {
+  min-width: 0;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+}
+
+.community-organisers-overlay__current-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.community-organisers-overlay__role {
+  font-family: 'Courier Prime', monospace;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--global-orange);
+}
+
+.community-organisers-overlay__remove {
+  margin-left: auto;
+  @apply btn-half-white-grey;
+  @apply rounded-circle;
+}

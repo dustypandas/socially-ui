@@ -1,47 +1,48 @@
 @import './auth-forms.css';
 
-.auth-login__submit-group {
+.login-page__submit-group {
   display: flex;
   flex-direction: column;
   margin-top: 0.5rem;
 }
 
-.auth-login__submit-group .auth-form__submit {
+.login-page__submit-group .auth-form__submit {
   margin-top: 0;
 }
 
-.auth-login__messages {
+.login-page__messages {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.3s ease;
 }
 
-.auth-login__messages--visible {
+.login-page__messages--visible {
   grid-template-rows: 1fr;
   margin-bottom: 1.25rem;
 }
 
-.auth-login__messages-inner {
+.login-page__messages-inner {
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.auth-login__messages .auth-form__error {
+.login-page__messages .auth-form__error {
   margin: 0;
   color: transparent;
 }
 
-.auth-login__messages .auth-form__error--visible {
+.login-page__messages--visible .auth-form__error {
   color: var(--color-red-600, #dc2626);
 }
 
-.auth-login__messages .auth-form__reset-prompt {
+.login-page__messages .auth-form__reset-prompt {
   margin: 0;
   color: var(--global-text-light);
+  visibility: hidden;
 }
 
-.auth-login__messages .auth-form__reset-prompt--hidden {
-  visibility: hidden;
+.login-page__messages--visible .auth-form__reset-prompt {
+  visibility: visible;
 }

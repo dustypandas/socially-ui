@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+@import '../../../globals.css';
+
+.search-select {
+  position: relative;
+}
+
+.search-select__input {
+  @apply text-input--content;
+  padding-left: 2.25rem;
+  padding-right: 2.25rem;
+}
+
+.search-select__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--global-text);
+  cursor: pointer;
+}
+
+.search-select__caret {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: rotate(0deg);
+  transition: transform 0.2s ease;
+}
+
+.search-select__caret--open {
+  transform: rotate(180deg);
+}
+
+.search-select__caret path {
+  fill: var(--global-text-muted);
+}
+
+.search-select__list {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  max-height: 12rem;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--light-shadow);
+  @apply rounded-corners;
+  @apply btn-shadow;
+}
+
+.search-select__item {
+  margin: 0;
+}
+
+.search-select__option {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--global-text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+
+  &:hover {
+    background: rgba(17, 44, 89, 0.04);
+  }
+}

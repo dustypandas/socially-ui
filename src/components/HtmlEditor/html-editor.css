@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '../../globals.css';
+
+.html-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.html-editor__tools {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.html-editor__tools button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--global-text-light);
+  @apply clickable-text;
+}
+
+.html-editor__input {
+  @apply text-input--content;
+  text-align: left;
+  resize: none;
+  overflow: hidden;
+  min-height: 6rem;
+}
+
+.html-editor__input:empty::before {
+  content: attr(data-placeholder);
+  color: var(--global-text-muted);
+}

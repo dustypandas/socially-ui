@@ -1,43 +1,10 @@
 @import 'tailwindcss';
 @import '../../../globals.css';
 
-.editor-communities-overlay__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.editor-communities-overlay__option {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.5rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
+.editor-communities-overlay__img {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  object-fit: cover;
   @apply rounded-corners;
-}
-
-.editor-communities-overlay__option:hover {
-  background: var(--global-text-bg);
-}
-
-.editor-communities-overlay__option .event-community__img {
-  margin-bottom: 0;
-}
-
-.editor-communities-overlay__option-name {
-  font-size: var(--font-size-md);
-  font-weight: 500;
-}
-
-.editor-communities-overlay__option--selected,
-.editor-communities-overlay__option--selected:hover {
-  background: rgba(17, 44, 89, 0.08);
 }

@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Overlay } from '@src/components';
 import { members } from '@src/data/stores/dummyData';
-import './editor-hosts-overlay.css';
+import '../../CommunityEditPage/components/editor-organisers-overlay.css';
 
 type EventHostsOverlayProps = {
   isOpen: boolean;
@@ -18,15 +18,15 @@ export function EventHostsOverlay({
 }: EventHostsOverlayProps) {
   const [draft, setDraft] = useState(selectedIds);
   const [query, setQuery] = useState('');
+  const [wasOpen, setWasOpen] = useState(isOpen);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      setDraft(selectedIds);
+      setQuery('');
     }
-
-    setDraft(selectedIds);
-    setQuery('');
-  }, [isOpen, selectedIds]);
+  }
 
   const addHost = (id: string) => {
     setDraft(current => (current.includes(id) ? current : [...current, id]));
@@ -53,27 +53,27 @@ export function EventHostsOverlay({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Select Event Hosts">
-      <div className="editor-hosts-overlay">
+      <div className="editor-organisers-overlay">
         <input
           type="text"
-          className="editor-interests-overlay__search"
+          className="editor-organisers-overlay__search"
           placeholder="Search..."
           value={query}
           onChange={event => setQuery(event.target.value)}
         />
-        <div className="editor-interests-overlay__scroll">
+        <div className="editor-organisers-overlay__scroll">
           {currentHosts.length > 0 ? (
-            <ul className="editor-communities-overlay__list">
+            <ul className="editor-organisers-overlay__list">
               {currentHosts.map(member => (
-                <li key={member.id} className="editor-hosts-overlay__current-row">
-                  <img className="member-small-item__img" src={member.avatar} alt="" />
-                  <span className="editor-hosts-overlay__current-text">
-                    <span className="editor-communities-overlay__option-name">{member.name}</span>
-                    <span className="editor-hosts-overlay__host">Host</span>
+                <li key={member.id} className="editor-organisers-overlay__current-row">
+                  <img className="editor-organisers-overlay__avatar" src={member.avatar} alt="" />
+                  <span className="editor-organisers-overlay__current-text">
+                    <span className="editor-organisers-overlay__name">{member.name}</span>
+                    <span className="editor-organisers-overlay__role">Host</span>
                   </span>
                   <button
                     type="button"
-                    className="editor-hosts-overlay__remove"
+                    className="editor-organisers-overlay__remove"
                     onClick={() => removeHost(member.id)}
                   >
                     remove
@@ -82,16 +82,16 @@ export function EventHostsOverlay({
               ))}
             </ul>
           ) : null}
-          <ul className="editor-communities-overlay__list">
+          <ul className="editor-organisers-overlay__list">
             {otherMembers.map(member => (
               <li key={member.id}>
                 <button
                   type="button"
-                  className="editor-communities-overlay__option"
+                  className="editor-organisers-overlay__option"
                   onClick={() => addHost(member.id)}
                 >
-                  <img className="member-small-item__img" src={member.avatar} alt="" />
-                  <span className="editor-communities-overlay__option-name">{member.name}</span>
+                  <img className="editor-organisers-overlay__avatar" src={member.avatar} alt="" />
+                  <span className="editor-organisers-overlay__name">{member.name}</span>
                 </button>
               </li>
             ))}
@@ -99,7 +99,7 @@ export function EventHostsOverlay({
         </div>
         <button
           type="button"
-          className="editor-interests-overlay__set"
+          className="editor-organisers-overlay__set"
           disabled={draft.length === 0}
           onClick={() => onSet(draft)}
         >

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Overlay } from '@src/components';
 import './editor-datetime-overlay.css';
 
@@ -29,13 +29,14 @@ export function EventDateTimeOverlay({
   onSet,
 }: EventDateTimeOverlayProps) {
   const [draft, setDraft] = useState<Draft>(() => draftFromValue(value));
+  const [wasOpen, setWasOpen] = useState(isOpen);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      setDraft(draftFromValue(value));
     }
-    setDraft(draftFromValue(value));
-  }, [isOpen, value]);
+  }
 
   const timeOptions = TIME_OPTIONS.includes(draft.time)
     ? TIME_OPTIONS

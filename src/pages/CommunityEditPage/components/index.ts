@@ -1,1 +1,1 @@
-export * from './CommunityOrganisersOverlay';
+export * from './EditorOrganisersOverlay';

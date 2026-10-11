@@ -16,7 +16,7 @@
   padding: 0;
 }
 
-.event-tags__link {
+.event-tags__item {
   color: var(--global-text-light);
   font-size: var(--font-size-md);
   line-height: 1.5;

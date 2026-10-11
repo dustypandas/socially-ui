@@ -53,13 +53,9 @@
   border: 0;
 }
 
-.community-editor__description {
-  @apply text-input--content;
-  text-align: left;
-  resize: none;
-  overflow: hidden;
-  min-height: 6rem;
+.community-editor__error {
   margin: 0;
+  color: var(--global-orange);
 }
 
 .community-editor__organisers {

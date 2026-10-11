@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import eventPhotoPlaceholder from '@src/assets/event-photo-placeholder.webp';
-import { ColumnsLayout, MembersSmallList, SectionTitle } from '@src/components';
+import { ColumnsLayout, HtmlEditor, MembersSmallList, SectionTitle } from '@src/components';
 import { members } from '@src/data/stores/dummyData';
-import { CommunityOrganisersOverlay } from './components';
+import { EditorOrganisersOverlay } from './components';
 import './community-editor.css';
 
 export type CommunityEditorValues = {
@@ -45,18 +45,8 @@ export function CommunityEditor({
     ...initialValues,
   }));
   const [isOrganisersOpen, setIsOrganisersOpen] = useState(false);
-  const descriptionRef = useRef<HTMLTextAreaElement>(null);
+  const [error, setError] = useState('');
   const imageInputRef = useRef<HTMLInputElement>(null);
-
-  useLayoutEffect(() => {
-    const field = descriptionRef.current;
-    if (!field) {
-      return;
-    }
-
-    field.style.height = 'auto';
-    field.style.height = `${field.scrollHeight}px`;
-  }, [values.description]);
 
   const fieldId = (name: string) => `community-${mode}-${name}`;
   const pageTitle = mode === 'edit' ? 'Update community' : 'Create a Community';
@@ -70,6 +60,11 @@ export function CommunityEditor({
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!values.description.trim()) {
+      setError('Add a description.');
+      return;
+    }
+    setError('');
   };
 
   const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -211,17 +206,13 @@ export function CommunityEditor({
               <div className="community-panel-about">
                 <section className="community-section-about">
                   <SectionTitle title="Who We Are" hideMore />
-                  <textarea
-                    ref={descriptionRef}
+                  <HtmlEditor
                     id={fieldId('description')}
-                    name="description"
-                    rows={1}
-                    className="community-section-about__content community-editor__description"
-                    placeholder="Community description..."
                     value={values.description}
-                    onChange={event => update('description', event.target.value)}
-                    required
+                    onChange={html => update('description', html)}
+                    placeholder="Community description..."
                   />
+                  {error ? <p className="community-editor__error">{error}</p> : null}
                   {submitButton('community-editor__submit')}
                 </section>
               </div>
@@ -235,7 +226,7 @@ export function CommunityEditor({
         </div>
       </section>
 
-      <CommunityOrganisersOverlay
+      <EditorOrganisersOverlay
         isOpen={isOrganisersOpen}
         selectedIds={values.organisers}
         onClose={() => setIsOrganisersOpen(false)}

@@ -1,18 +1,13 @@
 @import 'tailwindcss';
 @import '../../../../globals.css';
 
-.event-location-details__body {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
+.event-location-details__title {
+  @apply heading-h3;
+  margin: 0.75rem 0;
 }
 
 .event-location-details__info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  /* gap: 1rem; */
+  margin: 0 0.75rem 1rem;
 }
 
 .event-location-details__label {
@@ -20,41 +15,36 @@
   color: var(--global-text-muted);
 }
 
-.event-location-details__address,
-.event-location-details__metros-list {
-  margin: 0;
+.event-location-details__area {
   padding-left: 0.75rem;
   color: var(--global-text);
-  line-height: 1.5;
 }
 
-.event-location-details__name {
-  font-weight: 500;
-}
-
-.event-location-details__extra-notes,
+.event-location-details__address,
 .event-location-details__disclaimer {
-  color: var(--global-text);
+  margin-top: 0.75rem;
   font-size: var(--font-size-sm);
-  margin-top: 2rem;
 }
+
 .event-location-details__disclaimer {
   color: var(--global-text-muted);
 }
 
 .event-location-details__map {
-  width: min(100%, 26rem);
-  display: flex;
+  margin: 0 0.75rem;
 }
 
 .event-location-details__map .map-container {
-  width: 100%;
+  width: 11rem;
   margin: 0;
   border-width: 6px;
+  aspect-ratio: 1;
 }
 
-@media (max-width: theme(--breakpoint-lg)) {
-  .event-location-details__body {
-    flex-direction: column;
+@media (max-width: theme(--breakpoint-sm)) {
+  .event-location-details__map .map-container {
+    width: 100%;
+    max-width: 11rem;
+    margin: 0 auto;
   }
 }

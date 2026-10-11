@@ -11,6 +11,7 @@ export { CommunityLocations } from '../pages/CommunityPage/components/CommunityL
 export { EventCard } from './EventCard/EventCard';
 export { EventCardHorizontal } from './EventCard/EventCardHorizontal';
 export { EventTimeline } from './EventTimeline/EventTimeline';
+export { HtmlEditor } from './HtmlEditor/HtmlEditor';
 export { MapContainer } from './MapContainer/MapContainer';
 export { MemberItemBasic } from './MemberItem/MemberItemBasic';
 export { MemberItemNew } from './MemberItem/MemberItemNew';

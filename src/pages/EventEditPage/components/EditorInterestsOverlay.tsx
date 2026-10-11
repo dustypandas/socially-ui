@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Overlay } from '@src/components';
 import { interests } from '@src/data/stores/dummyData';
-import '../../../pages/InterestsPage/components/InterestsList/interests-list.css';
-import './editor-hosts-overlay.css';
+import '../../CommunityEditPage/components/editor-organisers-overlay.css';
 import './editor-interests-overlay.css';
 
 type EventInterestsOverlayProps = {
@@ -20,15 +19,15 @@ export function EventInterestsOverlay({
 }: EventInterestsOverlayProps) {
   const [draft, setDraft] = useState(selected);
   const [query, setQuery] = useState('');
+  const [wasOpen, setWasOpen] = useState(isOpen);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      setDraft(selected);
+      setQuery('');
     }
-
-    setDraft(selected);
-    setQuery('');
-  }, [isOpen, selected]);
+  }
 
   const addInterest = (label: string) => {
     setDraft(current => (current.includes(label) ? current : [...current, label]));
@@ -51,7 +50,7 @@ export function EventInterestsOverlay({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Select #interests">
-      <div className="editor-interests-overlay">
+      <div className="editor-organisers-overlay">
         {draft.length > 0 ? (
           <ul className="editor-interests-overlay__choices">
             {draft.map(label => (
@@ -67,12 +66,12 @@ export function EventInterestsOverlay({
         ) : null}
         <input
           type="text"
-          className="editor-interests-overlay__search"
+          className="editor-organisers-overlay__search"
           placeholder="Search..."
           value={query}
           onChange={event => setQuery(event.target.value)}
         />
-        <div className="editor-interests-overlay__scroll">
+        <div className="editor-organisers-overlay__scroll">
           <ul className="editor-interests-overlay__choices">
             {otherInterests.map(interest => (
               <InterestChoice
@@ -86,7 +85,7 @@ export function EventInterestsOverlay({
         </div>
         <button
           type="button"
-          className="editor-interests-overlay__set"
+          className="editor-organisers-overlay__set"
           onClick={() => onSet(draft)}
         >
           Confirm #interests
@@ -107,13 +106,17 @@ function InterestChoice({ label, count, followed, onClick }: InterestChoiceProps
   const text = count === undefined ? `#${label}` : `#${label} (${count})`;
 
   return (
-    <li className={[
-      'interests-list__item',
-      followed ? 'interests-list__item--followed' : '',
-    ].filter(Boolean).join(' ')}>
-      <button type="button" className="interests-list__item-btn" onClick={onClick}>
+    <li>
+      <button
+        type="button"
+        className={[
+          'editor-interests-overlay__choice',
+          followed && 'editor-interests-overlay__choice--selected',
+        ].filter(Boolean).join(' ')}
+        onClick={onClick}
+      >
         {text}
-        <span className="interests-list__btn-icon">+</span>
+        <span className="editor-interests-overlay__choice-icon">+</span>
       </button>
     </li>
   );

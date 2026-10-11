@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { VenueBasic } from '@src/common-libs/types';
 import { MapContainer, Overlay } from '@src/components';
-import './editor-venue-overlay.css';
+import './editor-location-overlay.css';
 
 const VENUES: VenueBasic[] = [
   {
@@ -94,31 +94,31 @@ const VENUES: VenueBasic[] = [
   },
 ];
 
-type EventVenueOverlayProps = {
+type EditorLocationOverlayProps = {
   isOpen: boolean;
   value: string;
   onClose: () => void;
   onSet: (value: string) => void;
 };
 
-export function EventVenueOverlay({
+export function EditorLocationOverlay({
   isOpen,
   value,
   onClose,
   onSet,
-}: EventVenueOverlayProps) {
+}: EditorLocationOverlayProps) {
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [wasOpen, setWasOpen] = useState(isOpen);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      const match = VENUES.find(venue => venueLabel(venue) === value);
+      setSelectedId(match?.id ?? null);
+      setQuery(match ? venueLabel(match) : '');
     }
-
-    const match = VENUES.find(venue => venueLabel(venue) === value);
-    setSelectedId(match?.id ?? null);
-    setQuery(match ? venueLabel(match) : '');
-  }, [isOpen, value]);
+  }
 
   const selected = VENUES.find(venue => venue.id === selectedId) ?? null;
   const normalizedQuery = query.trim().toLowerCase();
@@ -129,11 +129,11 @@ export function EventVenueOverlay({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Venue & Address">
-      <div className="editor-venue-overlay">
-        <div className="editor-venue-overlay__search">
+      <div className="editor-location-overlay">
+        <div className="editor-location-overlay__search">
           <input
             type="text"
-            className="editor-venue-overlay__search-input"
+            className="editor-location-overlay__search-input"
             placeholder="Search Madrid..."
             value={query}
             onChange={event => {
@@ -142,12 +142,12 @@ export function EventVenueOverlay({
             }}
           />
           {showMatches ? (
-            <ul className="editor-venue-overlay__results">
+            <ul className="editor-location-overlay__results">
               {matches.map(venue => (
-                <li key={venue.id} className="editor-venue-overlay__result">
+                <li key={venue.id} className="editor-location-overlay__result">
                   <button
                     type="button"
-                    className="editor-venue-overlay__result-button"
+                    className="editor-location-overlay__result-button"
                     onClick={() => {
                       setSelectedId(venue.id);
                       setQuery(venueLabel(venue));
@@ -160,7 +160,7 @@ export function EventVenueOverlay({
             </ul>
           ) : null}
         </div>
-        <div className="editor-venue-overlay__map">
+        <div className="editor-location-overlay__map">
           <MapContainer
             key={selected ? `${selected.lat},${selected.lng}` : 'madrid'}
             locations={selected ? [{
@@ -174,7 +174,7 @@ export function EventVenueOverlay({
         </div>
         <button
           type="button"
-          className="editor-venue-overlay__set"
+          className="editor-location-overlay__set"
           onClick={() => {
             if (!selected) {
               return;

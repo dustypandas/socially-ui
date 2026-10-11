@@ -1,15 +1,6 @@
 @import 'tailwindcss';
 @import '../../../globals.css';
 
-.editor-interests-overlay {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-height: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
-}
-
 .editor-interests-overlay__choices {
   display: flex;
   flex-wrap: wrap;
@@ -19,31 +10,28 @@
   list-style: none;
 }
 
-.editor-interests-overlay__search,
-.editor-interests-overlay__set {
-  flex-shrink: 0;
-}
-
-.editor-interests-overlay__search {
-  @apply text-input--content;
-  width: 100%;
-  text-align: left;
+.editor-interests-overlay__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--global-link-blue);
+  cursor: pointer;
   font: inherit;
-  font-size: var(--font-size-md);
-  border: none;
 }
 
-.editor-interests-overlay__set {
-  @apply btn-purple-white;
-  align-self: flex-start;
+.editor-interests-overlay__choice--selected {
+  font-weight: 700;
 }
 
-.editor-interests-overlay__scroll {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-height: 0;
-  max-height: calc(100vh - 15rem);
-  overflow-y: auto;
+.editor-interests-overlay__choice-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.editor-interests-overlay__choice--selected .editor-interests-overlay__choice-icon {
+  transform: rotate(45deg);
 }

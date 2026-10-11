@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { signupFinal } from '@src/data';
 import { countries } from './data/countries';
 import { getMadridSinceOptions } from './data/madridSinceOptions';
-import { SearchDropdown } from './components/SearchDropdown';
-import { SearchDropdownMultiple } from './components/SearchDropdownMultiple';
+import { SearchSelect } from '../inputs/SearchSelect/SearchSelect';
+import { SearchSelectMultiple } from '../inputs/SearchSelectMultiple/SearchSelectMultiple';
 import './auth-signup-final.css';
 
 const madridSinceOptions = getMadridSinceOptions();
@@ -130,7 +130,7 @@ export function AuthSignupFinal({
           I've been in Madrid since
           <span className="auth-form__label-required"> *</span>
         </label>
-        <SearchDropdown
+        <SearchSelect
           id="signup-madrid-since"
           placeholder="select year..."
           options={madridSinceOptions}
@@ -144,7 +144,7 @@ export function AuthSignupFinal({
           I previously lived in
           <span className="auth-form__label-required"> *</span>
         </label>
-        <SearchDropdownMultiple
+        <SearchSelectMultiple
           id="signup-previous-homes"
           placeholder="previous homes..."
           options={countries}

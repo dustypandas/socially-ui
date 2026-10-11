@@ -1,21 +1,21 @@
 import { useState } from 'react';
 import { Overlay } from '@src/components';
 import { members } from '@src/data/stores/dummyData';
-import './community-organisers-overlay.css';
+import './editor-organisers-overlay.css';
 
-type CommunityOrganisersOverlayProps = {
+type EditorOrganisersOverlayProps = {
   isOpen: boolean;
   selectedIds: string[];
   onClose: () => void;
   onSet: (ids: string[]) => void;
 };
 
-export function CommunityOrganisersOverlay({
+export function EditorOrganisersOverlay({
   isOpen,
   selectedIds,
   onClose,
   onSet,
-}: CommunityOrganisersOverlayProps) {
+}: EditorOrganisersOverlayProps) {
   const [draft, setDraft] = useState(selectedIds);
   const [query, setQuery] = useState('');
   const [wasOpen, setWasOpen] = useState(isOpen);
@@ -53,27 +53,27 @@ export function CommunityOrganisersOverlay({
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Select Organisers">
-      <div className="community-organisers-overlay">
+      <div className="editor-organisers-overlay">
         <input
           type="text"
-          className="community-organisers-overlay__search"
+          className="editor-organisers-overlay__search"
           placeholder="Search..."
           value={query}
           onChange={event => setQuery(event.target.value)}
         />
-        <div className="community-organisers-overlay__scroll">
+        <div className="editor-organisers-overlay__scroll">
           {currentOrganisers.length > 0 ? (
-            <ul className="community-organisers-overlay__list">
+            <ul className="editor-organisers-overlay__list">
               {currentOrganisers.map(member => (
-                <li key={member.id} className="community-organisers-overlay__current-row">
-                  <img className="community-organisers-overlay__avatar" src={member.avatar} alt="" />
-                  <span className="community-organisers-overlay__current-text">
-                    <span className="community-organisers-overlay__name">{member.name}</span>
-                    <span className="community-organisers-overlay__role">Organiser</span>
+                <li key={member.id} className="editor-organisers-overlay__current-row">
+                  <img className="editor-organisers-overlay__avatar" src={member.avatar} alt="" />
+                  <span className="editor-organisers-overlay__current-text">
+                    <span className="editor-organisers-overlay__name">{member.name}</span>
+                    <span className="editor-organisers-overlay__role">Organiser</span>
                   </span>
                   <button
                     type="button"
-                    className="community-organisers-overlay__remove"
+                    className="editor-organisers-overlay__remove"
                     onClick={() => removeOrganiser(member.id)}
                   >
                     remove
@@ -82,16 +82,16 @@ export function CommunityOrganisersOverlay({
               ))}
             </ul>
           ) : null}
-          <ul className="community-organisers-overlay__list">
+          <ul className="editor-organisers-overlay__list">
             {otherMembers.map(member => (
               <li key={member.id}>
                 <button
                   type="button"
-                  className="community-organisers-overlay__option"
+                  className="editor-organisers-overlay__option"
                   onClick={() => addOrganiser(member.id)}
                 >
-                  <img className="community-organisers-overlay__avatar" src={member.avatar} alt="" />
-                  <span className="community-organisers-overlay__name">{member.name}</span>
+                  <img className="editor-organisers-overlay__avatar" src={member.avatar} alt="" />
+                  <span className="editor-organisers-overlay__name">{member.name}</span>
                 </button>
               </li>
             ))}
@@ -99,7 +99,7 @@ export function CommunityOrganisersOverlay({
         </div>
         <button
           type="button"
-          className="community-organisers-overlay__set"
+          className="editor-organisers-overlay__set"
           disabled={draft.length === 0}
           onClick={() => onSet(draft)}
         >

@@ -304,12 +304,9 @@
   @apply clickable-text;
 }
 
-.event-editor__field-textarea {
-  @apply text-input--content;
-  text-align: left;
-  resize: none;
-  overflow: hidden;
-  min-height: 6rem;
+.event-editor__error {
+  margin: 0;
+  color: var(--global-orange);
 }
 
 .event-editor__submit,

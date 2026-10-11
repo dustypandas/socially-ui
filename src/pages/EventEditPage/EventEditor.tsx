@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import eventPhotoPlaceholder from '@src/assets/event-photo-placeholder.webp';
 import IconLocation from '@src/assets/icon-map-marker-outline.svg?react';
 import type { CommunityBasic, EventOpenTo } from '@src/common-libs/types';
-import { ButtonsGroup, ColumnsLayout, MembersSmallList } from '@src/components';
-import { EventDateTimeOverlay, EventHostsOverlay, EventInterestsOverlay, EventOrganiserOverlay, EventVenueOverlay, formatReadableStartTime } from './components';
+import { ButtonsGroup, ColumnsLayout, HtmlEditor, MembersSmallList } from '@src/components';
+import { EditorLocationOverlay, EventDateTimeOverlay, EventHostsOverlay, EventInterestsOverlay, EventOrganiserOverlay, formatReadableStartTime } from './components';
 import './event-editor.css';
 
 const OPEN_TO_LABELS: Record<EventOpenTo, string> = {
@@ -85,18 +85,8 @@ export function EventEditor({
   const [isOrganiserOpen, setIsOrganiserOpen] = useState(false);
   const [isHostsOpen, setIsHostsOpen] = useState(false);
   const [isInterestsOpen, setIsInterestsOpen] = useState(false);
-  const descriptionRef = useRef<HTMLTextAreaElement>(null);
+  const [error, setError] = useState('');
   const imageInputRef = useRef<HTMLInputElement>(null);
-
-  useLayoutEffect(() => {
-    const field = descriptionRef.current;
-    if (!field) {
-      return;
-    }
-
-    field.style.height = 'auto';
-    field.style.height = `${field.scrollHeight}px`;
-  }, [values.description]);
 
   const fieldId = (name: string) => `event-${mode}-${name}`;
   const pageTitle = mode === 'edit' ? 'Update event' : 'Create an Event';
@@ -111,6 +101,11 @@ export function EventEditor({
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!values.description.trim()) {
+      setError('Add a description.');
+      return;
+    }
+    setError('');
   };
 
   const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -323,16 +318,11 @@ export function EventEditor({
           </ButtonsGroup>
         ))}
       </div>
-      <textarea
-        ref={descriptionRef}
+      <HtmlEditor
         id={fieldId('description')}
-        name="description"
-        rows={1}
-        className="event-editor__field-textarea"
-        placeholder="Event Description..."
         value={values.description}
-        onChange={event => update('description', event.target.value)}
-        required
+        onChange={html => update('description', html)}
+        placeholder="Event Description..."
       />
       <div className="event-editor__interests">
         <span className="event-editor__interests-label">#interests:</span>
@@ -351,6 +341,7 @@ export function EventEditor({
             : '(optional) #tags...'}
         </button>
       </div>
+      {error ? <p className="event-editor__error">{error}</p> : null}
       <button type="submit" className="event-editor__submit">
         {submitLabel}
       </button>
@@ -363,7 +354,7 @@ export function EventEditor({
           setIsDateOpen(false);
         }}
       />
-      <EventVenueOverlay
+      <EditorLocationOverlay
         isOpen={isVenueOpen}
         value={values.venueName}
         onClose={() => setIsVenueOpen(false)}

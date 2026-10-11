@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { login } from '@src/data';
 import { useSession } from '@src/providers/SessionProvider';
-import './auth-login.css';
+import './login-page.css';
 
 type LoginStatus = 'idle' | 'loading';
 
@@ -80,28 +80,18 @@ export function AuthLogin({ onSuccess, onSwitchToSignup, subtitle }: AuthLoginPr
           disabled={isLoading}
           required
         />
-        <div className="auth-login__submit-group">
+        <div className="login-page__submit-group">
           <div
             className={[
-              'auth-login__messages',
-              error && 'auth-login__messages--visible',
+              'login-page__messages',
+              error && 'login-page__messages--visible',
             ].filter(Boolean).join(' ')}
           >
-            <div className="auth-login__messages-inner">
-              <div
-                className={[
-                  'auth-form__error',
-                  error && 'auth-form__error--visible',
-                ].filter(Boolean).join(' ')}
-              >
+            <div className="login-page__messages-inner">
+              <div className="auth-form__error">
                 {error || '\u00A0'}
               </div>
-              <div
-                className={[
-                  'auth-form__reset-prompt',
-                  error !== 'Incorrect email or password.' && 'auth-form__reset-prompt--hidden',
-                ].filter(Boolean).join(' ')}
-              >
+              <div className="auth-form__reset-prompt">
                 {error === 'Incorrect email or password.' ? (
                   <>
                     Can't log in?{' '}

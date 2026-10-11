@@ -1,13 +1,13 @@
 @import 'tailwindcss';
 @import '../../../globals.css';
 
-.search-dropdown-multiple {
+.search-select-multiple {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.search-dropdown-multiple__selected-list {
+.search-select-multiple__selected-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
@@ -16,11 +16,11 @@
   list-style: none;
 }
 
-.search-dropdown-multiple__selected-item {
+.search-select-multiple__selected-item {
   margin: 0;
 }
 
-.search-dropdown-multiple__selected-btn {
+.search-select-multiple__selected-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -29,7 +29,7 @@
   @apply rounded-circle;
 }
 
-.search-dropdown-multiple__selected-icon {
+.search-select-multiple__selected-icon {
   flex-shrink: 0;
   width: 1rem;
   height: 1rem;
@@ -37,6 +37,6 @@
   top: -1px;
 }
 
-.search-dropdown-multiple__selected-icon path {
+.search-select-multiple__selected-icon path {
   fill: currentColor;
 }

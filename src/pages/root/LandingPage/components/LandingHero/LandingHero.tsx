@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useRef } from 'react';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
-import { useHeroParallax } from '@src/pages/LandingPage/hooks/useHeroParallax';
-import { useWordCarousel } from '@src/pages/LandingPage/hooks/useWordCarousel';
+import { useHeroParallax } from '../../hooks/useHeroParallax';
+import { useWordCarousel } from '../../hooks/useWordCarousel';
 import './landing-hero.css';
 
 const HERO_WORDS = [

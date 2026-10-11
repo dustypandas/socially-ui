@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import type { InterestBasic } from '@src/common-libs/types';
-import type { InterestsPageMode } from '../InterestModeSelect/InterestModeSelect';
 import './interests-list.css';
 import { groupInterestsByCategory } from '../../helpers';
 
@@ -8,7 +7,7 @@ type InterestsListProps = {
   interests: InterestBasic[];
   followedInterests: InterestBasic[];
   canFollowMore: boolean;
-  mode: InterestsPageMode;
+  isFollowMode: boolean;
   onFollow: (interest: InterestBasic) => void;
   onUnfollow: (interestLabel: string) => void;
 };
@@ -17,7 +16,7 @@ export function InterestsList({
   interests,
   followedInterests,
   canFollowMore,
-  mode,
+  isFollowMode,
   onFollow,
   onUnfollow,
 }: InterestsListProps) {
@@ -30,8 +29,6 @@ export function InterestsList({
     return groupInterestsByCategory(interests);
   }, [interests]);
 
-  const isFollowMode = mode === 'follow';
-
   return (
     <div className={[
       'interests-list',
@@ -39,11 +36,11 @@ export function InterestsList({
     ].filter(Boolean).join(' ')}>
       {categoryGroups.map(group => (
         <section key={group.category} className="interests-list__category">
-          <div className="interests-list__category-title">{group.category}</div>
+          <h3 className="interests-list__category-title">{group.category}</h3>
           <ul className="interests-list__grid">
             {group.items.map(interest => {
               const isFollowed = followedSet.has(interest.label);
-              const label = `#${interest.label} (${interest.followersCount})`;
+              const label = `#${interest.label} (${interest.followersCount ?? 0})`;
 
               return (
               <li

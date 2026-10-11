@@ -24,7 +24,7 @@ export function CommunityEditPageClient({ variant }: CommunityEditPageClientProp
   const isEdit = variant === 'edit';
 
   return (
-    <PageLayout hasStaticHeader>
+    <PageLayout hasStaticHeader headerVariant="loggedIn">
       <CommunityEditor
         mode={isEdit ? 'edit' : 'create'}
         initialValues={isEdit ? EDIT_COMMUNITY_MOCK_INITIAL_VALUES : CREATE_COMMUNITY_MOCK_INITIAL_VALUES}

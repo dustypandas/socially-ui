@@ -7,8 +7,10 @@
   padding-bottom: 2rem;
 }
 
-.events-page__heading {
-  margin: 0.75rem 0 0.75rem;
+.events-page__create {
+  display: block;
+  margin: 0 0 1rem;
+  color: var(--global-link-blue);
 }
 
 .events-page__filters--main {

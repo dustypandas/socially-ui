@@ -7,6 +7,12 @@
   padding-bottom: 2rem;
 }
 
+.communities-page__create,
+.communities-page__create a {
+  margin: 0 0 1rem;
+  color: var(--global-link-blue);
+}
+
 .communities-page__filters--main {
   display: none;
   margin: 0 1rem 2rem;

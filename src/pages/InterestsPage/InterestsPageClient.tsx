@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { ColumnsLayout, PageTitle, PageLayout } from '@src/components';
-import { useSession } from '@src/providers/SessionProvider';
 import {
   FollowedInterests,
+  InterestModeSelect,
   InterestsList,
   InterestsSearchBar,
-  InterestModeSelect,
   type InterestsPageMode,
 } from './components';
 import { useInterestsStates } from './useInterestsStates';
@@ -13,7 +12,6 @@ import { hasExactInterestMatch } from './helpers';
 import './interests-page.css';
 
 export function InterestsPageClient() {
-  const { isLoggedIn } = useSession();
   const [searchQuery, setSearchQuery] = useState('');
   const [interestMode, setInterestMode] = useState<InterestsPageMode>('explore');
   const {
@@ -37,7 +35,7 @@ export function InterestsPageClient() {
   };
 
   return (
-    <PageLayout>
+    <PageLayout headerVariant="loggedIn">
       <section className="interests-page">
         <div className="width-container">
           <ColumnsLayout>
@@ -45,12 +43,12 @@ export function InterestsPageClient() {
               <PageTitle
                 title="Popular Interests"
                 backLabel="←&thinsp;Home"
-                backHref={isLoggedIn ? '#/home-ui' : '#/landing-ui'}
+                backHref="#/home-ui"
               />
               <InterestsSearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
-                showAddButton={showAddButton && interestMode === 'follow'}
+                showAddButton={interestMode === 'follow' && showAddButton}
                 isAddButtonDisabled={!canFollowMore}
                 onAdd={onAddInterest}
               />
@@ -58,7 +56,7 @@ export function InterestsPageClient() {
                 interests={filteredInterests}
                 followedInterests={followedInterests}
                 canFollowMore={canFollowMore}
-                mode={interestMode}
+                isFollowMode={interestMode === 'follow'}
                 onFollow={handleFollowInterest}
                 onUnfollow={handleUnfollowInterest}
               />

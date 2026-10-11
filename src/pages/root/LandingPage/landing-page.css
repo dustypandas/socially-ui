@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '../../globals.css';
+@import '../../../globals.css';
 
 #home-top {
   scroll-margin-top: calc(var(--global-header-height) + var(--landing-hero-height));

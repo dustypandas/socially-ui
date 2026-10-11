@@ -1,7 +1,7 @@
 import { members } from '../dummyData.ts';
 import type { MemberProfile, MemberQuestionAnswer } from '@src/common-libs/types';
 
-type SessionUser = MemberProfile & {
+export type SessionUser = MemberProfile & {
   email: string;
   password: string;
 };

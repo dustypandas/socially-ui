@@ -1,8 +1,8 @@
-import type { CommunityAvatar, CommunityBasic, CommunityEventsSummary, CommunityViewerStatus } from './community.ts';
-import type { EventAttendeesSummary, EventBasic, EventComplete, EventViewerStatus } from './event.ts';
+import type { CommunityAvatar, CommunityBasic, CommunityEventsSummary } from './community.ts';
+import type { EventAttendeesSummary, EventBasic, EventComplete } from './event.ts';
 import type { HomeFeedInterest, InterestBasic, InterestFollowerRole } from './interest.ts';
 import type { CommunityMemberWithCommunityAvatar, HomeFeedMember, MemberAvatar, MemberFollower, MemberProfile, MemberQuestionAnswer } from './member.ts';
-import type { Link, MapLocation } from './primitives.ts';
+import type { CommunityViewerStatus, EventViewerStatus, Link, MapLocation } from './primitives.ts';
 
 export type HomeSectionId =
   | 'upcoming-events'

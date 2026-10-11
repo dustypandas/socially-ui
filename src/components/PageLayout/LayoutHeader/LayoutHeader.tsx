@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import IconUser from '@src/assets/icon-user-outline.svg?react';
-// import { AuthOverlay } from '@src/components/AuthForms/AuthOverlay';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
 import './layout-header.css';
 
-export type LayoutHeaderVariant = 'loggedOut' | 'loggedIn' | 'auth' | 'auth2';
+export type LayoutHeaderVariant = 'loggedOut' | 'loggedIn' | 'auth';
 
 type HeaderNavLink = {
   label: string;
@@ -16,6 +15,8 @@ const mainNavLinks: HeaderNavLink[] = [
   { label: 'Communities', href: '#/communities-ui' },
 ];
 
+const PROFILE_HREF = '#/members/member-8';
+
 type LayoutHeaderProps = {
   isHomePage?: boolean;
   variant?: LayoutHeaderVariant;
@@ -26,10 +27,8 @@ export function LayoutHeader({
   variant = 'loggedOut',
 }: LayoutHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // const [isAuthOverlayOpen, setIsAuthOverlayOpen] = useState(false);
-  const isAuth2 = variant === 'auth2';
-  const showLoggedOutAuth = variant === 'loggedOut';
-  const showProfileLink = variant === 'loggedIn';
+  const isLoggedOut = variant === 'loggedOut';
+  const isLoggedIn = variant === 'loggedIn';
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -43,32 +42,20 @@ export function LayoutHeader({
   return (
     <header className={[
       'layout-header',
-      isAuth2 && 'layout-header--auth2',
       isMenuOpen && 'layout-header--menu-open',
     ].filter(Boolean).join(' ')}>
       <div className="layout-header__container width-container">
-        {isAuth2 ? (
-          <div className="layout-header__logo layout-header__logo--static">
-            <img
-              className="layout-header__logo-image"
-              src="../../../assets/logo-socially.png"
-              alt="socially madrid"
-            />
-          </div>
-        ) : (
-          <a
-            href={variant === 'loggedIn' ? '#/home-ui' : '#/landing-ui'}
-            className="layout-header__logo-link"
-            onClick={handleLogoClick}
-          >
-            <img
-              className="layout-header__logo"
-              src="../../../assets/logo-socially.png"
-              alt="socially madrid"
-            />
-          </a>
-        )}
-        {!isAuth2 && (
+        <a
+          href={isLoggedIn ? '#/home-ui' : '#/landing-ui'}
+          className="layout-header__logo-link"
+          onClick={handleLogoClick}
+        >
+          <img
+            className="layout-header__logo"
+            src="../../../assets/logo-socially.png"
+            alt="socially madrid"
+          />
+        </a>
         <div className="layout-header__right">
           <button
             type="button"
@@ -88,39 +75,32 @@ export function LayoutHeader({
                 {link.label}
               </a>
             ))}
-            {showLoggedOutAuth && (
-              <>
-                <a
-                  href="#/signup-ui"
-                  className="layout-header__join-link"
-                  onClick={closeMenu}
-                  // onClick={event => {
-                  //   event.preventDefault();
-                  //   closeMenu();
-                  //   setIsAuthOverlayOpen(true);
-                  // }}
-                >
-                  Join Us
-                </a>
-              </>
+            {isLoggedOut && (
+              <a
+                href="#/signup-ui"
+                className="layout-header__join-link"
+                onClick={closeMenu}
+              >
+                Join us
+              </a>
+            )}
+            {isLoggedIn && (
+              <a
+                href="#/landing-ui"
+                className="layout-header__nav-link"
+                onClick={closeMenu}
+              >
+                Log out
+              </a>
             )}
           </nav>
-          {showProfileLink && (
-            <a href="#/one-member-ui" className="layout-header__profile" onClick={closeMenu}>
+          {isLoggedIn && (
+            <a href={PROFILE_HREF} className="layout-header__profile" onClick={closeMenu}>
               <IconUser className="layout-header__profile-icon" />
             </a>
           )}
         </div>
-        )}
       </div>
-      {/* showLoggedOutAuth && (
-        <AuthOverlay
-          isOpen={isAuthOverlayOpen}
-          initialMode="signup"
-          authIntent={{ intent: 'fresh' }}
-          onClose={() => setIsAuthOverlayOpen(false)}
-        />
-      ) */}
     </header>
   );
 }

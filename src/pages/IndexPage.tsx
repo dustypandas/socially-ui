@@ -66,12 +66,14 @@ export function IndexPage() {
       <a href='#/login-ui'>Login ui</a>
       <span>
         &emsp;<a href='#/reset-password-ui'>Reset password ui</a>
+        &emsp;&emsp;&emsp;<a href='#/reset-password-final-ui'>Reset password final step</a>
       </span>
     </div>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <a href='#/signup-ui'>Signup ui</a>
       <span>
-        &emsp;<a href='#/signup-final-ui'>Signup final step</a>
+        &emsp;<a href='#/signup-verify-ui'>Signup verify</a>
+        &emsp;&emsp;&emsp;<a href='#/signup-final-ui'>Signup final step</a>
       </span>
     </div>
 

@@ -2,7 +2,7 @@ import IconGroup from '@src/assets/icon-group-outline.svg?react';
 import IconStar from '@src/assets/icon-star.svg?react';
 import type { CommunityViewerStatus } from '@src/common-libs/types';
 import { CommunityActionButtons } from '../CommunityActionButtons/CommunityActionButtons';
-import type { CommunityPanelId } from '../CommunityNav/CommunityNav';
+import type { CommunityPanelId } from '../../accessControl';
 import './community-intro.css';
 
 type CommunityIntroProps = {

@@ -26,22 +26,6 @@
   gap: 1.5rem;
 }
 
-.layout-header--auth2 .layout-header__container {
-  justify-content: center;
-}
-
-.layout-header__logo--static {
-  display: block;
-  flex-shrink: 0;
-  cursor: default;
-}
-
-.layout-header__logo--static .layout-header__logo-image {
-  display: block;
-  height: 2.5rem;
-  width: auto;
-}
-
 .layout-header__logo-link {
   flex-shrink: 0;
   @apply wiggle-link;

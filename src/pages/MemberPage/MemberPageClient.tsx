@@ -15,8 +15,10 @@ export function MemberPageClient({ variant }: MemberPageClientProps) {
     return null;
   }
 
+  const headerVariant = !variant || variant === 'public' ? 'loggedOut' : 'loggedIn';
+
   return (
-    <PageLayout hasStaticHeader>
+    <PageLayout hasStaticHeader headerVariant={headerVariant}>
       <section className="member-page">
         <div className="width-container">
           <ColumnsLayout>

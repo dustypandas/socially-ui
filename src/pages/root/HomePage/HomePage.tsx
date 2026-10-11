@@ -97,7 +97,7 @@ export function HomePage() {
   }));
 
   return (
-    <PageLayout>
+    <PageLayout headerVariant="loggedIn">
       <section className="home-page">
         <div id="home-top" />
         <div className="width-container">

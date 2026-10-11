@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { markRouteLoaded } from '@src/helpers/shouldPlayEntry';
-import { useSession } from '@src/providers/SessionProvider';
 import { LayoutHeader, type LayoutHeaderVariant } from './LayoutHeader/LayoutHeader';
 import { LayoutFooter } from './LayoutFooter/LayoutFooter';
 import './page-layout.css';
@@ -24,8 +23,7 @@ export function PageLayout({
   headerVariant,
 }: PageLayoutProps) {
   const { pathname } = useLocation();
-  const { isLoggedIn } = useSession();
-  const resolvedHeaderVariant = headerVariant ?? (isLoggedIn ? 'loggedIn' : 'loggedOut');
+  const resolvedHeaderVariant = headerVariant ?? 'loggedOut';
   const isHomePage = pathname === '/landing-ui' || pathname === '/home-ui';
 
   // scroll to top whenever new route is loaded

@@ -17,7 +17,7 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
   }
 
   return (
-    <PageLayout>
+    <PageLayout headerVariant="loggedOut">
       <section className="interest-page">
         <div className="width-container">
           <ColumnsLayout>

@@ -1,18 +1,18 @@
 import { useRef, useState } from 'react';
 import eventPhotoPlaceholder from '@src/assets/event-photo-placeholder.webp';
 import IconLocation from '@src/assets/icon-map-marker-outline.svg?react';
-import type { CommunityBasic, EventOpenTo } from '@src/common-libs/types';
+import type { CommunityBasic, EventVisibilityOption } from '@src/common-libs/types';
 import { ButtonsGroup, ColumnsLayout, HtmlEditor, MembersSmallList } from '@src/components';
 import { EditorLocationOverlay, EventDateTimeOverlay, EventHostsOverlay, EventInterestsOverlay, EventOrganiserOverlay, formatReadableStartTime } from './components';
 import './event-editor.css';
 
-const OPEN_TO_LABELS: Record<EventOpenTo, string> = {
+const OPEN_TO_LABELS: Record<EventVisibilityOption, string> = {
   public: 'Anyone',
-  selective: 'Members',
-  inviteOnly: 'Invite Only',
+  member: 'Members',
+  private: 'Invite Only',
 };
 
-const OPEN_TO_OPTIONS = (Object.keys(OPEN_TO_LABELS) as EventOpenTo[])
+const OPEN_TO_OPTIONS = (Object.keys(OPEN_TO_LABELS) as EventVisibilityOption[])
   .map(value => ({ value, label: OPEN_TO_LABELS[value] }));
 
 export type EventEditorValues = {
@@ -42,7 +42,7 @@ const EMPTY_VALUES: EventEditorValues = {
   description: '',
   community: '',
   hosts: [],
-  openTo: 'selective',
+  openTo: 'member',
   interests: [],
 };
 
@@ -265,7 +265,7 @@ export function EventEditor({
       {communityItem ? (
         <section className="event-community">
           <div className="event-community__header">
-            <img className="event-community__img" src={communityItem.image} alt="" />
+            <img className="event-community__img" src={communityItem.imageUrl} alt="" />
             <div className="event-community__title-group">
               <div className="event-community__label">Organised by</div>
               <div className="event-community__name">{communityItem.name}</div>
@@ -290,7 +290,7 @@ export function EventEditor({
         <MembersSmallList
           members={values.hosts.map(id => {
             const host = data.members.find(member => member.id === id)!;
-            return { id: host.id, label: host.name, image: host.avatar };
+            return { id: host.id, slug: host.id, label: host.name, imageUrl: host.avatar };
           })}
         />
         <button

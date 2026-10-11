@@ -3,7 +3,7 @@ export type SignupFinalPayload = {
   lastName: string;
   password: string;
   madridSince: string;
-  livingNear?: string;
+  homeArea?: string;
   previousHomes: string[];
 };
 

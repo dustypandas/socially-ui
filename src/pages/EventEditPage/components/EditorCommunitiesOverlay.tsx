@@ -20,7 +20,7 @@ export function EventOrganiserOverlay({ isOpen, onClose, onSelect }: EventOrgani
               className="editor-organisers-overlay__option"
               onClick={() => onSelect(community.name)}
             >
-              <img className="editor-communities-overlay__img" src={community.image} alt="" />
+              <img className="editor-communities-overlay__img" src={community.imageUrl} alt="" />
               <span className="editor-organisers-overlay__name">{community.name}</span>
             </button>
           </li>

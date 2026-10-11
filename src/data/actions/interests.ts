@@ -44,6 +44,7 @@ export async function addInterest(newInterest: string): Promise<void> {
     label: normalisedLabel,
     category: 'General',
     followerIds: [sessionUser.id],
+    followersCount: 1,
   });
   tempFollowedInterests.push(normalisedLabel);
 }

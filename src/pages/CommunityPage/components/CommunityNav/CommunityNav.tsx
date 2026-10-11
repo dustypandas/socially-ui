@@ -12,8 +12,6 @@ import {
 import { CommunityActionButtons } from '../CommunityActionButtons/CommunityActionButtons';
 import './community-nav.css';
 
-export type { CommunityPanelId };
-
 const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'events', label: 'Events' },

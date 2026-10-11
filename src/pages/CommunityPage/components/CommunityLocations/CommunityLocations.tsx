@@ -3,7 +3,7 @@ import { MapContainer } from '../../../../components/MapContainer/MapContainer';
 import './community-locations.css';
 
 type CommunityLocationsProps = {
-  locations: Array<MapLocation & { id: string }>;
+  locations: MapLocation[];
   title?: string;
 };
 

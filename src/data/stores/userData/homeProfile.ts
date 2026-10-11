@@ -1,5 +1,5 @@
 import { communities, members, toMemberAvatar } from '../dummyData.ts';
-import type { CommunityBasic, HomeEventIdsMap, HomeProfileMember, HomeSectionId } from '@src/common-libs/types';
+import type { CommunityBasic, HomeEventIdsMap, HomeFeedMember, HomeSectionId } from '@src/common-libs/types';
 
 export const tempResolvedHomeSections: HomeSectionId[] = [];
 
@@ -30,38 +30,32 @@ export const homeFreshCommunities: CommunityBasic[] = [
   id => communities.find(community => community.id === id)!,
 );
 
-export const homeNewMembers: HomeProfileMember[] = [
+export const homeNewMembers: HomeFeedMember[] = [
   {
     ...toMemberAvatar(members[1]),
     communityName: communities[1].name,
-    basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', answer: '1 Year' },
-      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'UK' },
-    ],
-    otherDetails: [
-      { id: '5-minute-topic', question: "what's your 5 minute topic?", answer: 'Rock climbing' },
+    questionAnswers: [
+      { question: 'In Madrid since', answer: '1 Year' },
+      { question: 'Previously lived in', answer: 'UK' },
+      { question: "what's your 5 minute topic?", answer: 'Rock climbing' },
     ],
   },
   {
     ...toMemberAvatar(members[5]),
     communityName: communities[0].name,
-    basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', answer: '1 Year' },
-      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'China' },
-    ],
-    otherDetails: [
-      { id: 'fun-topic', question: "What would be a fun topic for future stories?", answer: 'Cherished memories' },
+    questionAnswers: [
+      { question: 'In Madrid since', answer: '1 Year' },
+      { question: 'Previously lived in', answer: 'China' },
+      { question: 'What would be a fun topic for future stories?', answer: 'Cherished memories' },
     ],
   },
   {
     ...toMemberAvatar(members[14]),
     communityName: communities[3].name,
-    basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', answer: '6 Months' },
-      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'Germany' },
-    ],
-    otherDetails: [
-      { id: 'how-long-dancing', question: "For how long have you been dancing?", answer: '4 years' },
+    questionAnswers: [
+      { question: 'In Madrid since', answer: '6 Months' },
+      { question: 'Previously lived in', answer: 'Germany' },
+      { question: 'For how long have you been dancing?', answer: '4 years' },
     ],
   },
 ];

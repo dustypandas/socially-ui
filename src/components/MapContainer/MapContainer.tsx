@@ -32,7 +32,7 @@ const markerIcon = Leaflet.divIcon({
 });
 
 type MapLocation = {
-  id: string;
+  id?: string;
   lat: number;
   lng: number;
   label?: string;
@@ -79,8 +79,8 @@ export function MapContainer({ locations, zoom = 13, isWide = false }: MapContai
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <MarkerClusterGroup chunkedLoading maxClusterRadius={50}>
-          {locations.map(location => (
-            <Marker key={location.id} position={[location.lat, location.lng]} icon={markerIcon}>
+          {locations.map((location, index) => (
+            <Marker key={`${location.lat}-${location.lng}-${index}`} position={[location.lat, location.lng]} icon={markerIcon}>
               {location.label && <Popup>{location.label}</Popup>}
             </Marker>
           ))}

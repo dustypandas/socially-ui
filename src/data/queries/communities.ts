@@ -15,9 +15,9 @@ import { getFollowedInterests } from './interests.ts';
 import type {
   CommunityAvatar,
   CommunityBasic,
-  CommunityEntryConditions,
+  CommunityJoinConditions,
+  CommunityMemberStatus,
   MapLocation,
-  MemberCommunity,
 } from '@src/common-libs/types';
 import type { CommunityScope } from '@src/common-libs/helpers';
 
@@ -73,13 +73,13 @@ export async function getOneCommunity(): Promise<CommunityBasic> {
   return communities.find(community => community.id === 'polylogue-madrid')!;
 }
 
-export async function getEntryConditionsForOneCommunity(): Promise<CommunityEntryConditions> {
+export async function getEntryConditionsForOneCommunity(): Promise<CommunityJoinConditions> {
   // await new Promise(resolve => setTimeout(resolve, 1000));
 
   return entryConditionsForOneCommunity;
 }
 
-export async function getRecentLocationsForOneCommunity(): Promise<Array<MapLocation & { id: string }>> {
+export async function getRecentLocationsForOneCommunity(): Promise<MapLocation[]> {
   return recentLocationsForOneCommunity;
 }
 
@@ -97,7 +97,7 @@ export async function resolveCommunityMemberRequests(
 
 export async function getSessionCommunityStatus(
   communityId: string,
-): Promise<MemberCommunity['status'] | null> {
+): Promise<CommunityMemberStatus | null> {
   if (!sessionState.isLoggedIn) {
     return null;
   }

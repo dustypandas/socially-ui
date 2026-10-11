@@ -14,8 +14,8 @@ const member = members[7];
 export const sessionUser: SessionUser = {
   id: member.id,
   label: member.name.split(' ')[0]!,
-  image: './assets/dummy-data/member-sam.jpg',
-  href: '#/one-member-ui',
+  slug: member.id,
+  imageUrl: './assets/dummy-data/member-sam.jpg',
   lat: member.lat,
   lng: member.lng,
   firstName: 'James',
@@ -23,17 +23,16 @@ export const sessionUser: SessionUser = {
   city: 'Madrid, Spain',
   inCurrCitySince: new Date('2020-01'),
   prevCountries: ['United Kingdom'],
-  livingNear: 'Tribunal',
+  homeArea: 'Tribunal',
   email: 'test@test.com',
   password: 'test',
 };
 
 export const sessionUserQuestionResponses: MemberQuestionAnswer[] = [
   {
-    id: 'in-madrid-since',
+    questionId: 'in-madrid-since',
+    memberId: member.id,
     question: 'For how long have you been in Madrid?',
     answer: '2 Years',
   },
 ];
-
-export type { SessionUser };

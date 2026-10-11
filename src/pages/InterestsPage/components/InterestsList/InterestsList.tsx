@@ -1,15 +1,15 @@
 import { useMemo } from 'react';
-import type { Interest } from '@src/common-libs/types';
+import type { InterestBasic } from '@src/common-libs/types';
 import type { InterestsPageMode } from '../InterestModeSelect/InterestModeSelect';
 import './interests-list.css';
 import { groupInterestsByCategory } from '../../helpers';
 
 type InterestsListProps = {
-  interests: Interest[];
-  followedInterests: Interest[];
+  interests: InterestBasic[];
+  followedInterests: InterestBasic[];
   canFollowMore: boolean;
   mode: InterestsPageMode;
-  onFollow: (interest: Interest) => void;
+  onFollow: (interest: InterestBasic) => void;
   onUnfollow: (interestLabel: string) => void;
 };
 
@@ -43,7 +43,7 @@ export function InterestsList({
           <ul className="interests-list__grid">
             {group.items.map(interest => {
               const isFollowed = followedSet.has(interest.label);
-              const label = `#${interest.label} (${interest.followerIds?.length ?? 0})`;
+              const label = `#${interest.label} (${interest.followersCount})`;
 
               return (
               <li

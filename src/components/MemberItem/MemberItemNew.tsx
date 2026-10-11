@@ -1,15 +1,15 @@
-import type { HomeProfileMember } from '@src/common-libs/types';
+import type { HomeFeedMember } from '@src/common-libs/types';
 import { MemberItemBase } from './MemberItemBase';
 
 type MemberItemNewProps = {
-  member: HomeProfileMember;
+  member: HomeFeedMember;
 };
 
 export function MemberItemNew({ member }: MemberItemNewProps) {
   return (
     <MemberItemBase
       member={member}
-      questionAnswers={[...member.basicDetails, ...member.otherDetails]}
+      questionAnswers={member.questionAnswers}
       headline={(
         <>
           <span className="member-item__name member-item__name--bold">{member.label}</span>

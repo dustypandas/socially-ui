@@ -1,9 +1,9 @@
-import type { Interest, MemberFollower } from '@src/common-libs/types';
+import type { InterestBasic, MemberFollower } from '@src/common-libs/types';
 import { MapContainer } from '@src/components';
 import './followed-interests.css';
 
 type FollowedInterestsProps = {
-  followedInterests: Interest[];
+  followedInterests: InterestBasic[];
   maxFollowed: number;
   mapFollowers: MemberFollower[];
   onUnfollow: (interestName: string) => void;

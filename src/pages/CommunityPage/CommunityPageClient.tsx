@@ -20,6 +20,10 @@ import './community-page.css';
 export function CommunityPageClient({ variant }: CommunityPageClientProps) {
   const {
     communityPageData,
+    communityMembers,
+    communityMemberRequests,
+    reviews,
+    joinConditions,
     viewerStatus,
     hasResolvedMemberRequests,
     resolveMemberRequests,
@@ -89,7 +93,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
 
   const requestBadgeCount = hasResolvedMemberRequests
     ? 0
-    : communityPageData.communityMemberRequests?.length ?? 0;
+    : communityMemberRequests.length;
 
   const shouldUseExactValue = communityPageData.isOrganiser === true;
 
@@ -105,14 +109,14 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
         <div id="community-hero" className="width-container community-page__hero">
           <ColumnsLayout>
             <ColumnsLayout.Main>
-              <CommunityHero image={communityPageData.image} name={communityPageData.name} />
+              <CommunityHero image={communityPageData.imageUrl} name={communityPageData.name} />
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside asideWidth="min(380px, 38%)">
               <CommunityIntro
                 name={communityPageData.name}
                 memberCount={communityPageData.membersCount}
-                rating={communityPageData.rating}
-                ratingCount={communityPageData.ratingCount}
+                rating={communityPageData.ratingValue}
+                ratingCount={communityPageData.ratingsCount}
                 viewerStatus={communityPageData.viewerStatus}
                 isOrganiser={communityPageData.isOrganiser === true}
                 onJoinBtnClick={handleJoinBtnClick}
@@ -136,11 +140,11 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
         <div className="width-container community-page__content">
           {activePanel === 'about' && (
             <CommunityPanelAbout
-              descriptionHtml={communityPageData.descriptionHtml}
-              futureEvents={communityPageData.futureEvents}
-              pastEvents={communityPageData.pastEvents}
-              pastEventsTotalCount={communityPageData.pastEventsTotalCount}
-              reviews={communityPageData.reviewsForOneCommunity}
+              descriptionHtml={communityPageData.description}
+              futureEvents={communityPageData.eventsSummary.visibleFutureEvents}
+              pastEvents={communityPageData.eventsSummary.visiblePastEvents}
+              pastEventsTotalCount={communityPageData.eventsSummary.pastEventsCount}
+              reviews={reviews}
               organisers={communityPageData.organisers}
               recentLocations={communityPageData.recentLocations}
               onMoreEventsClick={() => handleNavigateClick('events')}
@@ -152,8 +156,8 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
           {activePanel === 'events' && canRenderLoginGatedPanel(viewerStatus) && (
             <CommunityPanelEvents
               key={eventFilter}
-              futureEvents={communityPageData.futureEvents}
-              pastEvents={communityPageData.pastEvents}
+              futureEvents={communityPageData.eventsSummary.visibleFutureEvents}
+              pastEvents={communityPageData.eventsSummary.visiblePastEvents}
               eventFilter={eventFilter}
               onEventFilterChange={setEventFilter}
               onScrollToTop={scrollToTop}
@@ -164,8 +168,8 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
           )}
           {activePanel === 'members' && canRenderMemberGatedPanel(viewerStatus) && (
             <CommunityPanelMembers
-              members={communityPageData.communityMembers}
-              memberRequests={communityPageData.communityMemberRequests}
+              members={communityMembers}
+              memberRequests={communityMemberRequests}
               isOrganiser={communityPageData.isOrganiser === true}
               requestBadgeCount={requestBadgeCount}
               onRequestsViewed={resolveMemberRequests}
@@ -176,7 +180,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
           )}
           {activePanel === 'reviews' && (
             <CommunityPanelReviews
-              reviews={communityPageData.reviewsForOneCommunity}
+              reviews={reviews}
               onScrollToTop={scrollToTop}
               shouldUseExactValue={shouldUseExactValue}
               requireMemberAccess={requireMemberAccess}
@@ -196,7 +200,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
 
       <CommunityOverlayJoin
         communityId={communityPageData.id}
-        entryConditions={communityPageData.entryConditions}
+        entryConditions={joinConditions}
         isOpen={isJoinOverlayOpen}
         title="Join this community"
         onClose={handleJoinOverlayClose}

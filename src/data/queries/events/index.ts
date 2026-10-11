@@ -1,27 +1,13 @@
 import { events, eventsForOneInterest, futureEventsForOneCommunity, ORGANISERS, pastEventsForOneCommunity, reviewsForOneEvent } from '../../stores/dummyData.ts';
 import { sessionState, tempEventStatusesMap } from '../../stores/userData/index.ts';
-import type { Event, EventBasic, EventViewerStatus } from '@src/common-libs/types';
+import type { EventBasic, EventComplete, EventViewerStatus } from '@src/common-libs/types';
 import { type EventsFilterParams, shuffleArray } from '@src/common-libs/helpers';
 import { getSessionCommunityStatus } from '../communities.ts';
 import { filterEvents } from './filters.ts';
 
-const EVENT_INTERESTS_BY_ID: Record<string, string[]> = {
-  'lightning-talks': ['ai'],
-  'psychedelic-sharing-circle': ['psychedelics'],
-  'urban-sketching': ['painting'],
-  'open-air-lindy-hop-class': ['tango'],
-  'wine-tasting-event': ['cooking'],
-};
-
-const tempEvents: EventBasic[] = events.map(event => ({
-  ...event,
-  hosts: [],
-  eventInterests: EVENT_INTERESTS_BY_ID[event.id],
-}));
-
 export async function getFilteredEvents(params: EventsFilterParams): Promise<EventBasic[]> {
   return filterEvents(
-    tempEvents,
+    events,
     params.interestQuery,
     params.timeFilter,
     params.openToFilter,
@@ -49,25 +35,23 @@ export async function getPastEventsForOneCommunity(): Promise<EventBasic[]> {
   return pastEventsForOneCommunity;
 }
 
-export async function getOneEvent(): Promise<Event> {
+export async function getOneEvent(): Promise<EventComplete> {
   const event = events.find(event => event.id === 'lightning-talks')!;
 
   return {
     ...event,
     hosts: [ORGANISERS.achi, ORGANISERS.peter],
-    addressLocation: {
+    communityId: 'polylogue-madrid',
+    venue: {
+      id: 'polylogue',
       name: 'Espacio Polylogue',
       label: 'Palacio',
       lat: 40.4254,
       lng: -3.7038,
-      address: [
-        'Calle de la Escalinata 8',
-      ],
-      postcode: '28013 Madrid',
-      nearestMetros: ['Ópera', 'Sol'],
-      extraComments: 'Ring the buzzer for Polylogue. Venue is on the 2nd floor.',
+      address: 'Calle de la Escalinata 8, 28013 Madrid',
+      nearestMetro: 'Ópera',
     },
-    descriptionHtml: `<p>
+    description: `<p>
         5 Speakers, 5 minute presentations, 5 diverse topics! 🙌⚡️
       </p>
       <p>

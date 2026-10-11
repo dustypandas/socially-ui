@@ -1,7 +1,7 @@
-import type { EventAttendees } from '@src/common-libs/types';
+import type { EventAttendeesSummary } from '@src/common-libs/types';
 
-export function getAttendeesLabel(attendees: EventAttendees): string {
-  const { count, avatars } = attendees;
+export function getAttendeesLabel(attendees: EventAttendeesSummary): string {
+  const { attendeesCount: count, visibleAttendees: avatars } = attendees;
 
   if (count <= avatars.length) {
     const names = avatars.slice(0, count).map(avatar => avatar.label);

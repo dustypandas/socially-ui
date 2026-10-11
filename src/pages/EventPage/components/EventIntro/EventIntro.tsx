@@ -1,16 +1,16 @@
 import IconLocation from '@src/assets/icon-map-marker-outline.svg?react';
-import type { AddressLocation } from '@src/common-libs/types';
+import type { MapLocation } from '@src/common-libs/types';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
 import './event-intro.css';
 
 type EventIntroProps = {
   title: string;
   startTime: Date;
-  addressLocation: AddressLocation;
-  canViewExactAddress: boolean;
+  location: MapLocation;
+  address?: string;
 };
 
-export function EventIntro({ title, startTime, addressLocation, canViewExactAddress }: EventIntroProps) {
+export function EventIntro({ title, startTime, location, address }: EventIntroProps) {
 
   const {
     monthShort,
@@ -47,14 +47,10 @@ export function EventIntro({ title, startTime, addressLocation, canViewExactAddr
           </div>
           <div className="event-intro__attribute-details">
             <div className="event-intro__attribute-primary">
-              {canViewExactAddress
-                ? addressLocation.name
-                : addressLocation.label}
+              {location.label || 'Madrid'}
             </div>
             <div className="event-intro__attribute-secondary">
-              {canViewExactAddress
-                ? `${addressLocation.address.join(', ')}, ${addressLocation.label}`
-                : 'Exact location visible for attendees'}
+              {address || 'Exact location visible for attendees'}
             </div>
           </div>
         </button>

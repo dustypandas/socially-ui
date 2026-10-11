@@ -19,11 +19,10 @@ export function nameAndOthersLabel(members: { label: string }[]): ReactNode {
 
 export function getMapLocationsFromEvents(
   events: EventBasic[],
-): Array<MapLocation & { id: string }> {
+): MapLocation[] {
   return events.map(event => ({
-    id: event.id,
-    label: event.location.label,
-    lat: event.location.lat,
-    lng: event.location.lng,
+    label: event.mapLocation.label,
+    lat: event.mapLocation.lat,
+    lng: event.mapLocation.lng,
   }));
 }

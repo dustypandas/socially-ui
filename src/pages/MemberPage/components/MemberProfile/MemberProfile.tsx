@@ -12,7 +12,7 @@ export function MemberProfile({ member }: MemberProfileProps) {
 
   return (
     <section className="member-profile">
-      <img className="member-profile__avatar" src={member.image} alt="" />
+      <img className="member-profile__avatar" src={member.imageUrl} alt="" />
       <h1 className="member-profile__name">{member.label}</h1>
       <div className="member-profile__details">
         <div className="member-profile__detail-group">
@@ -21,7 +21,7 @@ export function MemberProfile({ member }: MemberProfileProps) {
         </div>
         <div className="member-profile__detail-group">
           <div className="member-profile__detail-label">Near:</div>
-          <div className="member-profile__detail-value">{member.livingNear}</div>
+          <div className="member-profile__detail-value">{member.homeArea}</div>
         </div>
         <div className="member-profile__detail-group">
           <div className="member-profile__detail-label">Previously lived in:</div>

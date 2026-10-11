@@ -1,11 +1,11 @@
 import { SectionTitle } from '@src/components';
-import type { HomeProfilePopularInterest } from '@src/common-libs/types';
+import type { HomeFeedInterest } from '@src/common-libs/types';
 import './home-profile-popular-interests.css';
 
 const MAX_VISIBLE_INTERESTS = 12;
 
 type HomeProfilePopularInterestsProps = {
-  interests: HomeProfilePopularInterest[];
+  interests: HomeFeedInterest[];
 };
 
 export function HomeProfilePopularInterests({ interests }: HomeProfilePopularInterestsProps) {
@@ -22,7 +22,7 @@ export function HomeProfilePopularInterests({ interests }: HomeProfilePopularInt
         {visibleInterests.map(interest => (
           <li key={interest.label} className="home-profile-popular-interests__item">
             <a href="#/one-interest-ui" className="home-profile-popular-interests__link">
-              #{interest.label} ({interest.followerIds?.length ?? 0})
+              #{interest.label} ({interest.followersCount})
             </a>
             {interest.newFollowersCount != null && interest.newFollowersCount > 0 && (
               <div className="home-profile-popular-interests__new-followers">

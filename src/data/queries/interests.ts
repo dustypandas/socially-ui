@@ -2,7 +2,7 @@ import {
   interests,
   members,
 } from '../stores/dummyData.ts';
-import type { HomeProfilePopularInterest, Interest, Link, MemberFollower } from '@src/common-libs/types';
+import type { HomeFeedInterest, InterestBasic, InterestComplete, Link, MemberFollower } from '@src/common-libs/types';
 import {
   tempFollowedInterests,
   tempInterestExternalLinks,
@@ -14,15 +14,15 @@ import { shuffleArray } from '@src/common-libs/helpers';
 const MAX_HOME_POPULAR_INTERESTS = 12;
 const MAX_HOME_PROFILE_POPULAR_INTERESTS = 12;
 
-export async function getHomePopularInterests(): Promise<Interest[]> {
+export async function getHomePopularInterests(): Promise<InterestBasic[]> {
   return shuffleArray(
     interests
-      .sort((a, b) => (b.followerIds?.length ?? 0) - (a.followerIds?.length ?? 0))
+      .sort((a, b) => b.followersCount - a.followersCount)
       .slice(0, MAX_HOME_POPULAR_INTERESTS),
   );
 }
 
-export async function getHomeProfilePopularInterests(): Promise<HomeProfilePopularInterest[]> {
+export async function getHomeProfilePopularInterests(): Promise<HomeFeedInterest[]> {
   return tempInterests.slice(0, MAX_HOME_PROFILE_POPULAR_INTERESTS).map(interest => ({
     ...interest,
     newFollowersCount: Math.floor(Math.random() * 5) + 1,
@@ -36,7 +36,7 @@ export async function getInterestsMemberFollowers(selectedInterests: string[]): 
   for (const interestLabel of selectedInterests) {
     const interestData = tempInterests.find(i => i.label === interestLabel);
     if (interestData) {
-      for (const id of interestData.followerIds ?? []) {
+      for (const id of interestData.followerIds) {
         ids.add(id);
       }
     }
@@ -52,7 +52,7 @@ export async function getInterestExternalLinks(): Promise<Link[]> {
   return [...tempInterestExternalLinks];
 }
 
-export async function getFilteredInterests(searchQuery: string): Promise<Interest[]> {
+export async function getFilteredInterests(searchQuery: string): Promise<InterestBasic[]> {
   const normalisedQuery = searchQuery.trim().toLowerCase();
   if (!normalisedQuery) return tempInterests;
 
@@ -61,7 +61,7 @@ export async function getFilteredInterests(searchQuery: string): Promise<Interes
   );
 }
 
-export async function getFollowedInterests(): Promise<Interest[]> {
+export async function getFollowedInterests(): Promise<InterestBasic[]> {
   return tempFollowedInterests.flatMap(label => {
     const interest = tempInterests.find(i => i.label === label);
     return interest ? [interest] : [];
@@ -76,6 +76,6 @@ export async function getCanFollowMore(): Promise<boolean> {
   return tempFollowedInterests.length < tempMaxFollowedInterests;
 }
 
-export async function getOneInterest(): Promise<Interest> {
+export async function getOneInterest(): Promise<InterestComplete> {
   return interests.find(interest => interest.label === 'spanish')!;
 }

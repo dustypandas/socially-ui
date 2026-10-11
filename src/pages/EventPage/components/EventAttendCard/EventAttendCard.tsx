@@ -1,11 +1,11 @@
 import { forwardRef, type ReactNode } from 'react';
 import IconMore from '@src/assets/icon-more-outline.svg?react';
-import type { EventAttendee, EventViewerStatus } from '@src/common-libs/types';
+import type { EventViewerStatus, MemberAvatar } from '@src/common-libs/types';
 import { getAttendeesLabel } from '@src/helpers/labelHelpers';
 import './event-attend-card.css';
 
 type EventAttendCardProps = {
-  profiles: EventAttendee[];
+  profiles: MemberAvatar[];
   attendeeCount: number;
   priceLabel?: string;
   className?: string;
@@ -137,7 +137,7 @@ function getHeaderLabel(
 }
 
 type AttendeesSectionProps = {
-  profiles: EventAttendee[];
+  profiles: MemberAvatar[];
   attendeeCount: number;
   isClickable: boolean;
   onAttendeesClick: () => void;
@@ -156,14 +156,14 @@ function AttendeesSection({
           <img
             key={profile.id}
             className="event-attend-card__avatar"
-            src={profile.image}
+            src={profile.imageUrl}
             alt=""
             style={{ zIndex: 20 - index }}
           />
         ))}
       </div>
       <span className="event-attend-card__attendees-label">
-        {getAttendeesLabel({ count: attendeeCount, avatars: profiles })}
+        {getAttendeesLabel({ attendeesCount: attendeeCount, visibleAttendees: profiles })}
       </span>
     </>
   );

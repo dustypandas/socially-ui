@@ -1,10 +1,10 @@
-import type { MemberCommunity, MemberQuestionAnswer } from '@src/common-libs/types';
+import type { CommunityMemberWithCommunityAvatar } from '@src/common-libs/types';
 import { communities } from '../../stores/dummyData.ts';
 import { tempMemberCommunitiesMap } from '../../stores/userData/index.ts';
 
 export async function joinCommunity(
   communityId: string,
-  responses: MemberQuestionAnswer[],
+  responses: { question: string; response: string }[],
 ): Promise<void> {
   void responses;
   await new Promise(resolve => setTimeout(resolve, 1000));
@@ -20,16 +20,15 @@ export async function joinCommunity(
     return;
   }
 
-  const engagement: MemberCommunity = {
+  const engagement: CommunityMemberWithCommunityAvatar = {
     id: community.id,
+    slug: community.slug,
     name: community.name,
-    image: community.image,
-    href: community.href,
-    description: community.description,
+    imageUrl: community.imageUrl,
+    descriptionText: community.descriptionText,
     attendedCount: 0,
     hostedCount: 0,
-    joinedSince: new Date(),
-    lastActivity: new Date(),
+    createdAt: new Date(),
     status: 'pending',
   };
 

@@ -1,5 +1,5 @@
-import type { MemberCommunity } from '@src/common-libs/types';
+import type { CommunityMemberWithCommunityAvatar } from '@src/common-libs/types';
 
-export const tempMemberCommunitiesMap: Record<string, MemberCommunity> = {};
+export const tempMemberCommunitiesMap: Record<string, CommunityMemberWithCommunityAvatar> = {};
 
 export const tempResolvedCommunityMemberRequests: string[] = [];

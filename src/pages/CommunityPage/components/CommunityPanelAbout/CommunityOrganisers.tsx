@@ -1,4 +1,5 @@
 import IconContact from '@src/assets/icon-email-outline.svg?react';
+import { MEMBER_PAGE_HREF } from '@src/common-libs/helpers';
 import type { MemberAvatar } from '@src/common-libs/types';
 import { nameAndOthersLabel } from '@src/pages/CommunityPage/helpers';
 import './community-organisers.css';
@@ -17,7 +18,7 @@ export function CommunityOrganisers({ organisers }: CommunityOrganisersProps) {
         {primaryOrganiser && (
           <img
             className="community-organisers__avatar"
-            src={primaryOrganiser.image}
+            src={primaryOrganiser.imageUrl}
             alt=""
           />
         )}
@@ -25,7 +26,7 @@ export function CommunityOrganisers({ organisers }: CommunityOrganisersProps) {
           <div className="community-organisers__label">
             {nameAndOthersLabel(organisers)}
           </div>
-          <a href={organisers[0].href} className="community-organisers__contact">
+          <a href={MEMBER_PAGE_HREF} className="community-organisers__contact">
             <IconContact className="community-organisers__contact-icon" />
             <span>contact</span>
           </a>

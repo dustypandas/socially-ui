@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Interest, InterestsPageData, MemberFollower } from '@src/common-libs/types';
+import type { InterestBasic, InterestsPageData, MemberFollower } from '@src/common-libs/types';
 import {
   addInterest as addInterestApi,
   followInterest,
@@ -10,19 +10,19 @@ import {
 
 export function useInterestsStates(searchQuery: string) {
   const pageDataRef = useRef<InterestsPageData | null>(null);
-  const [filteredInterests, setFilteredInterests] = useState<Interest[]>([]);
-  const [followedInterests, setFollowedInterests] = useState<Interest[]>([]);
+  const [filteredInterests, setFilteredInterests] = useState<InterestBasic[]>([]);
+  const [followedInterests, setFollowedInterests] = useState<InterestBasic[]>([]);
   const [memberFollowers, setMemberFollowers] = useState<MemberFollower[]>([]);
   const [canFollowMore, setCanFollowMore] = useState(true);
   const [maxFollowedInterests, setMaxFollowedInterests] = useState(0);
 
-  const applyPageData = useCallback((data: InterestsPageData, filteredInterests?: Interest[]) => {
+  const applyPageData = useCallback((data: InterestsPageData, filteredInterests?: InterestBasic[]) => {
     pageDataRef.current = data;
     setFilteredInterests(filteredInterests ?? data.filteredInterests);
     setFollowedInterests(data.followedInterests);
-    setMemberFollowers(data.memberFollowers);
-    setCanFollowMore(data.canFollowMore);
-    setMaxFollowedInterests(data.maxFollowedInterests);
+    setMemberFollowers(data.otherFollowersOfMyInterests);
+    setCanFollowMore(data.followedInterests.length < data.maxFollowedInterestsCount);
+    setMaxFollowedInterests(data.maxFollowedInterestsCount);
   }, []);
 
   // load initial data
@@ -53,7 +53,7 @@ export function useInterestsStates(searchQuery: string) {
   }, [searchQuery, applyPageData]);
 
   // optimistic update
-  const handleFollowInterest = useCallback(async (interest: Interest) => {
+  const handleFollowInterest = useCallback(async (interest: InterestBasic) => {
     const prev = { followedInterests, canFollowMore, memberFollowers };
     setFollowedInterests(current => [...current, interest]);
     setCanFollowMore(current => current && followedInterests.length + 1 < maxFollowedInterests);

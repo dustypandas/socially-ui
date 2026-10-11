@@ -1,52 +1,59 @@
-import { MemberAvatar, MemberQuestion, MemberQuestionAnswer } from "./member";
+import type { EventBasic } from './event.ts';
+import type { InterestLabel } from './interest.ts';
+import type { CommunityMemberBasic, MemberAvatar, MemberQuestion, MemberQuestionAnswer } from './member.ts';
+import type { CommunityMemberStatus } from './primitives.ts';
 
 export type CommunityAvatar = {
   id: string;
+  slug: string;
   name: string;
-  image: string;
-  href: string;
-  description: string;
+  imageUrl: string;
+  descriptionText: string;
 };
 
 export type CommunityBasic =
 & CommunityAvatar
 & {
+  description: string;
   membersCount: number;
-  rating: number;
-  ratingCount: number;
+  ratingValue: number;
+  ratingsCount: number;
   interests: string[];
 };
 
-export type Community =
-& Omit<CommunityBasic, 'description'>
-& {
-  descriptionHtml: string;
+export type CommunityEventsSummary = {
+  futureEventsCount: number;
+  visibleFutureEvents: EventBasic[];
+  pastEventsCount: number;
+  visiblePastEvents: EventBasic[];
 };
 
 export type CommunityQuestion =
-& MemberQuestion
+& Omit<MemberQuestion, 'id'>
 & {
+  questionId: string;
+  position: number;
   isRequired?: boolean;
 };
 
-type CommunityEntryRule = string; // placeholder
-
-export type CommunityEntryConditions = {
+export type CommunityJoinConditions = {
   questions: CommunityQuestion[];
-  rules?: CommunityEntryRule[];
-}
+  rules?: string[];
+};
+
+export type CommunityMemberWithMemberAvatar =
+& CommunityMemberBasic
+& MemberAvatar
+& {
+  topInterests: InterestLabel[];
+  attendedCount: number;
+  hostedCount: number;
+};
 
 export type CommunityMemberRequest =
 & MemberAvatar
 & {
-  basicDetails: MemberQuestionAnswer[];
-  otherDetails: MemberQuestionAnswer[];
+  questionAnswers: Pick<MemberQuestionAnswer, 'question' | 'answer'>[];
+  status: Extract<CommunityMemberStatus, 'pending' | 'member' | 'rejected'>;
+  createdAt: Date;
 };
-
-export type CommunityViewerStatus =
-| 'visitor' // logged in, but not a member of the community
-| 'pending' // requested to join community, not yet approved
-| 'member' // is a member of the community
-| 'rejected' // rejected to join community
-| 'banned' // rejected or banned from community
-| null; // not logged in

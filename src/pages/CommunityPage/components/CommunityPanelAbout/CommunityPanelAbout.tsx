@@ -14,7 +14,7 @@ type CommunityPanelAboutProps = {
   pastEventsTotalCount: number;
   reviews: EventReview[];
   organisers: MemberAvatar[];
-  recentLocations: Array<MapLocation & { id: string }>;
+  recentLocations: MapLocation[];
   shouldUseExactValue?: boolean;
   onPastEventsClick?: () => void;
   onMoreEventsClick?: () => void;

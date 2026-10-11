@@ -28,7 +28,7 @@ export function MemberPageClient({ variant }: MemberPageClientProps) {
               <MemberInterests interests={interests} />
               <div className="member-page__divider--hidden" />
               <MemberCommunities communities={communities} />
-              <MemberAbout about={memberPageData.about} />
+              <MemberAbout questionAnswers={memberPageData.questionAnswers} />
             </ColumnsLayout.Main>
           </ColumnsLayout>
         </div>

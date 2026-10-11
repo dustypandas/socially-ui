@@ -18,19 +18,20 @@ export async function addReview(
   const newReview: EventReview = {
     event: {
       id: event.id,
+      slug: event.slug,
       title: event.title,
-      href: event.href,
     },
     member: {
       id: sessionUser.id,
+      slug: sessionUser.slug,
       label: sessionUser.label,
-      image: sessionUser.image,
-      href: sessionUser.href,
+      imageUrl: sessionUser.imageUrl,
     },
     communityId,
-    rating: review.rating,
+    ratingValue: review.rating,
     content: review.content,
-    date: new Date(),
+    createdAt: new Date(),
+    updatedAt: new Date(),
   };
 
   reviewsForOneEvent.unshift(newReview);

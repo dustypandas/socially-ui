@@ -1,16 +1,7 @@
-import type { Community, CommunityAvatar, CommunityBasic, CommunityEntryConditions, CommunityMemberRequest, CommunityViewerStatus } from './community.ts';
-import type { Event, EventAttendees, EventBasic, EventReview, EventViewerStatus } from './event.ts';
-import type { HomeProfilePopularInterest, Interest } from './interest.ts';
-import type {
-  CommunityMember,
-  HomeProfileMember,
-  MemberAbout,
-  MemberAvatar,
-  MemberCommunity,
-  MemberFollower,
-  MemberInterest,
-  MemberProfile,
-} from './member.ts';
+import type { CommunityAvatar, CommunityBasic, CommunityEventsSummary, CommunityViewerStatus } from './community.ts';
+import type { EventAttendeesSummary, EventBasic, EventComplete, EventViewerStatus } from './event.ts';
+import type { HomeFeedInterest, InterestBasic, InterestFollowerRole } from './interest.ts';
+import type { CommunityMemberWithCommunityAvatar, HomeFeedMember, MemberAvatar, MemberFollower, MemberProfile, MemberQuestionAnswer } from './member.ts';
 import type { Link, MapLocation } from './primitives.ts';
 
 export type HomeSectionId =
@@ -19,54 +10,52 @@ export type HomeSectionId =
   | 'new-members'
   | 'popular-interests';
 
-export type HomePageData = {
-  popularInterests: Interest[];
-  upcomingEvents: EventBasic[];
-};
-
-export type HomeProfileEventScope = 'myInterests' | 'attending' | 'discover';
+export type HomeEventsScope = 'myInterests' | 'attending' | 'discover';
 
 export type HomeEventIdsMap = Record<string, true>;
 
-export type HomeProfilePageData = {
+export type LandingPageData = {
+  popularInterests: InterestBasic[];
   upcomingEvents: EventBasic[];
-  eventScopeIds: Record<HomeProfileEventScope, HomeEventIdsMap>;
+};
+
+export type HomePageData = {
+  firstName: string;
+  upcomingEvents: EventBasic[];
+  eventIdsByScope: Record<HomeEventsScope, HomeEventIdsMap>;
   freshCommunities: CommunityBasic[];
-  newMembers: HomeProfileMember[];
-  popularInterests: HomeProfilePopularInterest[];
+  newMembers: HomeFeedMember[];
+  popularInterests: HomeFeedInterest[];
 };
 
 export type InterestsPageData = {
-  filteredInterests: Interest[];
-  followedInterests: Interest[];
-  memberFollowers: MemberFollower[];
-  maxFollowedInterests: number;
-  canFollowMore: boolean;
+  filteredInterests: InterestBasic[];
+  followedInterests: InterestBasic[];
+  otherFollowersOfMyInterests: MemberFollower[];
+  maxFollowedInterestsCount: number;
 };
 
 export type InterestPageData = {
   interestLabel: string;
   memberFollowers: MemberFollower[];
-  memberFollowersCount: number; // can be much more than membersFollowers.length
+  memberFollowersCount: number;
   relatedEvents: EventBasic[];
   relatedCommunities: CommunityBasic[];
   externalLinks?: Link[];
 };
-
 
 export type EventsPageData = {
   filteredEvents: EventBasic[];
 };
 
 export type EventPageData =
-& Event
+& EventComplete
 & {
   community: CommunityAvatar;
-  attendees: EventAttendees;
-  viewerStatus: EventViewerStatus | null;
-  communityEntryConditions?: CommunityEntryConditions;
-  isHost?: boolean;
-  hasReviewed?: boolean;
+  attendeesSummary: EventAttendeesSummary;
+  viewerStatus: EventViewerStatus;
+  isHost: boolean;
+  hasBeenReviewed: boolean;
 };
 
 export type CommunitiesPageData = {
@@ -74,26 +63,19 @@ export type CommunitiesPageData = {
 };
 
 export type CommunityPageData =
-& Community
+& CommunityBasic
 & {
   organisers: MemberAvatar[];
-  communityMembers: CommunityMember[];
-  communityMemberRequests?: CommunityMemberRequest[];
-  reviewsForOneCommunity: EventReview[];
-  futureEventsTotalCount: number;
-  futureEvents: EventBasic[];
-  pastEventsTotalCount: number;
-  pastEvents: EventBasic[];
-  recentLocations: Array<MapLocation & { id: string }>;
-  entryConditions?: CommunityEntryConditions;
-  viewerStatus?: CommunityViewerStatus | null;
-  isOrganiser?: boolean;
+  eventsSummary: CommunityEventsSummary;
+  recentLocations: MapLocation[];
+  viewerStatus: CommunityViewerStatus;
+  isOrganiser: boolean;
 };
 
 export type MemberPageData =
 & MemberProfile
 & {
-  memberInterests: MemberInterest[];
-  memberCommunities: MemberCommunity[];
-  about: MemberAbout;
+  questionAnswers: Pick<MemberQuestionAnswer, 'question' | 'answer'>[];
+  interests: InterestFollowerRole[];
+  communities: CommunityMemberWithCommunityAvatar[];
 };

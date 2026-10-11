@@ -1,9 +1,9 @@
 import { MemberItemNew, SectionTitle } from '@src/components';
-import type { HomeProfileMember } from '@src/common-libs/types';
+import type { HomeFeedMember } from '@src/common-libs/types';
 import './home-profile-new-members.css';
 
 type HomeProfileNewMembersProps = {
-  members: HomeProfileMember[];
+  members: HomeFeedMember[];
 };
 
 const MAX_MEMBERS_TO_SHOW = 3;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { CommunityMember, CommunityMemberRequest } from '@src/common-libs/types';
+import type { CommunityMemberRequest, CommunityMemberWithMemberAvatar } from '@src/common-libs/types';
 import { ColumnsLayout, MemberItemBasic, MemberItemRequest } from '@src/components';
 import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
 import {
@@ -11,7 +11,7 @@ import './community-panel-members.css';
 const PAGE_SIZE = 20;
 
 type CommunityPanelMembersProps = {
-  members: CommunityMember[];
+  members: CommunityMemberWithMemberAvatar[];
   memberRequests?: CommunityMemberRequest[];
   isOrganiser?: boolean;
   requestBadgeCount?: number;
@@ -128,10 +128,10 @@ export function CommunityPanelMembers({
 }
 
 function getFilteredMembers(
-  members: CommunityMember[],
+  members: CommunityMemberWithMemberAvatar[],
   filter: CommunityMemberFilterId,
   query: string,
-): CommunityMember[] {
+): CommunityMemberWithMemberAvatar[] {
   const visibleMembers = filter === 'organisers'
     ? members.filter(member => member.isOrganiser)
     : members;
@@ -156,7 +156,7 @@ function filterByLabel<T extends { label: string }>(items: T[], query: string): 
 }
 
 function getMembersSectionTitle(
-  members: CommunityMember[],
+  members: CommunityMemberWithMemberAvatar[],
   memberRequests: CommunityMemberRequest[],
   filter: CommunityMemberFilterId,
 ): string {

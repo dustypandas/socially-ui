@@ -9,20 +9,49 @@ export type MapLocation = {
   lng: number;
 };
 
-export type AddressLocation =
-& MapLocation
-& {
-  name: string;
-  address: string[];
-  postcode: string;
-  nearestMetros: string[];
-  extraComments?: string;
-};
-
 export type Link = {
   label: string;
   href: string;
 };
+
+export type Engagement = {
+  attendedCount: number;
+  hostedCount: number;
+  createdAt: Date;
+};
+
+export type Venue =
+& MapLocation
+& {
+  id: string;
+  name: string;
+  address: string;
+  nearestMetro: string;
+};
+
+export type CommunityMemberStatus =
+| 'pending'
+| 'member'
+| 'rejected'
+| 'banned'
+| 'former';
+
+export type EventAttendeeStatus =
+| 'attending'
+| 'late'
+| 'notAttending'
+| 'waitlisted';
+
+export type EventVisibilityOption = 'public' | 'member' | 'private';
+
+export type CommunityViewerStatus =
+| CommunityMemberStatus
+| 'visitor'
+| null;
+
+export type EventViewerStatus =
+| CommunityViewerStatus
+| EventAttendeeStatus;
 
 export type AuthIntentId =
   | 'fresh'

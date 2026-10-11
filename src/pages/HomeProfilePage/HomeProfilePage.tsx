@@ -3,7 +3,7 @@ import {
   ColumnsLayout,
   PageLayout,
 } from '@src/components';
-import type { HomeSectionId, HomeProfilePageData } from '@src/common-libs/types';
+import type { HomePageData, HomeSectionId } from '@src/common-libs/types';
 import {
   HomeProfileNav,
   type HomeProfileNavItem,
@@ -13,7 +13,7 @@ import {
   HomeProfileUpcomingEvents,
 } from './components';
 import { useHomeResolveSections } from './hooks/useHomeResolveSections';
-import { ensureSession, getHomeProfilePageData } from '@src/data';
+import { ensureSession, getHomePageData } from '@src/data';
 import { useSession } from '@src/providers/SessionProvider';
 import './home-profile-page.css';
 
@@ -26,14 +26,14 @@ type HomeProfileVisibleSection = {
 
 export function HomeProfilePage() {
   const { sessionUser, refreshSession } = useSession();
-  const [homeProfilePageData, setHomeProfilePageData] = useState<HomeProfilePageData | null>(null);
+  const [homeProfilePageData, setHomeProfilePageData] = useState<HomePageData | null>(null);
 
   useEffect(() => {
     void ensureSession().then(refreshSession);
   }, [refreshSession]);
 
   useEffect(() => {
-    getHomeProfilePageData().then(setHomeProfilePageData);
+    getHomePageData().then(setHomeProfilePageData);
   }, []);
 
   const communities = homeProfilePageData?.freshCommunities ?? [];
@@ -48,7 +48,7 @@ export function HomeProfilePage() {
       content: (
         <HomeProfileUpcomingEvents
           events={homeProfilePageData?.upcomingEvents ?? []}
-          eventScopeIds={homeProfilePageData?.eventScopeIds ?? {
+          eventIdsByScope={homeProfilePageData?.eventIdsByScope ?? {
             myInterests: {},
             attending: {},
             discover: {},

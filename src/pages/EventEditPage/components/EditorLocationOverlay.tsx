@@ -1,94 +1,105 @@
 import { useState } from 'react';
-import type { VenueBasic } from '@src/common-libs/types';
+import type { Venue } from '@src/common-libs/types';
 import { MapContainer, Overlay } from '@src/components';
 import './editor-location-overlay.css';
 
-const VENUES: VenueBasic[] = [
+const VENUES: Venue[] = [
   {
     id: 'polylogue',
     name: 'Espacio Polylogue',
-    street: 'Calle de la Escalinata 8',
-    area: 'Palacio',
+    nearestMetro: '',
+    address: 'Calle de la Escalinata 8',
+    label: 'Palacio',
     lat: 40.4254,
     lng: -3.7038,
   },
   {
     id: 'palacio',
     name: 'Madrid Palacio',
-    street: '',
-    area: 'Palacio',
+    nearestMetro: '',
+    address: '',
+    label: 'Palacio',
     lat: 40.4155,
     lng: -3.7141,
   },
   {
     id: 'tropicana',
     name: 'Tropicana',
-    street: '',
-    area: 'Chueca',
+    nearestMetro: '',
+    address: '',
+    label: 'Chueca',
     lat: 40.4227,
     lng: -3.6978,
   },
   {
     id: 'centro',
     name: 'Centro',
-    street: '',
-    area: 'Centro',
+    nearestMetro: '',
+    address: '',
+    label: 'Centro',
     lat: 40.4168,
     lng: -3.7038,
   },
   {
     id: 'centrocentro',
     name: 'CentroCentro',
-    street: '',
-    area: 'Centro',
+    nearestMetro: '',
+    address: '',
+    label: 'Centro',
     lat: 40.4189,
     lng: -3.6919,
   },
   {
     id: 'retiro',
     name: 'Parque del Retiro',
-    street: '',
-    area: 'Retiro',
+    nearestMetro: '',
+    address: '',
+    label: 'Retiro',
     lat: 40.4153,
     lng: -3.6844,
   },
   {
     id: 'wine-bar',
     name: 'Wine Bar',
-    street: '',
-    area: 'Malasaña',
+    nearestMetro: '',
+    address: '',
+    label: 'Malasaña',
     lat: 40.424,
     lng: -3.702,
   },
   {
     id: 'cafe-comercial',
     name: 'Café Comercial',
-    street: '',
-    area: 'Bilbao',
+    nearestMetro: '',
+    address: '',
+    label: 'Bilbao',
     lat: 40.4201,
     lng: -3.7035,
   },
   {
     id: 'prado',
     name: 'Museo del Prado',
-    street: '',
-    area: 'Retiro',
+    nearestMetro: '',
+    address: '',
+    label: 'Retiro',
     lat: 40.4138,
     lng: -3.6921,
   },
   {
     id: 'malasana',
     name: 'Malasaña',
-    street: '',
-    area: 'Malasaña',
+    nearestMetro: '',
+    address: '',
+    label: 'Malasaña',
     lat: 40.4267,
     lng: -3.7037,
   },
   {
     id: 'chueca',
     name: 'Chueca',
-    street: '',
-    area: 'Chueca',
+    nearestMetro: '',
+    address: '',
+    label: 'Chueca',
     lat: 40.4227,
     lng: -3.6978,
   },
@@ -190,17 +201,17 @@ export function EditorLocationOverlay({
   );
 }
 
-function venueLabel(venue: VenueBasic): string {
+function venueLabel(venue: Venue): string {
   const parts = [venue.name];
-  if (venue.street) {
-    parts.push(venue.street);
+  if (venue.address) {
+    parts.push(venue.address);
   }
-  if (venue.area && venue.area !== venue.name) {
-    parts.push(venue.area);
+  if (venue.label && venue.label !== venue.name) {
+    parts.push(venue.label);
   }
   return parts.join(', ');
 }
 
-function venueSearchText(venue: VenueBasic): string {
-  return [venue.name, venue.street, venue.area, venueLabel(venue)].join(' ').toLowerCase();
+function venueSearchText(venue: Venue): string {
+  return [venue.name, venue.address, venue.label, venueLabel(venue)].join(' ').toLowerCase();
 }

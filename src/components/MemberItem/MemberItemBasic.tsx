@@ -1,10 +1,10 @@
 import IconMessage from '@src/assets/icon-message-outline.svg?react';
 import IconMore from '@src/assets/icon-more-outline.svg?react';
-import type { CommunityMember } from '@src/common-libs/types';
+import type { CommunityMemberWithMemberAvatar } from '@src/common-libs/types';
 import { MemberItemBase } from './MemberItemBase';
 
 type MemberItemBasicProps = {
-  member: CommunityMember;
+  member: CommunityMemberWithMemberAvatar;
 };
 
 export function MemberItemBasic({ member }: MemberItemBasicProps) {

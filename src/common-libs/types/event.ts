@@ -1,73 +1,46 @@
-import type { CommunityAvatar, CommunityViewerStatus } from './community.ts';
-import type { InterestBasic } from './interest.ts';
 import type { MemberAvatar } from './member.ts';
-import type { AddressLocation, MapLocation } from './primitives.ts';
-
-// export type EventPageCommunity = {
-//   name: string;
-//   img: string;
-//   details: string;
-// };
+import type { EventVisibilityOption, MapLocation, Venue } from './primitives.ts';
 
 export type EventLink = {
   id: string;
+  slug: string;
   title: string;
-  href: string;
 };
 
-export type EventOpenTo =
-| 'public' // anyone can join
-| 'selective' // only members can join 
-| 'inviteOnly'; // only manually invited/approved members can join
+export type EventAttendeesSummary = {
+  attendeesCount: number;
+  visibleAttendees: MemberAvatar[];
+};
 
 export type EventBasic =
 & EventLink
 & {
-  image: string;
-  location: MapLocation;
-  attendees: EventAttendees;
-  rating: number;
-  ratingCount: number;
+  imageUrl: string;
+  mapLocation: MapLocation;
   startTime: Date;
-  // startTimeCardLabel: string;
-  openTo: EventOpenTo;
-  community: Pick<CommunityAvatar, 'name' | 'href'>;
+  endTime?: Date;
+  visibility: EventVisibilityOption;
+  descriptionText: string;
+  attendeesSummary: EventAttendeesSummary;
+  ratingValue: number;
+  ratingsCount: number;
+};
+
+export type EventComplete = EventBasic & {
   description: string;
-};
-
-export type Event =
-& EventBasic
-& {
+  interests: string[];
+  communityId: string;
+  venue: Venue;
   hosts: MemberAvatar[];
-  addressLocation: AddressLocation;
-  descriptionHtml: string;
-  interests?: string[];
   reviews?: EventReview[];
-};
-
-export type EventAttendee =
-& MemberAvatar
-& {
-  topInterests: InterestBasic[];
-};
-
-export type EventAttendees = {
-  count: number;
-  avatars: EventAttendee[];
 };
 
 export type EventReview = {
   event: EventLink;
   member: MemberAvatar;
   communityId: string;
-  rating: number;
-  content: string;
-  date: Date;
+  ratingValue: number;
+  content?: string;
+  createdAt: Date;
+  updatedAt: Date;
 };
-
-export type EventViewerStatus =
-| CommunityViewerStatus
-| 'attending' // rsvp'd attending
-| 'late' // rsvp'd will be late 
-| 'notAttending' // rsvp'd not attending
-| 'waitlisted'; // rsvp'd attending, but event is full (notify later)

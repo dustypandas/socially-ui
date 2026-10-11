@@ -117,7 +117,7 @@ function getFilteredReviews(
 ): EventReview[] {
   const ratingFiltered = filter === 'all'
     ? reviews
-    : reviews.filter(review => review.rating === Number(filter));
+    : reviews.filter(review => review.ratingValue === Number(filter));
 
   const normalizedQuery = query.trim().toLowerCase();
   if (normalizedQuery.length === 0) {
@@ -126,7 +126,7 @@ function getFilteredReviews(
 
   return ratingFiltered.filter(review => (
     review.member.label.toLowerCase().includes(normalizedQuery)
-    || review.content.toLowerCase().includes(normalizedQuery)
+    || (review.content ?? '').toLowerCase().includes(normalizedQuery)
     || review.event.title.toLowerCase().includes(normalizedQuery)
   ));
 }
@@ -143,7 +143,7 @@ const EMPTY_RATING_COUNTS_MAP: CommunityReviewRatingCountsMap = {
 
 function buildRatingCountsMap(reviews: EventReview[]): CommunityReviewRatingCountsMap {
   return reviews.reduce((counts, review) => {
-    const key = String(review.rating) as RatingCountKey;
+    const key = String(review.ratingValue) as RatingCountKey;
     counts[key] += 1;
     return counts;
   }, { ...EMPTY_RATING_COUNTS_MAP });

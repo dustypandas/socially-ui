@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { CommunityEntryConditions } from '@src/common-libs/types';
+import type { CommunityJoinConditions } from '@src/common-libs/types';
 import { Overlay } from '@src/components';
 import { getSessionUserQuestionAnswers, joinCommunity } from '@src/data';
 import './community-overlay-join.css';
@@ -9,7 +9,7 @@ type JoinStatus = 'idle' | 'loading';
 
 type CommunityOverlayJoinProps = {
   communityId: string;
-  entryConditions?: CommunityEntryConditions;
+  entryConditions?: CommunityJoinConditions;
   isOpen: boolean;
   title: string;
   onClose: () => void;
@@ -68,10 +68,10 @@ export function CommunityOverlayJoin({
           }
 
           const profileResponsesById = Object.fromEntries(
-            responses.map(response => [response.id, response.answer]),
+            responses.map(response => [response.questionId, response.answer]),
           );
           const initialAnswers = Object.fromEntries(
-            responses.map(response => [response.id, response.answer]),
+            responses.map(response => [response.questionId, response.answer]),
           );
 
           setProfileResponses(profileResponsesById);
@@ -107,7 +107,7 @@ export function CommunityOverlayJoin({
   const isSubmitDisabled =
     isSubmitting
     || questions.some(
-      question => question.isRequired && !getResolvedResponse(question.id),
+      question => question.isRequired && !getResolvedResponse(question.questionId),
     );
 
   const handleEdit = (questionId: string) => {
@@ -131,7 +131,7 @@ export function CommunityOverlayJoin({
         communityId,
         questions.map(question => ({
           ...question,
-          response: getResolvedResponse(question.id),
+          response: getResolvedResponse(question.questionId),
         })),
       );
       onJoinSuccess?.();
@@ -151,9 +151,9 @@ export function CommunityOverlayJoin({
         onSubmit={handleSubmit}
       >
         {questions.map(question => (
-          <div key={question.id} className="community-overlay-join__field">
+          <div key={question.questionId} className="community-overlay-join__field">
             <label
-              htmlFor={`community-join-${question.id}`}
+              htmlFor={`community-join-${question.questionId}`}
               className="community-overlay-join__label"
             >
               {question.question}
@@ -161,16 +161,16 @@ export function CommunityOverlayJoin({
                 <span className="community-overlay-join__label-required"> *</span>
               )}
             </label>
-            {isShowingInput(question.id) ? (
+            {isShowingInput(question.questionId) ? (
               <input
-                id={`community-join-${question.id}`}
-                name={question.id}
+                id={`community-join-${question.questionId}`}
+                name={question.questionId}
                 type="text"
                 className="community-overlay-join__input"
-                value={answers[question.id] ?? ''}
+                value={answers[question.questionId] ?? ''}
                 onChange={event => setAnswers(current => ({
                   ...current,
-                  [question.id]: event.target.value,
+                  [question.questionId]: event.target.value,
                 }))}
                 disabled={isSubmitting}
                 required={question.isRequired}
@@ -178,12 +178,12 @@ export function CommunityOverlayJoin({
             ) : (
               <div className="community-overlay-join__response">
                 <span className="community-overlay-join__response-text">
-                  {profileResponses[question.id]}
+                  {profileResponses[question.questionId]}
                 </span>
                 <button
                   type="button"
                   className="community-overlay-join__edit"
-                  onClick={() => handleEdit(question.id)}
+                  onClick={() => handleEdit(question.questionId)}
                   disabled={isSubmitting}
                 >
                   edit

@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react';
-import type { CommunityMember, MemberAvatar, MemberQuestionAnswer } from '@src/common-libs/types';
+import { MEMBER_PAGE_HREF } from '@src/common-libs/helpers';
+import type { CommunityMemberBasic, MemberAvatar, MemberQuestionAnswer } from '@src/common-libs/types';
 import { getReviewTimeLabel } from '@src/helpers/labelHelpers';
 import './member-item.css';
 
 type MemberItemEngagementDetails = Pick<
-  CommunityMember,
-  'isOrganiser' | 'joinedSince' | 'lastActivity'
+  CommunityMemberBasic,
+  'isOrganiser' | 'createdAt' | 'updatedAt'
 >;
 
 type MemberItemBaseProps = {
   member: MemberAvatar;
-  questionAnswers?: MemberQuestionAnswer[];
+  questionAnswers?: Pick<MemberQuestionAnswer, 'question' | 'answer'>[];
   engagementDetails?: MemberItemEngagementDetails;
   headline?: ReactNode;
   actions?: ReactNode;
@@ -28,10 +29,10 @@ export function MemberItemBase({
   return (
     <li className="member-item">
       <div className="member-item__main">
-        <a href={member.href} className="member-item__avatar-link" target="_blank">
+        <a href={MEMBER_PAGE_HREF} className="member-item__avatar-link" target="_blank">
           <img
             className="member-item__avatar"
-            src={member.image}
+            src={member.imageUrl}
             alt=""
           />
           <div className="member-item__content">
@@ -44,7 +45,7 @@ export function MemberItemBase({
               <div className="member-item__details">
                 {questionAnswers.map(detail => (
                   <MemberItemDetailResponse
-                    key={detail.id}
+                    key={detail.question}
                     detail={detail}
                   />
                 ))}
@@ -65,7 +66,7 @@ export function MemberItemBase({
 function MemberItemDetailResponse({
   detail,
 }: {
-  detail: MemberQuestionAnswer;
+  detail: Pick<MemberQuestionAnswer, 'question' | 'answer'>;
 }) {
   return (
     <div className="member-item__detail-block">
@@ -85,7 +86,7 @@ function MemberItemEngagement({
   details: MemberItemEngagementDetails;
 }) {
   const roleLabel = details.isOrganiser === true ? 'Organiser' : 'Member';
-  const joinedLabel = details.joinedSince.toLocaleDateString('en-US', {
+  const joinedLabel = details.createdAt.toLocaleDateString('en-US', {
     month: 'short',
     year: 'numeric',
   });
@@ -98,7 +99,7 @@ function MemberItemEngagement({
         Joined {joinedLabel}
       </div>
       <div className="member-item__meta">
-        Last visited {getReviewTimeLabel(details.lastActivity)}
+        Last visited {getReviewTimeLabel(details.updatedAt)}
       </div>
     </>
   );

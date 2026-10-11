@@ -1,16 +1,16 @@
 import { ORGANISERS } from './stores/dummyData.ts'; // pages shouldn't import any data from dummyData directly, only through model apis
-import type { CommunitiesPageData, CommunityPageData, EventPageData, EventsPageData, HomePageData, HomeProfilePageData, InterestPageData, InterestsPageData, MemberPageData } from '@src/common-libs/types';
+import type { CommunitiesPageData, CommunityPageData, EventPageData, EventsPageData, HomePageData, InterestPageData, InterestsPageData, LandingPageData, MemberPageData } from '@src/common-libs/types';
 import type { CommunityScope } from '@src/common-libs/helpers';
 import {
   homeAttendingEventIdsMap,
   homeDiscoverEventIdsMap,
   homeMyInterestsEventIdsMap,
+  sessionUser,
   tempEventReviewedMap,
 } from './stores/userData/index.ts';
 import {
   getCommunitiesForOneInterest,
   getCommunityForOneEvent,
-  getEntryConditionsForOneCommunity,
   getFilteredCommunities,
   getHomeFreshCommunities,
   getOneCommunity,
@@ -27,7 +27,6 @@ import {
   getSessionEventStatus,
 } from './queries/events/index.ts';
 import {
-  getCanFollowMore,
   getFilteredInterests,
   getFollowedInterests,
   getHomePopularInterests,
@@ -37,10 +36,10 @@ import {
   getMaxFollowedInterests,
   getOneInterest,
 } from './queries/interests.ts';
-import { getAttendeesForOneEvent, getHomeNewMembers, getCommunityMembersForOneCommunity, getCommunityMemberRequestsForOneCommunity, getPageDataForOneMember } from './queries/members.ts';
-import { getReviewsForOneCommunity, getReviewsForOneEvent } from './queries/reviews.ts';
+import { getAttendeesForOneEvent, getHomeNewMembers, getPageDataForOneMember } from './queries/members.ts';
+import { getReviewsForOneEvent } from './queries/reviews.ts';
 
-export async function getHomePageData(): Promise<HomePageData> {
+export async function getLandingPageData(): Promise<LandingPageData> {
   const [popularInterests, upcomingEvents] = await Promise.all([
     getHomePopularInterests(),
     getHomeUpcomingEvents(),
@@ -49,7 +48,7 @@ export async function getHomePageData(): Promise<HomePageData> {
   return { popularInterests, upcomingEvents };
 }
 
-export async function getHomeProfilePageData(): Promise<HomeProfilePageData> {
+export async function getHomePageData(): Promise<HomePageData> {
   const [upcomingEvents, freshCommunities, newMembers, popularInterests] = await Promise.all([
     getHomeUpcomingEvents(),
     getHomeFreshCommunities(),
@@ -58,8 +57,9 @@ export async function getHomeProfilePageData(): Promise<HomeProfilePageData> {
   ]);
 
   return {
+    firstName: sessionUser.firstName,
     upcomingEvents,
-    eventScopeIds: {
+    eventIdsByScope: {
       myInterests: homeMyInterestsEventIdsMap,
       attending: homeAttendingEventIdsMap,
       discover: homeDiscoverEventIdsMap,
@@ -71,23 +71,21 @@ export async function getHomeProfilePageData(): Promise<HomeProfilePageData> {
 }
 
 export async function getInterestsPageData(): Promise<InterestsPageData> {
-  const [followedInterests, maxFollowedInterests, filteredInterests, canFollowMore] = await Promise.all([
+  const [followedInterests, maxFollowedInterestsCount, filteredInterests] = await Promise.all([
     getFollowedInterests(),
     getMaxFollowedInterests(),
     getFilteredInterests(''),
-    getCanFollowMore(),
   ]);
 
-  const memberFollowers = await getInterestsMemberFollowers(
+  const otherFollowersOfMyInterests = await getInterestsMemberFollowers(
     followedInterests.map(interest => interest.label),
   );
 
   return {
     filteredInterests,
     followedInterests,
-    maxFollowedInterests,
-    memberFollowers,
-    canFollowMore,
+    maxFollowedInterestsCount,
+    otherFollowersOfMyInterests,
   };
 }
 
@@ -104,7 +102,7 @@ export async function getInterestPageData(): Promise<InterestPageData> {
   return {
     interestLabel: targetInterest.label,
     memberFollowers,
-    memberFollowersCount: 3 * (targetInterest.followerIds?.length ?? 0),
+    memberFollowersCount: 3 * targetInterest.followersCount,
     relatedEvents,
     relatedCommunities,
     externalLinks,
@@ -125,23 +123,22 @@ export async function getEventPageData(): Promise<EventPageData> {
   const targetEvent = await getOneEvent();
   const communityPromise = getCommunityForOneEvent();
 
-  const [community, attendees, reviews, viewerStatus, communityEntryConditions] =
+  const [community, attendeesSummary, reviews, viewerStatus] =
     await Promise.all([
       communityPromise,
       getAttendeesForOneEvent(),
       getReviewsForOneEvent(),
       communityPromise.then(c => getSessionEventStatus(targetEvent.id, c.id)),
-      getEntryConditionsForOneCommunity(),
     ]);
 
   return {
     ...targetEvent,
     community,
-    attendees,
+    attendeesSummary,
     reviews,
     viewerStatus,
-    communityEntryConditions,
-    hasReviewed: tempEventReviewedMap[targetEvent.id] === true,
+    isHost: false,
+    hasBeenReviewed: tempEventReviewedMap[targetEvent.id] === true,
   };
 }
 
@@ -156,23 +153,17 @@ export async function getCommunitiesPageData(
 
 export async function getCommunityPageData(): Promise<CommunityPageData> {
   const targetCommunity = await getOneCommunity();
-  
-  const [communityMembers, communityMemberRequests, reviewsForOneCommunity, futureEvents, pastEvents, recentLocations, entryConditions, communityViewerStatus] = await Promise.all([
-    getCommunityMembersForOneCommunity(),
-    getCommunityMemberRequestsForOneCommunity(),
-    getReviewsForOneCommunity(),
+
+  const [futureEvents, pastEvents, recentLocations, communityViewerStatus] = await Promise.all([
     getFutureEventsForOneCommunity(),
     getPastEventsForOneCommunity(),
     getRecentLocationsForOneCommunity(),
-    getEntryConditionsForOneCommunity(), // only if not logged in
     getSessionCommunityStatus(targetCommunity.id),
   ]);
 
   return {
     ...targetCommunity,
-    futureEventsTotalCount: 15,
-    pastEventsTotalCount: 25,
-    descriptionHtml: `
+    description: `
       <p>
         Polylogue is a community for meeting people who share diverse interests, eclectic curiosities, wayward stories and uncommon perspectives. 🎓📚💫
       </p>
@@ -182,14 +173,15 @@ export async function getCommunityPageData(): Promise<CommunityPageData> {
     `,
     interests: ['public-speaking', 'technology', 'fresh'],
     organisers: [ORGANISERS.achi, ORGANISERS.peter, ORGANISERS.maria],
-    communityMembers,
-    communityMemberRequests,
-    reviewsForOneCommunity,
-    futureEvents,
-    pastEvents,
+    eventsSummary: {
+      futureEventsCount: futureEvents.length,
+      visibleFutureEvents: futureEvents,
+      pastEventsCount: pastEvents.length,
+      visiblePastEvents: pastEvents,
+    },
     recentLocations,
-    entryConditions,
     viewerStatus: communityViewerStatus,
+    isOrganiser: false,
   };
 }
 

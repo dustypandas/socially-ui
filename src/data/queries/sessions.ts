@@ -24,8 +24,8 @@ function toMemberProfile(user: SessionUser): MemberProfile {
   const {
     id,
     label,
-    image,
-    href,
+    slug,
+    imageUrl,
     lat,
     lng,
     firstName,
@@ -33,14 +33,14 @@ function toMemberProfile(user: SessionUser): MemberProfile {
     city,
     inCurrCitySince,
     prevCountries,
-    livingNear,
+    homeArea,
   } = user;
 
   return {
     id,
+    slug,
     label,
-    image,
-    href,
+    imageUrl,
     lat,
     lng,
     firstName,
@@ -48,6 +48,6 @@ function toMemberProfile(user: SessionUser): MemberProfile {
     city,
     inCurrCitySince,
     prevCountries,
-    livingNear,
+    homeArea,
   };
 }

@@ -1,3 +1,4 @@
+import { COMMUNITY_PAGE_HREF } from '@src/common-libs/helpers';
 import type { CommunityAvatar } from '@src/common-libs/types';
 import './community-avatar.css';
 
@@ -7,16 +8,16 @@ type CommunityAvatarProps = {
 
 export function CommunityAvatar({ community }: CommunityAvatarProps) {
   return (
-    <a href={community.href} className="community-avatar" target="_blank">
+    <a href={COMMUNITY_PAGE_HREF} className="community-avatar" target="_blank">
       <img
         className="community-avatar__img"
-        src={community.image}
+        src={community.imageUrl}
         alt=""
       />
       <div className="community-avatar__title-group">
         <div className="community-avatar__name">{community.name}</div>
         <div className="community-avatar__description">
-          {community.description}
+          {community.descriptionText}
         </div>
       </div>
     </a>

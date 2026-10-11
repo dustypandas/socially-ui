@@ -1,12 +1,16 @@
-import type { CommunityAvatar, CommunityViewerStatus } from './community.ts';
-import type { InterestBasic } from './interest.ts';
-import type { MapLocation } from './primitives.ts';
+import type { CommunityAvatar } from './community.ts';
+import type { InterestLabel } from './interest.ts';
+import type { CommunityMemberStatus, Engagement, MapLocation } from './primitives.ts';
 
 export type MemberAvatar = {
   id: string;
+  slug: string;
   label: string;
-  image: string;
-  href: string;
+  imageUrl: string;
+};
+
+export type EventAttendeeAvatar = MemberAvatar & {
+  topInterests: InterestLabel[];
 };
 
 export type MemberFollower =
@@ -17,60 +21,14 @@ export type MemberFollower =
 
 export type MemberProfile =
 & MemberAvatar
-& MemberFollower
+& Partial<MemberFollower>
 & {
-  id: string;
   firstName: string;
   lastName: string;
   city: string;
-  inCurrCitySince: Date; // (month and year)
+  inCurrCitySince: Date;
   prevCountries: string[];
-  livingNear: string;
-  // createdAt: string;
-  // updatedAt: string;
-};
-
-export type MemberAbout = Record<string, string>;
-
-export type Engagement = {
-  attendedCount: number;
-  hostedCount: number;
-  joinedSince: Date;
-  lastActivity: Date;
-};
-
-export type MemberInterest =
-& InterestBasic
-& Engagement;
-
-export type MemberCommunity =
-& CommunityAvatar
-& Engagement
-& {
-  isOrganiser?: boolean;
-  isHost?: boolean;
-  isContributor?: boolean;
-  status: CommunityViewerStatus;
-};
-
-export type CommunityMember =
-& MemberAvatar
-& Engagement
-& {
-  isOrganiser?: boolean;
-  isHost?: boolean;
-  isContributor?: boolean;
-  status: CommunityViewerStatus;
-};
-
-export type HomeProfileMember = {
-  id: string;
-  label: string;
-  image: string;
-  href: string;
-  communityName: string;
-  basicDetails: MemberQuestionAnswer[];
-  otherDetails: MemberQuestionAnswer[];
+  homeArea: string;
 };
 
 export type MemberQuestion = {
@@ -79,7 +37,28 @@ export type MemberQuestion = {
 };
 
 export type MemberQuestionAnswer =
-& MemberQuestion
+& Omit<MemberQuestion, 'id'>
 & {
+  questionId: string;
+  memberId: string;
   answer: string;
 };
+
+export type HomeFeedMember = MemberAvatar & {
+  communityName: string;
+  questionAnswers: Pick<MemberQuestionAnswer, 'question' | 'answer'>[];
+};
+
+export type CommunityMemberBasic = {
+  status: CommunityMemberStatus;
+  createdAt: Date;
+  updatedAt: Date;
+  isOrganiser?: boolean;
+  isHost?: boolean;
+  isContributor?: boolean;
+};
+
+export type CommunityMemberWithCommunityAvatar =
+& Omit<CommunityMemberBasic, 'createdAt' | 'updatedAt'>
+& Engagement
+& CommunityAvatar;

@@ -9,11 +9,11 @@ type ReviewItemProps = {
 };
 
 export function ReviewItem({ review, showEventName = false }: ReviewItemProps) {
-  const { member, event, rating, content, date } = review;
+  const { member, event, ratingValue, content, createdAt } = review;
 
   return (
     <article className="review-item">
-      <img className="review-item__avatar" src={member.image} alt="" />
+      <img className="review-item__avatar" src={member.imageUrl} alt="" />
       <div className="review-item__details">
         <div className="review-item__name-row">
           <div className="review-item__name">
@@ -23,11 +23,11 @@ export function ReviewItem({ review, showEventName = false }: ReviewItemProps) {
             )}
           </div>
           <div className="review-item__time-label">
-            {getReviewTimeLabel(date)}
+            {getReviewTimeLabel(createdAt)}
           </div>
         </div>
         <div className="review-item__stars">
-          {Array.from({ length: rating }, (_, index) => (
+          {Array.from({ length: ratingValue }, (_, index) => (
             <IconStar key={index} className="review-item__star" />
           ))}
         </div>

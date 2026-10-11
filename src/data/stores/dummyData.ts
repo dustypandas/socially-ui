@@ -1,4 +1,4 @@
-import type { CommunityAvatar, CommunityBasic, CommunityEntryConditions, CommunityMemberRequest, EventAttendees, EventBasic, EventLink, EventAttendee, EventReview, Interest, InterestBasic, Link, MapLocation, MemberAbout, MemberAvatar, CommunityMember, MemberCommunity, MemberInterest, MemberProfile } from '@src/common-libs/types';
+import type { CommunityAvatar, CommunityBasic, CommunityJoinConditions, CommunityMemberRequest, CommunityMemberWithCommunityAvatar, CommunityMemberWithMemberAvatar, EventAttendeesSummary, EventAttendeeAvatar, EventBasic, EventLink, EventReview, InterestComplete, InterestFollowerRole, Link, MapLocation, MemberAvatar, MemberProfile, MemberQuestionAnswer } from '@src/common-libs/types';
 // DiscussionPost
 
 export const MEMBER_AVATAR_URLS = [
@@ -59,7 +59,7 @@ export const members = [
   avatar: MEMBER_AVATAR_URLS[index % MEMBER_AVATAR_URLS.length],
 }));
 
-export const interests: Interest[] = [
+const interestSeeds = [
   {
     label: 'cycling',
     category: 'Sport',
@@ -328,6 +328,11 @@ export const interests: Interest[] = [
   },
 ];
 
+export const interests: InterestComplete[] = interestSeeds.map(interest => ({
+  ...interest,
+  followersCount: interest.followerIds.length,
+}));
+
 export const ORGANISERS: Record<'achi' | 'peter' | 'maria', MemberAvatar> = {
   'achi': toMemberHostAvatar(members[2]),
   'peter': toMemberHostAvatar(members[0]),
@@ -338,9 +343,9 @@ function getDynamicAttendees(attendeesCount: number) {
   const attendeeAvatarsCount = Math.min(7, Math.ceil(attendeesCount / 10));
 
   return {
-    count: attendeesCount,
-    avatars: members.slice(0, attendeeAvatarsCount)
-      .map((member, index) => toEventAttendee(member, index)),
+    attendeesCount,
+    visibleAttendees: members.slice(0, attendeeAvatarsCount)
+      .map(member => toMemberAvatar(member)),
   };
 }
 
@@ -351,7 +356,7 @@ export const memberForOneProfile: MemberProfile = {
   city: 'Madrid, Spain',
   inCurrCitySince: new Date('2025-01'),
   prevCountries: ['United Kingdom', 'Spain', 'France'],
-  livingNear: 'Tribunal',
+  homeArea: 'Tribunal',
   lat: 40.42624,
   lng: -3.70109,
 };
@@ -360,88 +365,96 @@ export const communities: CommunityBasic[] = [
   {
     id: 'freshers-of-madrid',
     name: 'Freshers of Madrid',
-    image: './assets/dummy-data/community-freshers.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-freshers.avif',
+    slug: 'freshers-of-madrid',
     membersCount: 360,
-    rating: 4.8,
-    ratingCount: 106,
+    ratingValue: 4.8,
+    ratingsCount: 106,
+    descriptionText: 'A community for recent arrivers and international residents exploring and building new lives in Madrid. Connect with students, expats and nomads on a similar journey.',
     description: 'A community for recent arrivers and international residents exploring and building new lives in Madrid. Connect with students, expats and nomads on a similar journey.',
     interests: ['expats', 'international', 'networking', 'social'],
   },
   {
     id: 'polylogue-madrid',
     name: 'Polylogue Madrid: share • learn • inspire',
-    image: './assets/dummy-data/community-polylogue.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-polylogue.avif',
+    slug: 'polylogue-madrid',
     membersCount: 841,
-    rating: 4.7,
-    ratingCount: 188,
+    ratingValue: 4.7,
+    ratingsCount: 188,
+    descriptionText: 'Meet people who share diverse interests, eclectic curiosities, and uncommon perspectives. Fortnightly Lightning Talks with short presentations and open questions.',
     description: 'Meet people who share diverse interests, eclectic curiosities, and uncommon perspectives. Fortnightly Lightning Talks with short presentations and open questions.',
     interests: ['talks', 'learning', 'ideas', 'curiosity'],
   },
   {
     id: 'conscious-collective',
     name: 'The Conscious Collective',
-    image: './assets/dummy-data/community-conscious.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-conscious.avif',
+    slug: 'conscious-collective',
     membersCount: 258,
-    rating: 4.9,
-    ratingCount: 34,
+    ratingValue: 4.9,
+    ratingsCount: 34,
+    descriptionText: 'An international community for explorers of counter-culture, growth, philosophies, altered states of consciousness and spirituality in Madrid.',
     description: 'An international community for explorers of counter-culture, growth, philosophies, altered states of consciousness and spirituality in Madrid.',
     interests: ['spirituality', 'wellness', 'philosophy', 'counter-culture'],
   },
   {
     id: 'happy-feet',
     name: 'Happy Feet',
-    image: './assets/dummy-data/community-dance.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-dance.avif',
+    slug: 'happy-feet',
     membersCount: 7,
-    rating: 0,
-    ratingCount: 0,
+    ratingValue: 0,
+    ratingsCount: 0,
+    descriptionText: 'An international community for lovers of partner dancing in Madrid — Salsa, Bachata, Tango and Swing.',
     description: 'An international community for lovers of partner dancing in Madrid — Salsa, Bachata, Tango and Swing.',
     interests: ['dance', 'salsa', 'bachata', 'tango', 'swing'],
   },
   {
     id: 'literature-philosophy',
     name: 'Literature and Philosophy Reading Group',
-    image: './assets/dummy-data/community-philosophy.webp',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-philosophy.webp',
+    slug: 'literature-philosophy',
     membersCount: 334,
-    rating: 4.8,
-    ratingCount: 17,
+    ratingValue: 4.8,
+    ratingsCount: 17,
+    descriptionText: 'For people interested in reading and discussing themes in philosophy and literature through close readings of classics in both subjects.',
     description: 'For people interested in reading and discussing themes in philosophy and literature through close readings of classics in both subjects.',
     interests: ['literature', 'philosophy', 'reading', 'discussion'],
   },
   {
     id: 'madrid-sketch-squad',
     name: 'The Madrid Sketch Squad',
-    image: './assets/dummy-data/community-sketch.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-sketch.avif',
+    slug: 'madrid-sketch-squad',
     membersCount: 1456,
-    rating: 4.8,
-    ratingCount: 367,
+    ratingValue: 4.8,
+    ratingsCount: 367,
+    descriptionText: 'A bilingual drawing group based in Madrid. Discover the city and explore pencils, watercolor, architecture and landscapes — no experience required.',
     description: 'A bilingual drawing group based in Madrid. Discover the city and explore pencils, watercolor, architecture and landscapes — no experience required.',
     interests: ['art', 'drawing', 'sketching', 'creative'],
   },
   {
     id: 'community-new-1',
     name: 'Madrid Run Club',
-    image: './assets/dummy-data/community-dance.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-dance.avif',
+    slug: 'community-new-1',
     membersCount: 42,
-    rating: 4.8,
-    ratingCount: 12,
+    ratingValue: 4.8,
+    ratingsCount: 12,
+    descriptionText: 'Weekly runs around the city',
     description: 'Weekly runs around the city',
     interests: ['running', 'fitness'],
   },
   {
     id: 'community-new-2',
     name: 'Board Game Nights',
-    image: './assets/dummy-data/community-sketch.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/community-sketch.avif',
+    slug: 'community-new-2',
     membersCount: 28,
-    rating: 4.6,
-    ratingCount: 8,
+    ratingValue: 4.6,
+    ratingsCount: 8,
+    descriptionText: 'Casual board game meetups',
     description: 'Casual board game meetups',
     interests: ['games', 'social'],
   },
@@ -450,41 +463,17 @@ export const communities: CommunityBasic[] = [
 function toCommunityAvatar(community: CommunityBasic): CommunityAvatar {
   return {
     id: community.id,
+    slug: community.slug,
     name: community.name,
-    image: community.image,
-    href: community.href,
-    description: community.description,
+    imageUrl: community.imageUrl,
+    descriptionText: community.descriptionText,
   };
 }
-
-function toEventCommunity(community: CommunityBasic) {
-  return {
-    name: community.name,
-    href: community.href,
-  };
-}
-
-const polylogueCommunity = toEventCommunity(communities[1]);
-const freshersCommunity = toEventCommunity(communities[0]);
-const consciousCommunity = toEventCommunity(communities[2]);
-const happyFeetCommunity = toEventCommunity(communities[3]);
-const sketchSquadCommunity = toEventCommunity(communities[5]);
-const languageExchangeCommunity = toEventCommunity({
-  id: 'madrid-language-exchange',
-  name: 'Madrid Language Exchange',
-  image: './assets/dummy-data/event-lightning.avif',
-  href: '#/one-community-ui',
-  membersCount: 412,
-  rating: 4.8,
-  ratingCount: 96,
-  description: 'A community for language exchange and practicing Spanish with locals in Madrid.',
-  interests: ['language-exchange', 'spanish', 'spanish-practice'],
-});
 
 const lightningTalksDescription = '5 speakers, 5 minute presentations, 5 diverse topics — followed by drinks and social.';
 
 // for one specific community (polylogue madrid) only
-export const communityMembersForOneCommunity: CommunityMember[] =
+export const communityMembersForOneCommunity: CommunityMemberWithMemberAvatar[] =
   Array.from({ length: 100 }, (_, index) => {
     const source = members[index % members.length];
     return {
@@ -492,45 +481,46 @@ export const communityMembersForOneCommunity: CommunityMember[] =
       id: `${source.id}-${index}`,
       attendedCount: [21, 14, 11, 8, 5, 3, 2, 1, 0][index] ?? 0,
       hostedCount: index < 3 ? [7, 3, 2][index] ?? 0 : 0,
-      joinedSince: getTimestampFromNow(2, 19, 0),
-      lastActivity: getTimestampFromNow(1, 19, 0),
+      createdAt: getTimestampFromNow(2, 19, 0),
+      updatedAt: getTimestampFromNow(1, 19, 0),
       isOrganiser: index < 3,
       status: 'member' as const,
+      topInterests: [{ label: interests[index % interests.length].label }],
     };
   });
 
 export const communityMemberRequestsForOneCommunity: CommunityMemberRequest[] = [
   {
     ...toMemberAvatar(members[9]),
-    basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', answer: '1 Year' },
-      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'Italy' },
+    questionAnswers: [
+      { question: 'In Madrid since', answer: '1 Year' },
+      { question: 'Previously lived in', answer: 'Italy' },
+      { question: "What's your 5 minute topic?", answer: 'Urban sketching' },
+      { question: 'Why do you want to join this community?', answer: 'I love lightning talks and want to meet more curious people.' },
     ],
-    otherDetails: [
-      { id: '5-minute-topic', question: "What's your 5 minute topic?", answer: 'Urban sketching' },
-      { id: 'why-join', question: 'Why do you want to join this community?', answer: 'I love lightning talks and want to meet more curious people.' },
-    ],
+    status: 'pending',
+    createdAt: getTimestampFromNow(-2, 19, 0),
   },
   {
     ...toMemberAvatar(members[10]),
-    basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', answer: '6 Months' },
-      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'France' },
+    questionAnswers: [
+      { question: 'In Madrid since', answer: '6 Months' },
+      { question: 'Previously lived in', answer: 'France' },
+      { question: "What's your 5 minute topic?", answer: 'Fermentation' },
+      { question: 'Why do you want to join this community?', answer: 'Looking for a regular place to share odd little obsessions.' },
     ],
-    otherDetails: [
-      { id: '5-minute-topic', question: "What's your 5 minute topic?", answer: 'Fermentation' },
-      { id: 'why-join', question: 'Why do you want to join this community?', answer: 'Looking for a regular place to share odd little obsessions.' },
-    ],
+    status: 'pending',
+    createdAt: getTimestampFromNow(-2, 19, 0),
   },
   {
     ...toMemberAvatar(members[11]),
-    basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', answer: '2 Years' },
-      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'Brazil' },
+    questionAnswers: [
+      { question: 'In Madrid since', answer: '2 Years' },
+      { question: 'Previously lived in', answer: 'Brazil' },
+      { question: "What's your 5 minute topic?", answer: 'Night trains' },
     ],
-    otherDetails: [
-      { id: '5-minute-topic', question: "What's your 5 minute topic?", answer: 'Night trains' },
-    ],
+    status: 'pending',
+    createdAt: getTimestampFromNow(-2, 19, 0),
   },
 ];
 
@@ -550,16 +540,15 @@ function createCommunityLightningEvent(
   return {
     id: `polylogue-lightning-${idSuffix}`,
     title: 'Lightning Talks @ Maria Pandora',
-    image: './assets/dummy-data/event-lightning.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-lightning.avif',
+    slug: `polylogue-lightning-${idSuffix}`,
     startTime: getTimestampFromNow(daysFromNow, 19, 10),
-    location: COMMUNITY_EVENT_LOCATIONS[locationIndex % COMMUNITY_EVENT_LOCATIONS.length],
-    attendees: getDynamicAttendees(40 + (attendeeSeed % 15)),
-    rating: 4.7,
-    ratingCount: 95,
-    community: polylogueCommunity,
-    description: lightningTalksDescription,
-    openTo: 'public',
+    mapLocation: COMMUNITY_EVENT_LOCATIONS[locationIndex % COMMUNITY_EVENT_LOCATIONS.length],
+    attendeesSummary: getDynamicAttendees(40 + (attendeeSeed % 15)),
+    ratingValue: 4.7,
+    ratingsCount: 95,
+    descriptionText: lightningTalksDescription,
+    visibility: 'public',
   };
 }
 
@@ -583,30 +572,33 @@ export const pastEventsForOneCommunity: EventBasic[] = Array.from(
   ),
 );
 
-export const entryConditionsForOneCommunity: CommunityEntryConditions = {
+export const entryConditionsForOneCommunity: CommunityJoinConditions = {
   questions: [
     {
-      id: 'in-madrid-since',
+      questionId: 'in-madrid-since',
+      position: 1,
       question: 'For how long have you been in Madrid?',
       isRequired: true,
     },
     {
-      id: '5-minute-topic',
+      questionId: '5-minute-topic',
+      position: 2,
       question: 'What\'s your 5 minute topic?',
       isRequired: true,
     },
     {
-      id: 'why-join',
+      questionId: 'why-join',
+      position: 3,
       question: 'Why do you want to join this community?',
     },
   ],
 };
 
-export const recentLocationsForOneCommunity: Array<MapLocation & { id: string }> = [
-  { id: 'palacio', label: 'Palacio', lat: 40.4155, lng: -3.7141 },
-  { id: 'malasana', label: 'Malasaña', lat: 40.4267, lng: -3.7037 },
-  { id: 'chueca', label: 'Chueca', lat: 40.4227, lng: -3.6978 },
-  { id: 'retiro', label: 'Retiro', lat: 40.4153, lng: -3.6844 },
+export const recentLocationsForOneCommunity: MapLocation[] = [
+  { label: 'Palacio', lat: 40.4155, lng: -3.7141 },
+  { label: 'Malasaña', lat: 40.4267, lng: -3.7037 },
+  { label: 'Chueca', lat: 40.4227, lng: -3.6978 },
+  { label: 'Retiro', lat: 40.4153, lng: -3.6844 },
 ];
 
 //
@@ -615,90 +607,84 @@ export const events: EventBasic[] = [
   {
     id: 'lightning-talks',
     title: 'Lightning Talks @ Maria Pandora',
-    image: './assets/dummy-data/event-lightning.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-lightning.avif',
+    slug: 'lightning-talks',
     startTime: getTimestampFromNow(2, 13, 30),
-    location: { label: 'Madrid Palacio', lat: 40.4155, lng: -3.7141 },
-    attendees: getDynamicAttendees(47),
-    rating: 4.7,
-    ratingCount: 95,
-    community: polylogueCommunity,
-    description: lightningTalksDescription,
-    openTo: 'public',
+    mapLocation: { label: 'Madrid Palacio', lat: 40.4155, lng: -3.7141 },
+    attendeesSummary: getDynamicAttendees(47),
+    ratingValue: 4.7,
+    ratingsCount: 95,
+    descriptionText: lightningTalksDescription,
+    visibility: 'public',
     // eventInterests: ['AI'],
   },
   {
     id: 'open-mic-storytelling',
     title: 'Open Mic Storytelling @ Tropicana - "TRAVEL 🏞"',
-    image: './assets/dummy-data/event-story.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-story.avif',
+    slug: 'open-mic-storytelling',
     startTime: getTimestampFromNow(3, 19, 0),
-    location: { label: 'Tropicana', lat: 40.4227, lng: -3.6978 },
-    attendees: getDynamicAttendees(17),
-    rating: 4.8,
-    ratingCount: 106,
-    community: polylogueCommunity,
-    description: 'Open mic night for true stories on the theme of travel — share yours or listen in.',
-    openTo: 'selective',
+    mapLocation: { label: 'Tropicana', lat: 40.4227, lng: -3.6978 },
+    attendeesSummary: getDynamicAttendees(17),
+    ratingValue: 4.8,
+    ratingsCount: 106,
+    descriptionText: 'Open mic night for true stories on the theme of travel — share yours or listen in.',
+    visibility: 'member',
   },
   {
     id: 'psychedelic-sharing-circle',
     title: 'Psychedelic sharing circle',
-    image: './assets/dummy-data/event-circle.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-circle.avif',
+    slug: 'psychedelic-sharing-circle',
     startTime: getTimestampFromNow(5, 17, 0),
-    location: { label: 'Centro', lat: 40.4168, lng: -3.7038 },
-    attendees: getDynamicAttendees(9),
-    rating: 4.9,
-    ratingCount: 34,
-    community: consciousCommunity,
-    description: 'A facilitated sharing circle for open conversation on psychedelic experiences and integration.',
-    openTo: 'inviteOnly',
+    mapLocation: { label: 'Centro', lat: 40.4168, lng: -3.7038 },
+    attendeesSummary: getDynamicAttendees(9),
+    ratingValue: 4.9,
+    ratingsCount: 34,
+    descriptionText: 'A facilitated sharing circle for open conversation on psychedelic experiences and integration.',
+    visibility: 'private',
     // eventInterests: ['Psychedelics'],
   },
   {
     id: 'urban-sketching',
     title: 'Urban sketching: CentroCentro',
-    image: './assets/dummy-data/event-sketch.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-sketch.avif',
+    slug: 'urban-sketching',
     startTime: getTimestampFromNow(6, 19, 30),
-    location: { label: 'CentroCentro', lat: 40.4189, lng: -3.6919 },
-    attendees: getDynamicAttendees(14),
-    rating: 4.8,
-    ratingCount: 367,
-    community: sketchSquadCommunity,
-    description: 'Sketch Madrid architecture together at CentroCentro — all levels welcome, materials provided.',
-    openTo: 'public',
+    mapLocation: { label: 'CentroCentro', lat: 40.4189, lng: -3.6919 },
+    attendeesSummary: getDynamicAttendees(14),
+    ratingValue: 4.8,
+    ratingsCount: 367,
+    descriptionText: 'Sketch Madrid architecture together at CentroCentro — all levels welcome, materials provided.',
+    visibility: 'public',
     // eventInterests: ['Painting'],
   },
   {
     id: 'open-air-lindy-hop-class',
     title: 'Open Air Lindy Hop Class',
-    image: './assets/dummy-data/event-swing.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-swing.avif',
+    slug: 'open-air-lindy-hop-class',
     startTime: getTimestampFromNow(9, 13, 0),
-    location: { label: 'Parque del Retiro', lat: 40.4153, lng: -3.6844 },
-    attendees: getDynamicAttendees(39),
-    rating: 4.9,
-    ratingCount: 106,
-    community: happyFeetCommunity,
-    description: 'Beginner-friendly Lindy Hop class outdoors in Retiro — no partner needed.',
-    openTo: 'selective',
+    mapLocation: { label: 'Parque del Retiro', lat: 40.4153, lng: -3.6844 },
+    attendeesSummary: getDynamicAttendees(39),
+    ratingValue: 4.9,
+    ratingsCount: 106,
+    descriptionText: 'Beginner-friendly Lindy Hop class outdoors in Retiro — no partner needed.',
+    visibility: 'member',
     // eventInterests: ['Tango'],
   },
   {
     id: 'wine-tasting-event',
     title: 'Wine Tasting @ Monkeys Bar',
-    image: './assets/dummy-data/event-wine.jpg',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-wine.jpg',
+    slug: 'wine-tasting-event',
     startTime: getTimestampFromNow(11, 18, 0),
-    location: { label: 'Wine Bar', lat: 40.4240, lng: -3.7020 },
-    attendees: getDynamicAttendees(15),
-    rating: 4.7,
-    ratingCount: 56,
-    community: freshersCommunity,
-    description: 'Guided tasting of Spanish wines with light bites — meet fellow newcomers over a glass.',
-    openTo: 'inviteOnly',
+    mapLocation: { label: 'Wine Bar', lat: 40.4240, lng: -3.7020 },
+    attendeesSummary: getDynamicAttendees(15),
+    ratingValue: 4.7,
+    ratingsCount: 56,
+    descriptionText: 'Guided tasting of Spanish wines with light bites — meet fellow newcomers over a glass.',
+    visibility: 'private',
     // eventInterests: ['Cooking'],
   }
 ];
@@ -706,18 +692,18 @@ export const events: EventBasic[] = [
 function toEventLink(event: EventBasic): EventLink {
   return {
     id: event.id,
+    slug: event.slug,
     title: event.title,
-    href: event.href,
   };
 }
 
 // for one specific event (lightning talks) only
 export const communityForOneEvent: CommunityAvatar = toCommunityAvatar(communities[1]);
 
-export const attendeesForOneEvent: EventAttendees = getDynamicAttendees(47);
+export const attendeesForOneEvent: EventAttendeesSummary = getDynamicAttendees(47);
 
-export const attendeesListForOneEvent: EventAttendee[] =
-  Array.from({ length: attendeesForOneEvent.count }, (_, index) => {
+export const attendeesListForOneEvent: EventAttendeeAvatar[] =
+  Array.from({ length: attendeesForOneEvent.attendeesCount }, (_, index) => {
     const source = members[index % members.length];
     return {
       ...toEventAttendee(source, index),
@@ -730,41 +716,46 @@ export const reviewsForOneEvent: EventReview[] = [
     event: toEventLink(events[0]),
     member: toMemberAvatar(members[0]),
     communityId: 'polylogue-madrid',
-    rating: 5,
+    ratingValue: 5,
     content: 'Great event!',
-    date: new Date(),
+    createdAt: new Date(),
+    updatedAt: new Date(),
   },
   {
     event: toEventLink(events[0]),
     member: toMemberAvatar(members[1]),
     communityId: 'polylogue-madrid',
-    rating: 4,
+    ratingValue: 4,
     content: 'Good event!',
-    date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
+    createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
+    updatedAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
   },
   {
     event: toEventLink(events[0]),
     member: toMemberAvatar(members[2]),
     communityId: 'polylogue-madrid',
-    rating: 3,
+    ratingValue: 3,
     content: 'Ok event!',
-    date: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000),
+    createdAt: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000),
+    updatedAt: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000),
   },
   {
     event: toEventLink(events[0]),
     member: toMemberAvatar(members[3]),
     communityId: 'polylogue-madrid',
-    rating: 5,
+    ratingValue: 5,
     content: 'Loved the discussion!',
-    date: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000),
+    createdAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000),
+    updatedAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000),
   },
   {
     event: toEventLink(events[0]),
     member: toMemberAvatar(members[4]),
     communityId: 'polylogue-madrid',
-    rating: 4,
+    ratingValue: 4,
     content: 'Would attend again.',
-    date: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000),
+    createdAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000),
+    updatedAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000),
   },
 ];
 
@@ -789,9 +780,10 @@ export const reviewsForOneCommunity: EventReview[] =
         id: `${sourceMember.id}-${index}`,
       },
       communityId: 'polylogue-madrid',
-      rating,
+      ratingValue: rating,
       content: COMMUNITY_REVIEW_CONTENTS[index % COMMUNITY_REVIEW_CONTENTS.length] ?? 'Great event!',
-      date: getTimestampFromNow(-index, 19, 0),
+      createdAt: getTimestampFromNow(-index, 19, 0),
+      updatedAt: getTimestampFromNow(-index, 19, 0),
     };
   });
 
@@ -800,44 +792,41 @@ export const eventsForOneInterest: EventBasic[] = [
   {
     id: 'spanish-conversations-cafe-comercial',
     title: 'Spanish Conversations @ Café Comercial',
-    image: './assets/dummy-data/event-lightning.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-lightning.avif',
+    slug: 'spanish-conversations-cafe-comercial',
     startTime: getTimestampFromNow(2, 19, 0),
-    location: { label: 'Café Comercial', lat: 40.4201, lng: -3.7035 },
-    attendees: getDynamicAttendees(22),
-    rating: 4.8,
-    ratingCount: 41,
-    community: languageExchangeCommunity,
-    description: 'Casual Spanish conversation over coffee — practice with locals and fellow learners.',
-    openTo: 'public',
+    mapLocation: { label: 'Café Comercial', lat: 40.4201, lng: -3.7035 },
+    attendeesSummary: getDynamicAttendees(22),
+    ratingValue: 4.8,
+    ratingsCount: 41,
+    descriptionText: 'Casual Spanish conversation over coffee — practice with locals and fellow learners.',
+    visibility: 'public',
   },
   {
     id: 'museum-visit-prado',
     title: 'Museum Visit @ Prado',
-    image: './assets/dummy-data/event-sketch.avif',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-sketch.avif',
+    slug: 'museum-visit-prado',
     startTime: getTimestampFromNow(13, 11, 0),
-    location: { label: 'Museo del Prado', lat: 40.4138, lng: -3.6921 },
-    attendees: getDynamicAttendees(11),
-    rating: 4.9,
-    ratingCount: 28,
-    community: languageExchangeCommunity,
-    description: 'Guided visit to the Prado with Spanish discussion of selected masterpieces.',
-    openTo: 'public',
+    mapLocation: { label: 'Museo del Prado', lat: 40.4138, lng: -3.6921 },
+    attendeesSummary: getDynamicAttendees(11),
+    ratingValue: 4.9,
+    ratingsCount: 28,
+    descriptionText: 'Guided visit to the Prado with Spanish discussion of selected masterpieces.',
+    visibility: 'public',
   },
   {
     id: 'tapas-spanish-practice-malasana',
     title: 'Tapas & Spanish Practice @ Malasaña',
-    image: './assets/dummy-data/event-wine.jpg',
-    href: '#/one-event-ui',
+    imageUrl: './assets/dummy-data/event-wine.jpg',
+    slug: 'tapas-spanish-practice-malasana',
     startTime: getTimestampFromNow(22, 20, 0),
-    location: { label: 'Malasaña', lat: 40.4267, lng: -3.7037 },
-    attendees: getDynamicAttendees(16),
-    rating: 4.7,
-    ratingCount: 63,
-    community: languageExchangeCommunity,
-    description: 'Tapas crawl through Malasaña with Spanish-only conversation at each stop.',
-    openTo: 'public',
+    mapLocation: { label: 'Malasaña', lat: 40.4267, lng: -3.7037 },
+    attendeesSummary: getDynamicAttendees(16),
+    ratingValue: 4.7,
+    ratingsCount: 63,
+    descriptionText: 'Tapas crawl through Malasaña with Spanish-only conversation at each stop.',
+    visibility: 'public',
   },
 ];
 
@@ -845,33 +834,36 @@ export const communitiesForOneInterest: CommunityBasic[] = [
   {
     id: 'madrid-language-exchange',
     name: 'Madrid Language Exchange',
-    image: './assets/dummy-data/event-lightning.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/event-lightning.avif',
+    slug: 'madrid-language-exchange',
     membersCount: 412,
-    rating: 4.8,
-    ratingCount: 96,
+    ratingValue: 4.8,
+    ratingsCount: 96,
+    descriptionText: 'A community for language exchange and practicing Spanish with locals in Madrid.',
     description: 'A community for language exchange and practicing Spanish with locals in Madrid.',
     interests: ['language-exchange', 'spanish', 'spanish-practice'],
   },
   {
     id: 'cultura-madrid',
     name: 'Cultura Madrid',
-    image: './assets/dummy-data/event-sketch.avif',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/event-sketch.avif',
+    slug: 'cultura-madrid',
     membersCount: 287,
-    rating: 4.9,
-    ratingCount: 54,
+    ratingValue: 4.9,
+    ratingsCount: 54,
+    descriptionText: 'A community for language exchange and practicing Spanish with locals in Madrid.',
     description: 'A community for language exchange and practicing Spanish with locals in Madrid.',
     interests: ['spanish', 'spanish-practice'],
   },
   {
     id: 'tapas-and-talk',
     name: 'Tapas & Talk',
-    image: './assets/dummy-data/event-wine.jpg',
-    href: '#/one-community-ui',
+    imageUrl: './assets/dummy-data/event-wine.jpg',
+    slug: 'tapas-and-talk',
     membersCount: 193,
-    rating: 4.7,
-    ratingCount: 71,
+    ratingValue: 4.7,
+    ratingsCount: 71,
+    descriptionText: 'A community for language exchange and practicing Spanish with locals in Madrid.',
     description: 'A community for language exchange and practicing Spanish with locals in Madrid.',
     interests: ['spanish', 'spanish-practice', 'food'],
   },
@@ -889,13 +881,12 @@ export const externalLinksForOneInterest: Link[] = [
 ];
 //
 
-export const memberCommunitiesForOneMember: MemberCommunity[] = [
+export const memberCommunitiesForOneMember: CommunityMemberWithCommunityAvatar[] = [
   {
     ...toCommunityAvatar(communities[3]),
     attendedCount: 21,
     hostedCount: 7,
-    joinedSince: getTimestampFromNow(2, 19, 0),
-    lastActivity: getTimestampFromNow(1, 19, 0),
+    createdAt: getTimestampFromNow(2, 19, 0),
     isHost: true,
     status: 'member',
   },
@@ -903,8 +894,7 @@ export const memberCommunitiesForOneMember: MemberCommunity[] = [
     ...toCommunityAvatar(communities[4]),
     attendedCount: 11,
     hostedCount: 3,
-    joinedSince: getTimestampFromNow(2, 19, 0),
-    lastActivity: getTimestampFromNow(1, 19, 0),
+    createdAt: getTimestampFromNow(2, 19, 0),
     isHost: true,
     isContributor: true,
     status: 'member',
@@ -913,37 +903,33 @@ export const memberCommunitiesForOneMember: MemberCommunity[] = [
     ...toCommunityAvatar(communities[5]),
     attendedCount: 4,
     hostedCount: 0,
-    joinedSince: getTimestampFromNow(2, 19, 0),
-    lastActivity: getTimestampFromNow(1, 19, 0),
+    createdAt: getTimestampFromNow(2, 19, 0),
     status: 'member',
   },
   {
     ...toCommunityAvatar(communities[0]),
     attendedCount: 0,
     hostedCount: 0,
-    joinedSince: getTimestampFromNow(2, 19, 0),
-    lastActivity: getTimestampFromNow(1, 19, 0),
+    createdAt: getTimestampFromNow(2, 19, 0),
     status: 'pending',
   },
   {
     ...toCommunityAvatar(communities[1]),
     attendedCount: 0,
     hostedCount: 0,
-    joinedSince: getTimestampFromNow(2, 19, 0),
-    lastActivity: getTimestampFromNow(1, 19, 0),
+    createdAt: getTimestampFromNow(2, 19, 0),
     status: 'rejected',
   },
   {
     ...toCommunityAvatar(communities[2]),
     attendedCount: 0,
     hostedCount: 0,
-    joinedSince: getTimestampFromNow(2, 19, 0),
-    lastActivity: getTimestampFromNow(1, 19, 0),
+    createdAt: getTimestampFromNow(2, 19, 0),
     status: 'banned',
   },
 ];
 
-export const memberInterestsForOneMember: MemberInterest[] = [
+export const memberInterestsForOneMember: InterestFollowerRole[] = [
   interests[1],
   interests[3],
   interests[5],
@@ -951,18 +937,16 @@ export const memberInterestsForOneMember: MemberInterest[] = [
   interests[9],
   interests[11],
 ].map(interest => ({
-  ...toInterestBasic(interest),
+  label: interest.label,
   attendedCount: Math.floor(Math.random() * 20) + 1,
   hostedCount: 5,
-  joinedSince: getTimestampFromNow(2, 19, 0),
-  lastActivity: getTimestampFromNow(1, 19, 0),
 }));
 
-export const memberAboutForOneMember: MemberAbout = {
-  'What brings you to Madrid?': 'I\'m here to learn Spanish and meet new people.',
-  'What\'s one amazing thing that you\'ve done?': 'I once free climbed the Eiffel Tower',
-  'Quotes to live life by?': 'To be a sailor of the world, bound for all ports'
-};
+export const questionAnswersForOneMember: Pick<MemberQuestionAnswer, 'question' | 'answer'>[] = [
+  { question: 'What brings you to Madrid?', answer: 'I\'m here to learn Spanish and meet new people.' },
+  { question: "What's one amazing thing that you've done?", answer: 'I once free climbed the Eiffel Tower' },
+  { question: 'Quotes to live life by?', answer: 'To be a sailor of the world, bound for all ports' },
+];
 
 
 // use timestamp for easier sorting
@@ -985,32 +969,26 @@ function getFirstName(name: string): string {
 export function toMemberAvatar(member: (typeof members)[number]): MemberAvatar {
   return {
     id: member.id,
+    slug: member.id,
     label: getFirstName(member.name),
-    image: member.avatar,
-    href: '#/one-member-ui',
+    imageUrl: member.avatar,
   };
 }
 
 function toMemberHostAvatar(member: (typeof members)[number]): MemberAvatar {
   return {
     id: member.id,
+    slug: member.id,
     label: member.name,
-    image: member.avatar,
-    href: '#/one-member-ui',
+    imageUrl: member.avatar,
   };
 }
 
-function toInterestBasic(interest: Interest): InterestBasic {
-  return {
-    label: interest.label,
-  }
-}
-
-function toEventAttendee(member: (typeof members)[number], index: number): EventAttendee {
+function toEventAttendee(member: (typeof members)[number], index: number): EventAttendeeAvatar {
   return {
     ...toMemberAvatar(member),
-    topInterests: [0, 1, 2].map(offset =>
-      toInterestBasic(interests[(index * 3 + offset) % interests.length]),
-    ),
+    topInterests: [0, 1, 2].map(offset => ({
+      label: interests[(index * 3 + offset) % interests.length].label,
+    })),
   };
 }

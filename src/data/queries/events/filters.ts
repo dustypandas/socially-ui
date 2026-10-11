@@ -2,11 +2,11 @@ import type { EventBasic } from '@src/common-libs/types';
 import type { OpenToFilter, TimeFilter } from '@src/common-libs/helpers';
 
 function matchesOpenToFilter(
-  openTo: EventBasic['openTo'],
+  visibility: EventBasic['visibility'],
   filter: OpenToFilter,
 ): boolean {
   if (filter === 'any') return true;
-  return openTo === filter;
+  return visibility === filter;
 }
 
 function startOfDay(date: Date): Date {
@@ -66,7 +66,7 @@ export function filterEvents(
       return false;
     }
 
-    if (!matchesOpenToFilter(event.openTo, openToFilter)) {
+    if (!matchesOpenToFilter(event.visibility, openToFilter)) {
       return false;
     }
 

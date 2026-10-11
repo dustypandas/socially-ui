@@ -1,17 +1,19 @@
-import type { AddressLocation } from '@src/common-libs/types';
+import type { MapLocation } from '@src/common-libs/types';
 import { MapContainer } from '@src/components';
 import './event-location-details.css';
 
 type EventLocationDetailsProps = {
-  addressLocation: AddressLocation;
-  canViewExactAddress: boolean;
+  location: MapLocation;
+  label?: string;
+  address?: string;
 };
 
 export function EventLocationDetails({
-  addressLocation,
-  canViewExactAddress,
+  location,
+  label,
+  address,
 }: EventLocationDetailsProps) {
-  const area = addressLocation.label ?? 'Madrid';
+  const area = label ?? location.label ?? 'Madrid';
 
   return (
     <section id="event-location-details" className="event-location-details">
@@ -19,16 +21,9 @@ export function EventLocationDetails({
       <div className="event-location-details__info">
         <div className="event-location-details__label">Area:</div>
         <div className="event-location-details__area">{area}</div>
-        {canViewExactAddress ? (
+        {address ? (
           <div className="event-location-details__address">
-            <div>{addressLocation.name}</div>
-            {addressLocation.address.map(line => (
-              <div key={line}>{line}</div>
-            ))}
-            {addressLocation.nearestMetros.map(metro => (
-              <div key={metro}>{metro}</div>
-            ))}
-            {addressLocation.extraComments ? <div>{addressLocation.extraComments}</div> : null}
+            {address}
           </div>
         ) : (
           <div className="event-location-details__disclaimer">
@@ -40,9 +35,9 @@ export function EventLocationDetails({
         <MapContainer
           locations={[{
             id: 'event-location',
-            lat: addressLocation.lat,
-            lng: addressLocation.lng,
-            label: area,
+            lat: location.lat,
+            lng: location.lng,
+            label: label ?? location.label ?? '',
           }]}
           zoom={13}
           isWide

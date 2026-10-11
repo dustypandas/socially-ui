@@ -1,34 +1,31 @@
-// export type DiscussionReply = {
-//   id: string;
-//   authorId: string;
-//   body: string;
-//   createdAt: string;
-// };
+import type { Engagement } from './primitives.ts';
 
-// export type DiscussionPost = {
-//   id: string;
-//   interestName: string;
-//   authorId: string;
-//   body: string;
-//   createdAt: string;
-//   replies: DiscussionReply[];
-// };
-
-export type InterestBasic = {
+export type InterestLabel = {
   label: string;
 };
 
-export type Interest =
-InterestBasic & {
-  category?: string;
-  followerIds?: string[];
+export type InterestBasic =
+& InterestLabel
+& {
+  category: string;
+  followersCount: number;
+};
+
+export type InterestComplete =
+& InterestBasic
+& {
+  followerIds: string[];
 };
 
 export type InterestCategoryGroup = {
   category: string;
-  items: Interest[];
+  items: InterestBasic[];
 };
 
-export type HomeProfilePopularInterest = Interest & {
+export type InterestFollowerRole =
+& InterestLabel
+& Omit<Engagement, 'createdAt'>;
+
+export type HomeFeedInterest = InterestBasic & {
   newFollowersCount?: number;
 };

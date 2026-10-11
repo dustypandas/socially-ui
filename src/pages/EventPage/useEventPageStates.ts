@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getEventPageData } from '@src/data';
-import type { EventPageData, EventViewerStatus } from '@src/common-libs/types';
+import { getEntryConditionsForOneCommunity, getEventPageData } from '@src/data';
+import type { CommunityJoinConditions, EventPageData, EventViewerStatus } from '@src/common-libs/types';
 
 export function useEventPageStates({ variant }: EventPageClientProps) {
   const [rawEventPageData, setRawEventPageData] = useState<EventPageData | null>(null);
+  const [joinConditions, setJoinConditions] = useState<CommunityJoinConditions | undefined>();
 
   const applyPageData = useCallback((data: EventPageData) => {
     setRawEventPageData(
@@ -15,6 +16,7 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
 
   useEffect(() => {
     getEventPageData().then(applyPageData);
+    getEntryConditionsForOneCommunity().then(setJoinConditions);
   }, [applyPageData]);
 
   const setEventViewerStatus = useCallback((status: EventViewerStatus | null) => {
@@ -75,11 +77,11 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
         ...rawEventPageData,
         viewerStatus: 'visitor' as const,
         hosts: rawEventPageData.hosts.slice(0, 1),
-        attendees: {
-          count: 1,
-          avatars: rawEventPageData.attendees.avatars.slice(0, 1),
+        attendeesSummary: {
+          attendeesCount: 1,
+          visibleAttendees: rawEventPageData.attendeesSummary.visibleAttendees.slice(0, 1),
         },
-        descriptionHtml: getFirstTwoParagraphs(rawEventPageData.descriptionHtml),
+        description: getFirstTwoParagraphs(rawEventPageData.description),
         interests: rawEventPageData.interests?.slice(0, 1),
         reviews: [],
       };
@@ -119,6 +121,7 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
 
   return {
     eventPageData,
+    joinConditions,
     setEventViewerStatus,
     refreshEventPageData,
   };

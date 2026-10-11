@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getMemberPageData } from '@src/data';
-import type { MemberCommunity, MemberPageData } from '@src/common-libs/types';
+import type { CommunityMemberStatus, MemberPageData } from '@src/common-libs/types';
 
-function getCommunityStatusRank(status: MemberCommunity['status']): number {
+function getCommunityStatusRank(status: CommunityMemberStatus): number {
   if (status === 'rejected' || status === 'banned') {
     return 0;
   }
@@ -34,9 +34,9 @@ export function useMemberPageStates({ variant }: MemberPageClientProps) {
       case 'empty':
         return {
           ...rawMemberPageData,
-          memberInterests: [],
-          memberCommunities: [],
-          about: {},
+          interests: [],
+          communities: [],
+          questionAnswers: [],
         };
       case 'related':
         return rawMemberPageData;
@@ -49,15 +49,15 @@ export function useMemberPageStates({ variant }: MemberPageClientProps) {
       default:
         return {
           ...rawMemberPageData,
-          about: {},
+          questionAnswers: [],
         };
     }
   }, [variant, rawMemberPageData]);
 
-  const interests = memberPageData?.memberInterests ?? [];
+  const interests = memberPageData?.interests ?? [];
 
   const communities = useMemo(() => {
-    const raw = memberPageData?.memberCommunities ?? [];
+    const raw = memberPageData?.communities ?? [];
 
     const visible = variant === 'admin'
       ? raw

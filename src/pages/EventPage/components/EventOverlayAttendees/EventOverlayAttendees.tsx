@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { EventAttendee } from '@src/common-libs/types';
+import { MEMBER_PAGE_HREF } from '@src/common-libs/helpers';
+import type { EventAttendeeAvatar } from '@src/common-libs/types';
 import { Overlay } from '@src/components';
 import { getEventAttendeesListForOneEvent } from '@src/data';
 import './event-overlay-attendees.css';
@@ -12,8 +13,8 @@ type EventOverlayAttendeesProps = {
   isOpen: boolean;
   onClose: () => void;
   attendeeCount: number;
-  attendees: EventAttendee[] | null;
-  onAttendeesLoaded: (attendees: EventAttendee[]) => void;
+  attendees: EventAttendeeAvatar[] | null;
+  onAttendeesLoaded: (attendees: EventAttendeeAvatar[]) => void;
 };
 
 export function EventOverlayAttendees({
@@ -106,12 +107,12 @@ export function EventOverlayAttendees({
   );
 }
 
-function AttendeeItem({ attendee }: { attendee: EventAttendee }) {
+function AttendeeItem({ attendee }: { attendee: EventAttendeeAvatar }) {
   return (
-    <a href={attendee.href} className="event-overlay-attendees__item" target="_blank">
+    <a href={MEMBER_PAGE_HREF} className="event-overlay-attendees__item" target="_blank">
       <img
         className="event-overlay-attendees__avatar"
-        src={attendee.image}
+        src={attendee.imageUrl}
         alt=""
       />
       <div className="event-overlay-attendees__content">

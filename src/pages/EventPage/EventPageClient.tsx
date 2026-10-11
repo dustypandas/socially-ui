@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { EventAttendee } from '@src/common-libs/types';
+import type { EventAttendeeAvatar } from '@src/common-libs/types';
 import { AuthOverlay, ColumnsLayout, PageLayout } from '@src/components';
 import { addReview } from '@src/data';
 import { getElementDocumentOffsetTop, useScrolledPastDistance } from '@src/hooks/useScrolledPastDistance';
@@ -26,6 +26,7 @@ import './event-page.css';
 export function EventPageClient({ variant }: EventPageClientProps) {
   const {
     eventPageData,
+    joinConditions,
     setEventViewerStatus,
     refreshEventPageData,
   } = useEventPageStates({ variant });
@@ -33,7 +34,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
   const [isAttendeesOverlayOpen, setIsAttendeesOverlayOpen] = useState(false);
   const [isReviewsOverlayOpen, setIsReviewsOverlayOpen] = useState(false);
   const [isAddReviewOverlayOpen, setIsAddReviewOverlayOpen] = useState(false);
-  const [eventAttendeesList, setEventAttendeesList] = useState<EventAttendee[] | null>(null);
+  const [eventAttendeesList, setEventAttendeesList] = useState<EventAttendeeAvatar[] | null>(null);
 
   const attendCardRef = useRef<HTMLDivElement>(null);
   const asideTitleRef = useRef<HTMLHeadingElement>(null);
@@ -142,20 +143,20 @@ export function EventPageClient({ variant }: EventPageClientProps) {
             <ColumnsLayout.Main>
               <div className="event-page__hero">
                 <div className="event-page__stacked-image">
-                  <EventImage src={eventPageData.image} alt={eventPageData.title} />
+                  <EventImage src={eventPageData.imageUrl} alt={eventPageData.title} />
                 </div>
                 <EventIntro
                   title={eventPageData.title}
                   startTime={eventPageData.startTime}
-                  addressLocation={eventPageData.addressLocation}
-                  canViewExactAddress={canViewExactAddress}
+                  location={eventPageData.mapLocation}
+                  address={canViewExactAddress ? eventPageData.venue.address : undefined}
                 />
               </div>
               <EventAttendCard
                 ref={attendCardRef}
                 className="event-page__attend-card"
-                profiles={eventPageData.attendees.avatars}
-                attendeeCount={eventPageData.attendees.count}
+                profiles={eventPageData.attendeesSummary.visibleAttendees}
+                attendeeCount={eventPageData.attendeesSummary.attendeesCount}
                 eventViewerStatus={eventViewerStatus}
                 onJoinBtnClick={handleJoinBtnClick}
                 onUpdateClick={handleUpdateClick}
@@ -163,16 +164,17 @@ export function EventPageClient({ variant }: EventPageClientProps) {
                 isJoinLoading={isJoinLoading}
                 isHost={eventPageData.isHost === true}
                 isPastEvent={isPastEvent}
-                hasReviewed={eventPageData.hasReviewed === true}
+                hasReviewed={eventPageData.hasBeenReviewed}
                 onAddReviewClick={handleAddReviewClick}
               />
               <div className="interest-page__divider--hidden" />
-              <EventDescription htmlContent={eventPageData.descriptionHtml} />
+              <EventDescription htmlContent={eventPageData.description} />
               <EventTags interests={eventPageData.interests} />
               <div className="event-page__divider" />
               <EventLocationDetails
-                addressLocation={eventPageData.addressLocation}
-                canViewExactAddress={canViewExactAddress}
+                location={eventPageData.venue}
+                label={eventPageData.venue.label}
+                address={canViewExactAddress ? eventPageData.venue.address : undefined}
               />
               <div className="event-page__divider" />
               <EventReviews
@@ -183,7 +185,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
             <ColumnsLayout.Aside>
               <div className="event-page__aside">
                 <div className="event-page__aside-image">
-                  <EventImage src={eventPageData.image} alt={eventPageData.title} />
+                  <EventImage src={eventPageData.imageUrl} alt={eventPageData.title} />
                 </div>
                 <div ref={asideStickyRef} className="event-page__aside-sticky">
                   <h2
@@ -208,8 +210,8 @@ export function EventPageClient({ variant }: EventPageClientProps) {
       <EventAttendCard
         isFixedBar
         isFixedBarVisible={isPastAttendCard}
-        profiles={eventPageData.attendees.avatars}
-        attendeeCount={eventPageData.attendees.count}
+        profiles={eventPageData.attendeesSummary.visibleAttendees}
+        attendeeCount={eventPageData.attendeesSummary.attendeesCount}
         eventViewerStatus={eventViewerStatus}
         onJoinBtnClick={handleJoinBtnClick}
         onUpdateClick={handleUpdateClick}
@@ -217,7 +219,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
         isJoinLoading={isJoinLoading}
         isHost={eventPageData.isHost === true}
         isPastEvent={isPastEvent}
-        hasReviewed={eventPageData.hasReviewed === true}
+        hasReviewed={eventPageData.hasBeenReviewed}
         onAddReviewClick={handleAddReviewClick}
       />
       <AuthOverlay
@@ -229,7 +231,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
       />
       <CommunityOverlayJoin
         communityId={eventPageData.community.id}
-        entryConditions={eventPageData.communityEntryConditions}
+        entryConditions={joinConditions}
         isOpen={isJoinOverlayOpen}
         title={joinOverlayTitle}
         onClose={handleJoinOverlayClose}
@@ -246,7 +248,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
       <EventOverlayAttendees
         isOpen={isAttendeesOverlayOpen}
         onClose={handleAttendeesOverlayClose}
-        attendeeCount={eventPageData.attendees.count}
+        attendeeCount={eventPageData.attendeesSummary.attendeesCount}
         attendees={eventAttendeesList}
         onAttendeesLoaded={setEventAttendeesList}
       />

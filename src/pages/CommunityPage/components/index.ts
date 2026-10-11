@@ -2,7 +2,6 @@ export { CommunityActionButtons } from './CommunityActionButtons/CommunityAction
 export { CommunityHero } from './CommunityHero/CommunityHero';
 export { CommunityIntro } from './CommunityIntro/CommunityIntro';
 export { CommunityNav } from './CommunityNav/CommunityNav';
-export type { CommunityPanelId } from './CommunityNav/CommunityNav';
 export { CommunityOrganisers } from './CommunityPanelAbout/CommunityOrganisers';
 export { CommunityOverlayActions } from './CommunityOverlayActions/CommunityOverlayActions';
 export { CommunityOverlayJoin } from './CommunityOverlayJoin/CommunityOverlayJoin';

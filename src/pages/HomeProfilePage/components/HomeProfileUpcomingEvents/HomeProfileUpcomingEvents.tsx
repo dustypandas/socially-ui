@@ -1,25 +1,25 @@
 import { useMemo, useState } from 'react';
 import { ButtonsGroup, EventTimeline, SectionTitle } from '@src/components';
-import type { EventBasic, HomeEventIdsMap, HomeProfileEventScope } from '@src/common-libs/types';
+import type { EventBasic, HomeEventIdsMap, HomeEventsScope } from '@src/common-libs/types';
 import './home-profile-upcoming-events.css';
 
 const HOME_PROFILE_EVENT_SCOPE_OPTIONS = [
   { value: 'myInterests', label: 'My interests' },
   { value: 'attending', label: 'Attending' },
   { value: 'discover', label: 'Discover' },
-] as const satisfies { value: HomeProfileEventScope; label: string }[];
+] as const satisfies { value: HomeEventsScope; label: string }[];
 
 type HomeProfileUpcomingEventsProps = {
   events: EventBasic[];
-  eventScopeIds: Record<HomeProfileEventScope, HomeEventIdsMap>;
+  eventIdsByScope: Record<HomeEventsScope, HomeEventIdsMap>;
 };
 
-export function HomeProfileUpcomingEvents({ events, eventScopeIds }: HomeProfileUpcomingEventsProps) {
-  const [eventScope, setEventScope] = useState<HomeProfileEventScope>('attending');
+export function HomeProfileUpcomingEvents({ events, eventIdsByScope }: HomeProfileUpcomingEventsProps) {
+  const [eventScope, setEventScope] = useState<HomeEventsScope>('attending');
 
   const filteredEvents = useMemo(
-    () => filterHomeProfileEvents(events, eventScope, eventScopeIds),
-    [events, eventScope, eventScopeIds],
+    () => filterHomeProfileEvents(events, eventScope, eventIdsByScope),
+    [events, eventScope, eventIdsByScope],
   );
 
   const isEmpty = filteredEvents.length === 0;
@@ -38,7 +38,7 @@ export function HomeProfileUpcomingEvents({ events, eventScopeIds }: HomeProfile
             selected={eventScope === option.value}
             onClick={() => setEventScope(option.value)}
           >
-            {option.label} ({Object.keys(eventScopeIds[option.value]).length})
+            {option.label} ({Object.keys(eventIdsByScope[option.value]).length})
           </ButtonsGroup>
         ))}
       </div>
@@ -57,9 +57,9 @@ export function HomeProfileUpcomingEvents({ events, eventScopeIds }: HomeProfile
 
 function filterHomeProfileEvents(
   events: EventBasic[],
-  scope: HomeProfileEventScope,
-  eventScopeIds: Record<HomeProfileEventScope, HomeEventIdsMap>,
+  scope: HomeEventsScope,
+  eventIdsByScope: Record<HomeEventsScope, HomeEventIdsMap>,
 ): EventBasic[] {
-  const ids = eventScopeIds[scope];
+  const ids = eventIdsByScope[scope];
   return events.filter(event => event.id in ids);
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PageLayout } from '@src/components';
-import { getHomePageData } from '@src/data';
-import type { HomePageData } from '@src/common-libs/types';
+import { getLandingPageData } from '@src/data';
+import type { LandingPageData } from '@src/common-libs/types';
 import { useScrolledPastDistance } from '@src/hooks/useScrolledPastDistance';
 import { getShouldPlayEntry } from '@src/helpers/shouldPlayEntry';
 import {
@@ -14,7 +14,7 @@ import './home-page.css';
 
 export function HomePage() {
   // data state
-  const [homePageData, setHomePageData] = useState<HomePageData | null>(null);
+  const [homePageData, setHomePageData] = useState<LandingPageData | null>(null);
   // ui-orchestration states
   const [shouldPlayEntry] = useState(() => getShouldPlayEntry());
   const [isEntryRevealed, setIsEntryRevealed] = useState(!shouldPlayEntry);
@@ -31,7 +31,7 @@ export function HomePage() {
   });
 
   useEffect(() => {
-    getHomePageData().then(setHomePageData);
+    getLandingPageData().then(setHomePageData);
   }, []);
 
   useEffect(() => {

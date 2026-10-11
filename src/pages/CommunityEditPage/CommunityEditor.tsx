@@ -185,7 +185,8 @@ export function CommunityEditor({
                   members={selectedOrganisers.map(member => ({
                     id: member.id,
                     label: member.name,
-                    image: member.avatar,
+                    slug: member.id,
+                    imageUrl: member.avatar,
                   }))}
                 />
                 <button

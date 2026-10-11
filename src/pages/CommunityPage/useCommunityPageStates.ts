@@ -1,13 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  getCommunityMemberRequestsForOneCommunity,
+  getCommunityMembersForOneCommunity,
   getCommunityPageData,
+  getEntryConditionsForOneCommunity,
   getResolvedCommunityMemberRequests,
+  getReviewsForOneCommunity,
   resolveCommunityMemberRequests,
 } from '@src/data';
-import type { CommunityPageData, CommunityViewerStatus } from '@src/common-libs/types';
+import type { CommunityJoinConditions, CommunityMemberRequest, CommunityMemberWithMemberAvatar, CommunityPageData, CommunityViewerStatus, EventReview } from '@src/common-libs/types';
 
 export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
   const [rawCommunityPageData, setRawCommunityPageData] = useState<CommunityPageData | null>(null);
+  const [communityMembers, setCommunityMembers] = useState<CommunityMemberWithMemberAvatar[]>([]);
+  const [communityMemberRequests, setCommunityMemberRequests] = useState<CommunityMemberRequest[]>([]);
+  const [reviews, setReviews] = useState<EventReview[]>([]);
+  const [joinConditions, setJoinConditions] = useState<CommunityJoinConditions | undefined>();
   const [hasLeftMembership, setHasLeftMembership] = useState(false);
   const [resolvedMemberRequestIds, setResolvedMemberRequestIds] = useState<string[]>([]);
 
@@ -18,6 +26,10 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
 
   useEffect(() => {
     getCommunityPageData().then(applyPageData);
+    getCommunityMembersForOneCommunity().then(setCommunityMembers);
+    getCommunityMemberRequestsForOneCommunity().then(setCommunityMemberRequests);
+    getReviewsForOneCommunity().then(setReviews);
+    getEntryConditionsForOneCommunity().then(setJoinConditions);
   }, [applyPageData]);
 
   useEffect(() => {
@@ -101,16 +113,16 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
       pageData = {
         ...rawCommunityPageData,
         viewerStatus: 'visitor',
-        futureEvents: [],
-        futureEventsTotalCount: 0,
-        pastEvents: [],
-        pastEventsTotalCount: 0,
+        eventsSummary: {
+          futureEventsCount: 0,
+          visibleFutureEvents: [],
+          pastEventsCount: 0,
+          visiblePastEvents: [],
+        },
         recentLocations: [],
         membersCount: 1,
-        communityMembers: rawCommunityPageData.communityMembers.slice(0, 1),
-        reviewsForOneCommunity: [],
         organisers: rawCommunityPageData.organisers.slice(0, 1),
-        descriptionHtml: getFirstTwoParagraphs(rawCommunityPageData.descriptionHtml),
+        description: getFirstTwoParagraphs(rawCommunityPageData.description),
       };
     } else {
       pageData = {
@@ -119,15 +131,14 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
       };
     }
 
-    if (pageData.isOrganiser === true) {
-      return pageData;
-    }
-
-    return {
-      ...pageData,
-      communityMemberRequests: undefined,
-    };
+    return pageData;
   }, [variant, rawCommunityPageData, hasLeftMembership]);
+
+  const visibleMembers = variant === 'empty' ? communityMembers.slice(0, 1) : communityMembers;
+  const visibleRequests = communityPageData?.isOrganiser === true && variant !== 'empty'
+    ? communityMemberRequests
+    : [];
+  const visibleReviews = variant === 'empty' ? [] : reviews;
 
   const viewerStatus: CommunityViewerStatus | undefined = variant === 'rejected'
     ? 'banned'
@@ -135,6 +146,10 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
 
   return {
     communityPageData,
+    communityMembers: visibleMembers,
+    communityMemberRequests: visibleRequests,
+    reviews: visibleReviews,
+    joinConditions,
     viewerStatus,
     hasResolvedMemberRequests,
     resolveMemberRequests,

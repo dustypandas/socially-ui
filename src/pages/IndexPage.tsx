@@ -1,9 +1,9 @@
 export function IndexPage() {
   return (<div style={{ padding: '5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <a href='#/home-ui'>Home ui</a>
+      <a href='#/landing-ui'>Landing ui</a>
       <span>
-        &emsp;<a href='#/home-profile-ui'>Home profile ui</a>
+        &emsp;<a href='#/home-ui'>Home ui</a>
       </span>
     </div>
 

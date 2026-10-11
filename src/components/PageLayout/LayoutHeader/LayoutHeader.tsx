@@ -57,7 +57,7 @@ export function LayoutHeader({
           </div>
         ) : (
           <a
-            href={variant === 'loggedIn' ? '#/home-profile-ui' : '#/home-ui'}
+            href={variant === 'loggedIn' ? '#/home-ui' : '#/landing-ui'}
             className="layout-header__logo-link"
             onClick={handleLogoClick}
           >

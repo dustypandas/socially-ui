@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import '../../../../globals.css';
+
+.home-fresh-communities {
+  display: flex;
+  flex-direction: column;
+
+  .communities-grid {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

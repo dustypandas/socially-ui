@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import '../../../../globals.css';
+
+.landing-interests {
+  position: relative;
+  z-index: theme(--z-index-landing-content);
+  scroll-margin-top: 20px;
+}

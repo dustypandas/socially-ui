@@ -45,7 +45,7 @@ export function InterestsPageClient() {
               <PageTitle
                 title="Popular Interests"
                 backLabel="←&thinsp;Home"
-                backHref={isLoggedIn ? '#/home-profile-ui' : '#/home-ui'}
+                backHref={isLoggedIn ? '#/home-ui' : '#/landing-ui'}
               />
               <InterestsSearchBar
                 value={searchQuery}

@@ -31,7 +31,7 @@ export function EventsPageClient() {
               <PageTitle
                 title={`Events - ${TIME_FILTER_LABELS[timeFilter]}`}
                 backLabel="←&thinsp;Home"
-                backHref={isLoggedIn ? '#/home-profile-ui' : '#/home-ui'}
+                backHref={isLoggedIn ? '#/home-ui' : '#/landing-ui'}
               />
               <div className="events-page__filters events-page__filters--main">
                 <EventsFilters {...filterProps} />

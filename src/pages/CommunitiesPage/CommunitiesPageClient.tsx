@@ -30,7 +30,7 @@ export function CommunitiesPageClient() {
               <PageTitle
                 title={pageTitle}
                 backLabel="←&thinsp;Home"
-                backHref={isLoggedIn ? '#/home-profile-ui' : '#/home-ui'}
+                backHref={isLoggedIn ? '#/home-ui' : '#/landing-ui'}
               />
               <div className="communities-page__filters communities-page__filters--main">
                 <CommunitiesFilters {...filterProps} />

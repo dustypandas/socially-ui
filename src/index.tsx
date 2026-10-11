@@ -11,7 +11,7 @@ import {
   EventPageClient,
   EventsPageClient,
   HomePage,
-  HomeProfilePage,
+  LandingPage,
   IndexPage,
   InterestsPageClient,
   InterestPageClient,
@@ -34,6 +34,7 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         {/* part 0.1 - concept arts */}
         <Route path='/' element={<IndexPage />} />
+        <Route path='/landing-ui' element={<LandingPage />} />
         <Route path='/home-ui' element={<HomePage />} />
         <Route path='/interests-ui' element={<InterestsPageClient />} />
         <Route path='/one-interest-ui' element={<InterestPageClient />} />
@@ -63,7 +64,6 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/reset-password-ui' element={<ResetPasswordPage />} />
         <Route path='/signup-ui' element={<SignupPage />} />
         <Route path='/signup-final-ui' element={<SignupFinalPage />} />
-        <Route path='/home-profile-ui' element={<HomeProfilePage />} />
         {/* part 0.3 - create content */}
         <Route path='/create-event-ui' element={<EventEditPageClient />} />
         <Route path='/edit-event-ui' element={<EventEditPageClient variant="edit" />} />

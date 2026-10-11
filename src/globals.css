@@ -15,13 +15,11 @@
   --z-index-footer: 1;
   --z-index-fixed-bar: 30;
 
-  /* home page */
-  --z-index-home-entry-cover: 202;
-  --z-index-home-hero: 0;
-  --z-index-home-hero-content: 1;
-  --z-index-home-events: 1;
-  --z-index-home-interests: 1;
-  --z-index-home-why-socially: 1;
+  /* landing page */
+  --z-index-landing-entry-cover: 202;
+  --z-index-landing-hero: 0;
+  --z-index-landing-hero-content: 1;
+  --z-index-landing-content: 1;
   --z-index-home-about: 1;
   /* pages */
   --z-index-page-content: 1;

@@ -320,8 +320,8 @@ html {
   --light-shadow: rgba(28, 24, 18, 0.12);
   --medium-shadow: rgba(28, 24, 18, 0.25);
 
-  /* --home-hero-height: 25rem; */
-  --home-hero-height: 61vh; /* vs 25rem? */
+  /* --landing-hero-height: 25rem; */
+  --landing-hero-height: 61vh; /* vs 25rem? */
 }
 
 a, button, input, textarea {

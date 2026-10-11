@@ -77,6 +77,6 @@ export function AuthSignupAllSteps({
   }
 
   return isSwitching
-    ? <div className="auth-forms__panel--entering">{stepPanel}</div>
+    ? <div className="auth-page--entering">{stepPanel}</div>
     : stepPanel;
 }

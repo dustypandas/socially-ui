@@ -35,33 +35,33 @@ export const homeNewMembers: HomeProfileMember[] = [
     ...toMemberAvatar(members[1]),
     communityName: communities[1].name,
     basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', response: '1 Year' },
-      { id: 'previously-lived-in', question: 'Previously lived in', response: 'UK' },
+      { id: 'in-madrid-since', question: 'In Madrid since', answer: '1 Year' },
+      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'UK' },
     ],
     otherDetails: [
-      { id: '5-minute-topic', question: "what's your 5 minute topic?", response: 'Rock climbing' },
+      { id: '5-minute-topic', question: "what's your 5 minute topic?", answer: 'Rock climbing' },
     ],
   },
   {
     ...toMemberAvatar(members[5]),
     communityName: communities[0].name,
     basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', response: '1 Year' },
-      { id: 'previously-lived-in', question: 'Previously lived in', response: 'China' },
+      { id: 'in-madrid-since', question: 'In Madrid since', answer: '1 Year' },
+      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'China' },
     ],
     otherDetails: [
-      { id: 'fun-topic', question: "What would be a fun topic for future stories?", response: 'Cherished memories' },
+      { id: 'fun-topic', question: "What would be a fun topic for future stories?", answer: 'Cherished memories' },
     ],
   },
   {
     ...toMemberAvatar(members[14]),
     communityName: communities[3].name,
     basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', response: '6 Months' },
-      { id: 'previously-lived-in', question: 'Previously lived in', response: 'Germany' },
+      { id: 'in-madrid-since', question: 'In Madrid since', answer: '6 Months' },
+      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'Germany' },
     ],
     otherDetails: [
-      { id: 'how-long-dancing', question: "For how long have you been dancing?", response: '4 years' },
+      { id: 'how-long-dancing', question: "For how long have you been dancing?", answer: '4 years' },
     ],
   },
 ];

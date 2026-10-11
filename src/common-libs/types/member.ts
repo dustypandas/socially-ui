@@ -69,8 +69,8 @@ export type HomeProfileMember = {
   image: string;
   href: string;
   communityName: string;
-  basicDetails: MemberQuestionResponse[];
-  otherDetails: MemberQuestionResponse[];
+  basicDetails: MemberQuestionAnswer[];
+  otherDetails: MemberQuestionAnswer[];
 };
 
 export type MemberQuestion = {
@@ -78,8 +78,8 @@ export type MemberQuestion = {
   question: string;
 };
 
-export type MemberQuestionResponse =
+export type MemberQuestionAnswer =
 & MemberQuestion
 & {
-  response: string;
+  answer: string;
 };

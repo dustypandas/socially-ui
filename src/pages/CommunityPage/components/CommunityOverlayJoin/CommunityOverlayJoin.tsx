@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CommunityEntryConditions } from '@src/common-libs/types';
 import { Overlay } from '@src/components';
-import { getSessionUserQuestionResponses, joinCommunity } from '@src/data';
+import { getSessionUserQuestionAnswers, joinCommunity } from '@src/data';
 import './community-overlay-join.css';
 
 type FetchUserQuestionResponsesState = 'idle' | 'loading' | 'complete';
@@ -61,17 +61,17 @@ export function CommunityOverlayJoin({
     const timer = window.setTimeout(() => {
       setFetchUserQuestionResponsesState('loading');
 
-      getSessionUserQuestionResponses()
+      getSessionUserQuestionAnswers()
         .then(responses => {
           if (cancelled) {
             return;
           }
 
           const profileResponsesById = Object.fromEntries(
-            responses.map(response => [response.id, response.response]),
+            responses.map(response => [response.id, response.answer]),
           );
           const initialAnswers = Object.fromEntries(
-            responses.map(response => [response.id, response.response]),
+            responses.map(response => [response.id, response.answer]),
           );
 
           setProfileResponses(profileResponsesById);

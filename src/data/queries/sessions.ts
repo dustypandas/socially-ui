@@ -1,4 +1,4 @@
-import type { MemberProfile, MemberQuestionResponse } from '@src/common-libs/types';
+import type { MemberProfile, MemberQuestionAnswer } from '@src/common-libs/types';
 import {
   sessionState,
   SessionUser,
@@ -12,7 +12,7 @@ export async function getSessionUser(): Promise<MemberProfile | null> {
   return toMemberProfile(sessionUser);
 }
 
-export async function getSessionUserQuestionResponses(): Promise<MemberQuestionResponse[]> {
+export async function getSessionUserQuestionAnswers(): Promise<MemberQuestionAnswer[]> {
   if (!sessionState.isLoggedIn) {
     return [];
   }

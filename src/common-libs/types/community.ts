@@ -1,4 +1,4 @@
-import { MemberAvatar, MemberQuestion, MemberQuestionResponse } from "./member";
+import { MemberAvatar, MemberQuestion, MemberQuestionAnswer } from "./member";
 
 export type CommunityAvatar = {
   id: string;
@@ -39,8 +39,8 @@ export type CommunityEntryConditions = {
 export type CommunityMemberRequest =
 & MemberAvatar
 & {
-  basicDetails: MemberQuestionResponse[];
-  otherDetails: MemberQuestionResponse[];
+  basicDetails: MemberQuestionAnswer[];
+  otherDetails: MemberQuestionAnswer[];
 };
 
 export type CommunityViewerStatus =

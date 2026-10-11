@@ -1,10 +1,10 @@
-import type { MemberCommunity, MemberQuestionResponse } from '@src/common-libs/types';
+import type { MemberCommunity, MemberQuestionAnswer } from '@src/common-libs/types';
 import { communities } from '../../stores/dummyData.ts';
 import { tempMemberCommunitiesMap } from '../../stores/userData/index.ts';
 
 export async function joinCommunity(
   communityId: string,
-  responses: MemberQuestionResponse[],
+  responses: MemberQuestionAnswer[],
 ): Promise<void> {
   void responses;
   await new Promise(resolve => setTimeout(resolve, 1000));

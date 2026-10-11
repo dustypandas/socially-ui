@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { CommunityMember, MemberAvatar, MemberQuestionResponse } from '@src/common-libs/types';
+import type { CommunityMember, MemberAvatar, MemberQuestionAnswer } from '@src/common-libs/types';
 import { getReviewTimeLabel } from '@src/helpers/labelHelpers';
 import './member-item.css';
 
@@ -10,7 +10,7 @@ type MemberItemEngagementDetails = Pick<
 
 type MemberItemBaseProps = {
   member: MemberAvatar;
-  questionResponses?: MemberQuestionResponse[];
+  questionAnswers?: MemberQuestionAnswer[];
   engagementDetails?: MemberItemEngagementDetails;
   headline?: ReactNode;
   actions?: ReactNode;
@@ -19,7 +19,7 @@ type MemberItemBaseProps = {
 
 export function MemberItemBase({
   member,
-  questionResponses,
+  questionAnswers,
   engagementDetails,
   headline,
   actions,
@@ -40,9 +40,9 @@ export function MemberItemBase({
                 <span className="member-item__name">{member.label}</span>
               )}
             </div>
-            {questionResponses && questionResponses.length > 0 && (
+            {questionAnswers && questionAnswers.length > 0 && (
               <div className="member-item__details">
-                {questionResponses.map(detail => (
+                {questionAnswers.map(detail => (
                   <MemberItemDetailResponse
                     key={detail.id}
                     detail={detail}
@@ -65,7 +65,7 @@ export function MemberItemBase({
 function MemberItemDetailResponse({
   detail,
 }: {
-  detail: MemberQuestionResponse;
+  detail: MemberQuestionAnswer;
 }) {
   return (
     <div className="member-item__detail-block">
@@ -73,7 +73,7 @@ function MemberItemDetailResponse({
         {detail.question}:&nbsp;
       </span>
       <span className="member-item__response">
-        {detail.response}
+        {detail.answer}
       </span>
     </div>
   );

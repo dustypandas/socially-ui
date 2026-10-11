@@ -58,7 +58,6 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
     handleJoinBtnClick,
     handleNavigateClick,
     isJoinOverlayOpen,
-    joinOverlayTitle,
     isAuthOverlayOpen,
     authOverlayMode,
     authOverlayIntent,
@@ -199,7 +198,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
         communityId={communityPageData.id}
         entryConditions={communityPageData.entryConditions}
         isOpen={isJoinOverlayOpen}
-        title={joinOverlayTitle}
+        title="Join this community"
         onClose={handleJoinOverlayClose}
         onJoinSuccess={markJoinPending}
       />

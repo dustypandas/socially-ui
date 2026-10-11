@@ -1,5 +1,5 @@
 import { members } from '../dummyData.ts';
-import type { MemberProfile, MemberQuestionResponse } from '@src/common-libs/types';
+import type { MemberProfile, MemberQuestionAnswer } from '@src/common-libs/types';
 
 type SessionUser = MemberProfile & {
   email: string;
@@ -28,11 +28,11 @@ export const sessionUser: SessionUser = {
   password: 'test',
 };
 
-export const sessionUserQuestionResponses: MemberQuestionResponse[] = [
+export const sessionUserQuestionResponses: MemberQuestionAnswer[] = [
   {
     id: 'in-madrid-since',
     question: 'For how long have you been in Madrid?',
-    response: '2 Years',
+    answer: '2 Years',
   },
 ];
 

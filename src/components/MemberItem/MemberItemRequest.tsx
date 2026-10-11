@@ -17,7 +17,7 @@ export function MemberItemRequest({
   return (
     <MemberItemBase
       member={member}
-      questionResponses={[...member.basicDetails, ...member.otherDetails]}
+      questionAnswers={[...member.basicDetails, ...member.otherDetails]}
       actions={(
         <div className="member-item__actions">
           <button

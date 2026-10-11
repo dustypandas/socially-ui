@@ -11,7 +11,6 @@ import {
   type RequireMemberAccess,
 } from './communityAccess';
 
-type JoinOverlayIntent = 'joinCommunity' | 'memberRequirement';
 type AuthOverlayType = 'login' | 'signup';
 
 type NavigateToPanelOptions = {
@@ -36,16 +35,11 @@ export function useCommunityAccess({
   authOverlayDefault = 'login',
 }: UseCommunityAccessOptions) {
   const [isJoinOverlayOpen, setIsJoinOverlayOpen] = useState(false);
-  const [joinOverlayIntent, setJoinOverlayIntent] = useState<JoinOverlayIntent | null>(null);
   const [authIntent, setAuthIntent] = useState<AuthIntent | undefined>();
   const [authOverlay, setAuthOverlay] = useState<{
     type: AuthOverlayType;
     onSuccess?: () => void | Promise<void>;
   } | null>(null);
-
-  const joinOverlayTitle = joinOverlayIntent === 'joinCommunity'
-    ? 'Community questions'
-    : 'Join this community';
 
   const openAuthOverlay = useCallback((
     onSuccess: () => void | Promise<void>,
@@ -58,14 +52,12 @@ export function useCommunityAccess({
     });
   }, [authOverlayDefault]);
 
-  const openJoinOverlay = useCallback((intent: JoinOverlayIntent) => {
-    setJoinOverlayIntent(intent);
+  const openJoinOverlay = useCallback(() => {
     setIsJoinOverlayOpen(true);
   }, []);
 
   const handleJoinOverlayClose = useCallback(() => {
     setIsJoinOverlayOpen(false);
-    setJoinOverlayIntent(null);
   }, []);
 
   const handleAuthOverlayClose = useCallback(() => {
@@ -74,14 +66,13 @@ export function useCommunityAccess({
 
   const resolveMemberAccessAfterLogin = useCallback((
     targetAction: () => void,
-    joinIntent: JoinOverlayIntent,
   ) => async () => {
     const allowed = await resolveMembershipAfterLogin(communityId, refreshCommunityPageData);
     if (allowed) {
       targetAction();
       return;
     }
-    openJoinOverlay(joinIntent);
+    openJoinOverlay();
   }, [communityId, refreshCommunityPageData, openJoinOverlay]);
 
   const requireMemberAccess = useCallback<RequireMemberAccess>((targetAction) => {
@@ -91,13 +82,13 @@ export function useCommunityAccess({
     }
 
     if (viewerStatus === 'visitor') {
-      openJoinOverlay('memberRequirement');
+      openJoinOverlay();
       return;
     }
 
     if (isLoggedOut(viewerStatus)) {
       openAuthOverlay(
-        resolveMemberAccessAfterLogin(targetAction, 'memberRequirement'),
+        resolveMemberAccessAfterLogin(targetAction),
         {
           intent: 'exploreCommunity',
           intentLabel: `explore ${communityName}`,
@@ -117,7 +108,7 @@ export function useCommunityAccess({
   const handleJoinBtnClick = useCallback(() => {
     if (isLoggedOut(viewerStatus)) {
       openAuthOverlay(
-        resolveMemberAccessAfterLogin(() => {}, 'joinCommunity'),
+        resolveMemberAccessAfterLogin(() => {}),
         {
           intent: 'joinCommunity',
           intentLabel: `join ${communityName}`,
@@ -132,7 +123,7 @@ export function useCommunityAccess({
       return;
     }
 
-    openJoinOverlay('joinCommunity');
+    openJoinOverlay();
   }, [
     viewerStatus,
     openAuthOverlay,
@@ -156,7 +147,7 @@ export function useCommunityAccess({
             targetAction();
             return;
           }
-          openJoinOverlay('memberRequirement');
+          openJoinOverlay();
         } else {
           targetAction();
         }
@@ -193,7 +184,6 @@ export function useCommunityAccess({
     handleJoinBtnClick,
     handleNavigateClick,
     isJoinOverlayOpen,
-    joinOverlayTitle,
     isAuthOverlayOpen: authOverlay !== null,
     authOverlayMode: authOverlay?.type ?? 'login',
     authOverlayIntent: authIntent,

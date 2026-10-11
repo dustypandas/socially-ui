@@ -503,33 +503,33 @@ export const communityMemberRequestsForOneCommunity: CommunityMemberRequest[] = 
   {
     ...toMemberAvatar(members[9]),
     basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', response: '1 Year' },
-      { id: 'previously-lived-in', question: 'Previously lived in', response: 'Italy' },
+      { id: 'in-madrid-since', question: 'In Madrid since', answer: '1 Year' },
+      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'Italy' },
     ],
     otherDetails: [
-      { id: '5-minute-topic', question: "What's your 5 minute topic?", response: 'Urban sketching' },
-      { id: 'why-join', question: 'Why do you want to join this community?', response: 'I love lightning talks and want to meet more curious people.' },
+      { id: '5-minute-topic', question: "What's your 5 minute topic?", answer: 'Urban sketching' },
+      { id: 'why-join', question: 'Why do you want to join this community?', answer: 'I love lightning talks and want to meet more curious people.' },
     ],
   },
   {
     ...toMemberAvatar(members[10]),
     basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', response: '6 Months' },
-      { id: 'previously-lived-in', question: 'Previously lived in', response: 'France' },
+      { id: 'in-madrid-since', question: 'In Madrid since', answer: '6 Months' },
+      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'France' },
     ],
     otherDetails: [
-      { id: '5-minute-topic', question: "What's your 5 minute topic?", response: 'Fermentation' },
-      { id: 'why-join', question: 'Why do you want to join this community?', response: 'Looking for a regular place to share odd little obsessions.' },
+      { id: '5-minute-topic', question: "What's your 5 minute topic?", answer: 'Fermentation' },
+      { id: 'why-join', question: 'Why do you want to join this community?', answer: 'Looking for a regular place to share odd little obsessions.' },
     ],
   },
   {
     ...toMemberAvatar(members[11]),
     basicDetails: [
-      { id: 'in-madrid-since', question: 'In Madrid since', response: '2 Years' },
-      { id: 'previously-lived-in', question: 'Previously lived in', response: 'Brazil' },
+      { id: 'in-madrid-since', question: 'In Madrid since', answer: '2 Years' },
+      { id: 'previously-lived-in', question: 'Previously lived in', answer: 'Brazil' },
     ],
     otherDetails: [
-      { id: '5-minute-topic', question: "What's your 5 minute topic?", response: 'Night trains' },
+      { id: '5-minute-topic', question: "What's your 5 minute topic?", answer: 'Night trains' },
     ],
   },
 ];

@@ -9,7 +9,7 @@ export function MemberItemNew({ member }: MemberItemNewProps) {
   return (
     <MemberItemBase
       member={member}
-      questionResponses={[...member.basicDetails, ...member.otherDetails]}
+      questionAnswers={[...member.basicDetails, ...member.otherDetails]}
       headline={(
         <>
           <span className="member-item__name member-item__name--bold">{member.label}</span>

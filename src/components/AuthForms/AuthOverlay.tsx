@@ -121,7 +121,7 @@ export function AuthOverlay({
     );
 
   const content = isSwitching
-    ? <div className="auth-forms__panel--entering">{panel}</div>
+    ? <div className="auth-page--entering">{panel}</div>
     : panel;
 
   return (

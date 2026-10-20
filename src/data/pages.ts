@@ -11,6 +11,7 @@ import {
 import {
   getCommunitiesForOneInterest,
   getCommunityForOneEvent,
+  getEntryConditionsForOneCommunity,
   getFilteredCommunities,
   getHomeFreshCommunities,
   getOneCommunity,
@@ -123,12 +124,13 @@ export async function getEventPageData(): Promise<EventPageData> {
   const targetEvent = await getOneEvent();
   const communityPromise = getCommunityForOneEvent();
 
-  const [community, attendeesSummary, reviews, viewerStatus] =
+  const [community, attendeesSummary, reviews, viewerStatus, joinConditions] =
     await Promise.all([
       communityPromise,
       getAttendeesForOneEvent(),
       getReviewsForOneEvent(),
       communityPromise.then(c => getSessionEventStatus(targetEvent.id, c.id)),
+      getEntryConditionsForOneCommunity(),
     ]);
 
   return {
@@ -139,6 +141,7 @@ export async function getEventPageData(): Promise<EventPageData> {
     viewerStatus,
     isHost: false,
     hasBeenReviewed: tempEventReviewedMap[targetEvent.id] === true,
+    hasJoinQuestions: joinConditions.questions.length > 0,
   };
 }
 
@@ -154,11 +157,18 @@ export async function getCommunitiesPageData(
 export async function getCommunityPageData(): Promise<CommunityPageData> {
   const targetCommunity = await getOneCommunity();
 
-  const [futureEvents, pastEvents, recentLocations, communityViewerStatus] = await Promise.all([
+  const [
+    futureEvents,
+    pastEvents,
+    recentLocations,
+    communityViewerStatus,
+    joinConditions,
+  ] = await Promise.all([
     getFutureEventsForOneCommunity(),
     getPastEventsForOneCommunity(),
     getRecentLocationsForOneCommunity(),
     getSessionCommunityStatus(targetCommunity.id),
+    getEntryConditionsForOneCommunity(),
   ]);
 
   return {
@@ -182,6 +192,7 @@ export async function getCommunityPageData(): Promise<CommunityPageData> {
     recentLocations,
     viewerStatus: communityViewerStatus,
     isOrganiser: false,
+    hasJoinQuestions: joinConditions.questions.length > 0,
   };
 }
 

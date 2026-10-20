@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import type { AuthIntent, EventViewerStatus } from '@src/common-libs/types';
+import { AUTH_INTENTS, type AuthIntent, type EventViewerStatus } from '@src/common-libs/types';
 import { attendEvent, getSessionCommunityStatus } from '@src/data';
 import {
   canViewEventAttendees,
@@ -14,7 +14,6 @@ type AuthOverlayType = 'login' | 'signup';
 
 type UseEventAccessOptions = {
   eventId: string;
-  eventTitle: string;
   communityId: string;
   viewerStatus: EventViewerStatus | null | undefined;
   refreshEventPageData: () => Promise<void>;
@@ -24,7 +23,6 @@ type UseEventAccessOptions = {
 
 export function useEventAccess({
   eventId,
-  eventTitle,
   communityId,
   viewerStatus,
   refreshEventPageData,
@@ -105,11 +103,7 @@ export function useEventAccess({
     if (isLoggedOut(viewerStatus)) {
       openAuthOverlay(
         resolveMemberAccessAfterLogin(targetAction),
-        {
-          intent: 'seeEventAttendees',
-          intentLabel: `see attendees of ${eventTitle}`,
-          targetAction,
-        },
+        AUTH_INTENTS.eventViewAttendees,
       );
       return;
     }
@@ -120,7 +114,6 @@ export function useEventAccess({
     openAuthOverlay,
     resolveMemberAccessAfterLogin,
     openJoinOverlay,
-    eventTitle,
   ]);
 
   const requireLoginAccess = useCallback((targetAction: () => void) => {
@@ -128,16 +121,12 @@ export function useEventAccess({
       openAuthOverlay(async () => {
         await refreshEventPageData();
         targetAction();
-      }, {
-        intent: 'seeEventReviews',
-        intentLabel: `see reviews for ${eventTitle}`,
-        targetAction,
-      });
+      }, AUTH_INTENTS.eventMoreReviews);
       return;
     }
 
     targetAction();
-  }, [viewerStatus, openAuthOverlay, refreshEventPageData, eventTitle]);
+  }, [viewerStatus, openAuthOverlay, refreshEventPageData]);
 
   const resolveAttendAccessAfterLogin = useCallback(() => async () => {
     const allowed = await resolveMembershipAfterLogin(communityId, refreshEventPageData);
@@ -154,14 +143,7 @@ export function useEventAccess({
     }
 
     if (isLoggedOut(viewerStatus)) {
-      openAuthOverlay(resolveAttendAccessAfterLogin(), {
-        intent: 'attendEvent',
-        intentLabel: `attend ${eventTitle}`,
-        actionLabel: 'Request to Join Event',
-        targetAction: () => {
-          void proceedToAttend();
-        },
-      });
+      openAuthOverlay(resolveAttendAccessAfterLogin(), AUTH_INTENTS.eventAttend);
       return;
     }
 
@@ -177,7 +159,6 @@ export function useEventAccess({
     resolveAttendAccessAfterLogin,
     proceedToAttend,
     openJoinOverlay,
-    eventTitle,
   ]);
 
   const handleJoinOverlaySuccess = useCallback(async () => {

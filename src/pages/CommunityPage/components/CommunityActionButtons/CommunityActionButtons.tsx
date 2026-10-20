@@ -36,7 +36,7 @@ export function CommunityActionButtons({
           onClick={onJoinBtnClick}
           disabled={isJoinPending}
         >
-          Join this community
+          {isJoinPending ? 'Request pending' : 'Join this community'}
         </button>
       )}
       {isOrganiser === true && (

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import type { AuthIntent, CommunityViewerStatus } from '@src/common-libs/types';
+import { AUTH_INTENTS, type AuthIntent, type CommunityViewerStatus } from '@src/common-libs/types';
 import type { CommunityEventFilterId } from '../components';
 import {
   isLoggedOut,
@@ -19,7 +19,6 @@ type NavigateToPanelOptions = {
 
 type UseCommunityAccessOptions = {
   communityId: string;
-  communityName: string;
   viewerStatus: CommunityViewerStatus | null | undefined;
   refreshCommunityPageData: () => Promise<void>;
   navigateToPanel: (panelId: CommunityPanelId, options?: NavigateToPanelOptions) => void;
@@ -28,7 +27,6 @@ type UseCommunityAccessOptions = {
 
 export function useCommunityAccess({
   communityId,
-  communityName,
   viewerStatus,
   refreshCommunityPageData,
   navigateToPanel,
@@ -75,7 +73,10 @@ export function useCommunityAccess({
     openJoinOverlay();
   }, [communityId, refreshCommunityPageData, openJoinOverlay]);
 
-  const requireMemberAccess = useCallback<RequireMemberAccess>((targetAction) => {
+  const requireMemberAccess = useCallback<RequireMemberAccess>((
+    targetAction,
+    intent = AUTH_INTENTS.communityViewMembers,
+  ) => {
     if (isMember(viewerStatus)) {
       targetAction();
       return;
@@ -89,12 +90,7 @@ export function useCommunityAccess({
     if (isLoggedOut(viewerStatus)) {
       openAuthOverlay(
         resolveMemberAccessAfterLogin(targetAction),
-        {
-          intent: 'exploreCommunity',
-          intentLabel: `explore ${communityName}`,
-          actionLabel: 'Request to Join community',
-          targetAction,
-        },
+        intent,
       );
     }
   }, [
@@ -102,19 +98,13 @@ export function useCommunityAccess({
     openJoinOverlay,
     openAuthOverlay,
     resolveMemberAccessAfterLogin,
-    communityName,
   ]);
 
   const handleJoinBtnClick = useCallback(() => {
     if (isLoggedOut(viewerStatus)) {
       openAuthOverlay(
         resolveMemberAccessAfterLogin(() => {}),
-        {
-          intent: 'joinCommunity',
-          intentLabel: `join ${communityName}`,
-          actionLabel: 'Request to Join community',
-          targetAction: () => {},
-        },
+        AUTH_INTENTS.communityJoin,
       );
       return;
     }
@@ -129,7 +119,6 @@ export function useCommunityAccess({
     openAuthOverlay,
     openJoinOverlay,
     resolveMemberAccessAfterLogin,
-    communityName,
   ]);
 
   const handleNavigateClick = useCallback((
@@ -151,17 +140,14 @@ export function useCommunityAccess({
         } else {
           targetAction();
         }
-      }, {
-        intent: 'exploreCommunity',
-        intentLabel: `explore ${communityName}`,
-        actionLabel: 'Request to Join community',
-        targetAction,
-      });
+      }, panelId === 'members'
+        ? AUTH_INTENTS.communityViewMembers
+        : AUTH_INTENTS.communityViewEvents);
       return;
     }
 
     if (isMemberGatedPanel(panelId)) {
-      requireMemberAccess(targetAction);
+      requireMemberAccess(targetAction, AUTH_INTENTS.communityViewMembers);
       return;
     }
 
@@ -174,7 +160,6 @@ export function useCommunityAccess({
     openJoinOverlay,
     requireMemberAccess,
     navigateToPanel,
-    communityName,
   ]);
 
   return {

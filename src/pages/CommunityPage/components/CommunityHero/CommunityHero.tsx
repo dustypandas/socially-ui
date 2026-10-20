@@ -1,14 +1,14 @@
 import './community-hero.css';
 
 type CommunityHeroProps = {
-  image: string;
+  imageUrl: string;
   name: string;
 };
 
-export function CommunityHero({ image, name }: CommunityHeroProps) {
+export function CommunityHero({ imageUrl, name }: CommunityHeroProps) {
   return (
     <div className="community-hero">
-      <img className="community-hero__image" src={image} alt="" />
+      <img className="community-hero__image" src={imageUrl} alt="" />
       <span className="community-hero__sr-title">{name}</span>
     </div>
   );

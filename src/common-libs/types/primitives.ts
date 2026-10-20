@@ -53,17 +53,15 @@ export type EventViewerStatus =
 | CommunityViewerStatus
 | EventAttendeeStatus;
 
-export type AuthIntentId =
-  | 'fresh'
-  | 'exploreCommunity'
-  | 'joinCommunity'
-  | 'seeEventAttendees'
-  | 'seeEventReviews'
-  | 'attendEvent';
+export const AUTH_INTENTS = {
+  communityJoin: 'community-join',
+  communityMoreEvents: 'community-more-events',
+  communityMoreReviews: 'community-more-reviews',
+  communityViewEvents: 'community-view-events',
+  communityViewMembers: 'community-view-members',
+  eventAttend: 'event-attend',
+  eventViewAttendees: 'event-view-attendees',
+  eventMoreReviews: 'event-more-reviews',
+} as const;
 
-export type AuthIntent = {
-  intent: AuthIntentId;
-  intentLabel?: string;
-  actionLabel?: string;
-  targetAction?: () => void;
-};
+export type AuthIntent = (typeof AUTH_INTENTS)[keyof typeof AUTH_INTENTS];

@@ -56,6 +56,7 @@ export type EventPageData =
   viewerStatus: EventViewerStatus;
   isHost: boolean;
   hasBeenReviewed: boolean;
+  hasJoinQuestions?: boolean;
 };
 
 export type CommunitiesPageData = {
@@ -70,6 +71,7 @@ export type CommunityPageData =
   recentLocations: MapLocation[];
   viewerStatus: CommunityViewerStatus;
   isOrganiser: boolean;
+  hasJoinQuestions?: boolean;
 };
 
 export type MemberPageData =

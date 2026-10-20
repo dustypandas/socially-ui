@@ -63,7 +63,6 @@ export function EventPageClient({ variant }: EventPageClientProps) {
     handleAuthOverlayClose,
   } = useEventAccess({
     eventId: eventPageData?.id ?? '',
-    eventTitle: eventPageData?.title ?? '',
     communityId: eventPageData?.community.id ?? '',
     viewerStatus: eventPageData?.viewerStatus,
     refreshEventPageData,

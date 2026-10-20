@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { AuthOverlay, ColumnsLayout, PageLayout } from '@src/components';
+import { AUTH_INTENTS } from '@src/common-libs/types';
 import { getElementDocumentOffsetTop } from '@src/hooks/useScrolledPastDistance';
 import {
   CommunityHero,
@@ -70,7 +71,6 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
     handleAuthOverlayClose,
   } = useCommunityAccess({
     communityId: communityPageData?.id ?? '',
-    communityName: communityPageData?.name ?? '',
     viewerStatus,
     refreshCommunityPageData,
     navigateToPanel,
@@ -109,7 +109,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
         <div id="community-hero" className="width-container community-page__hero">
           <ColumnsLayout>
             <ColumnsLayout.Main>
-              <CommunityHero image={communityPageData.imageUrl} name={communityPageData.name} />
+              <CommunityHero imageUrl={communityPageData.imageUrl} name={communityPageData.name} />
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside asideWidth="min(380px, 38%)">
               <CommunityIntro
@@ -147,9 +147,18 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               reviews={reviews}
               organisers={communityPageData.organisers}
               recentLocations={communityPageData.recentLocations}
-              onMoreEventsClick={() => handleNavigateClick('events')}
-              onPastEventsClick={() => handleNavigateClick('events', { eventFilter: 'past' })}
-              onMoreReviewsClick={() => requireMemberAccess(() => navigateToPanel('reviews'))}
+              onMoreEventsClick={() => requireMemberAccess(
+                () => navigateToPanel('events'),
+                AUTH_INTENTS.communityMoreEvents,
+              )}
+              onPastEventsClick={() => requireMemberAccess(
+                () => navigateToPanel('events', { eventFilter: 'past' }),
+                AUTH_INTENTS.communityMoreEvents,
+              )}
+              onMoreReviewsClick={() => requireMemberAccess(
+                () => navigateToPanel('reviews'),
+                AUTH_INTENTS.communityMoreReviews,
+              )}
               shouldUseExactValue={shouldUseExactValue}
             />
           )}
@@ -162,7 +171,10 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               onEventFilterChange={setEventFilter}
               onScrollToTop={scrollToTop}
               shouldUseExactValue={shouldUseExactValue}
-              requireMemberAccess={requireMemberAccess}
+              requireMemberAccess={action => requireMemberAccess(
+                action,
+                AUTH_INTENTS.communityMoreEvents,
+              )}
               canShowMore={isMember(viewerStatus)}
             />
           )}
@@ -174,7 +186,10 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               requestBadgeCount={requestBadgeCount}
               onRequestsViewed={resolveMemberRequests}
               onScrollToTop={scrollToTop}
-              requireMemberAccess={requireMemberAccess}
+              requireMemberAccess={action => requireMemberAccess(
+                action,
+                AUTH_INTENTS.communityViewMembers,
+              )}
               canShowMore={isMember(viewerStatus)}
             />
           )}
@@ -183,7 +198,10 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               reviews={reviews}
               onScrollToTop={scrollToTop}
               shouldUseExactValue={shouldUseExactValue}
-              requireMemberAccess={requireMemberAccess}
+              requireMemberAccess={action => requireMemberAccess(
+                action,
+                AUTH_INTENTS.communityMoreReviews,
+              )}
               canShowMore={isMember(viewerStatus)}
             />
           )}

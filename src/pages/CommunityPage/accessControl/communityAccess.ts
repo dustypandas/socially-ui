@@ -1,4 +1,4 @@
-import type { CommunityViewerStatus } from '@src/common-libs/types';
+import type { AuthIntent, CommunityViewerStatus } from '@src/common-libs/types';
 import { getSessionCommunityStatus } from '@src/data';
 
 export type CommunityPanelId = 'about' | 'events' | 'members' | 'reviews';
@@ -6,7 +6,10 @@ export type CommunityPanelId = 'about' | 'events' | 'members' | 'reviews';
 export const LOGIN_GATED_PANELS: ReadonlySet<CommunityPanelId> = new Set(['events', 'members']);
 export const MEMBER_GATED_PANELS: ReadonlySet<CommunityPanelId> = new Set(['members']);
 
-export type RequireMemberAccess = (targetAction: () => void) => void;
+export type RequireMemberAccess = (
+  targetAction: () => void,
+  intent?: AuthIntent,
+) => void;
 
 export function isLoggedOut(viewerStatus: CommunityViewerStatus | null | undefined): viewerStatus is null {
   return !viewerStatus;

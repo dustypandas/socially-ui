@@ -7,10 +7,15 @@ import {
   getResolvedCommunityMemberRequests,
   getReviewsForOneCommunity,
   resolveCommunityMemberRequests,
+  SESSION_SEEDS,
+  type SessionSeed,
 } from '@src/data';
 import type { CommunityJoinConditions, CommunityMemberRequest, CommunityMemberWithMemberAvatar, CommunityPageData, CommunityViewerStatus, EventReview } from '@src/common-libs/types';
+import { useSession, useSessionSeed } from '@src/providers/SessionProvider';
 
 export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
+  useSessionSeed(variant ? COMMUNITY_PAGE_VARIANTS[variant] : SESSION_SEEDS.loggedIn);
+  const { isLoggedIn } = useSession();
   const [rawCommunityPageData, setRawCommunityPageData] = useState<CommunityPageData | null>(null);
   const [communityMembers, setCommunityMembers] = useState<CommunityMemberWithMemberAvatar[]>([]);
   const [communityMemberRequests, setCommunityMemberRequests] = useState<CommunityMemberRequest[]>([]);
@@ -26,11 +31,14 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
 
   useEffect(() => {
     getCommunityPageData().then(applyPageData);
+  }, [applyPageData, isLoggedIn]);
+
+  useEffect(() => {
     getCommunityMembersForOneCommunity().then(setCommunityMembers);
     getCommunityMemberRequestsForOneCommunity().then(setCommunityMemberRequests);
     getReviewsForOneCommunity().then(setReviews);
     getEntryConditionsForOneCommunity().then(setJoinConditions);
-  }, [applyPageData]);
+  }, []);
 
   useEffect(() => {
     getResolvedCommunityMemberRequests().then(setResolvedMemberRequestIds);
@@ -89,45 +97,26 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
       return null;
     }
 
-    let pageData: CommunityPageData;
+    let pageData: CommunityPageData = {
+      ...rawCommunityPageData,
+      isOrganiser: variant === 'organiser'
+        && rawCommunityPageData.viewerStatus === 'member'
+        && !hasLeftMembership,
+    };
 
-    if (variant === 'rejected') {
+    if (variant === 'empty') {
       pageData = {
-        ...rawCommunityPageData,
-        viewerStatus: 'banned',
-        isOrganiser: false,
-      };
-    } else if ((variant === 'member' || variant === 'organiser') && !hasLeftMembership) {
-      pageData = {
-        ...rawCommunityPageData,
-        viewerStatus: 'member' as const,
-        isOrganiser: variant === 'organiser',
-      };
-    } else if (variant === 'public') {
-      pageData = {
-        ...rawCommunityPageData,
-        viewerStatus: null,
-        isOrganiser: false,
-      };
-    } else if (variant === 'empty') {
-      pageData = {
-        ...rawCommunityPageData,
-        viewerStatus: 'visitor',
+        ...pageData,
         eventsSummary: {
           futureEventsCount: 0,
-          visibleFutureEvents: [],
           pastEventsCount: 0,
+          visibleFutureEvents: [],
           visiblePastEvents: [],
         },
         recentLocations: [],
         membersCount: 1,
         organisers: rawCommunityPageData.organisers.slice(0, 1),
         description: getFirstTwoParagraphs(rawCommunityPageData.description),
-      };
-    } else {
-      pageData = {
-        ...rawCommunityPageData,
-        viewerStatus: 'visitor',
       };
     }
 
@@ -140,9 +129,7 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
     : [];
   const visibleReviews = variant === 'empty' ? [] : reviews;
 
-  const viewerStatus: CommunityViewerStatus | undefined = variant === 'rejected'
-    ? 'banned'
-    : communityPageData?.viewerStatus;
+  const viewerStatus: CommunityViewerStatus | undefined = communityPageData?.viewerStatus;
 
   return {
     communityPageData,
@@ -159,16 +146,16 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
   };
 }
 
-export const PAGE_VARIANT_OPTIONS = [
-  'empty',
-  'public',
-  'member',
-  'organiser',
-  'rejected',
-] as const;
+const COMMUNITY_PAGE_VARIANTS = {
+  empty: SESSION_SEEDS.loggedIn,
+  public: SESSION_SEEDS.loggedOut,
+  member: SESSION_SEEDS.communityMember,
+  organiser: SESSION_SEEDS.communityMember,
+  rejected: SESSION_SEEDS.communityBanned,
+} as const satisfies Record<string, SessionSeed>;
 
 export type CommunityPageClientProps = {
-  variant?: (typeof PAGE_VARIANT_OPTIONS)[number];
+  variant?: keyof typeof COMMUNITY_PAGE_VARIANTS;
 };
 
 function getFirstTwoParagraphs(descriptionHtml: string): string {

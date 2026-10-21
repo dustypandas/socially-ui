@@ -9,7 +9,7 @@ export function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
 
   return (
-    <PageLayout hasStaticHeader headerVariant="auth">
+    <PageLayout hasStaticHeader>
       <section className="auth-page">
         <div className="width-container">
           <h1 className="auth-page__title">Reset my password</h1>

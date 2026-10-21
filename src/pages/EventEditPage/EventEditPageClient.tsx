@@ -29,7 +29,7 @@ export function EventEditPageClient({ variant }: EventEditPageClientProps) {
   const isEdit = variant === 'edit';
 
   return (
-    <PageLayout hasStaticHeader headerVariant="loggedIn">
+    <PageLayout hasStaticHeader>
       <section className="event-edit-page">
         <div className="width-container">
           <EventEditor

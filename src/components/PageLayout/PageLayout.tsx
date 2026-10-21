@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { markRouteLoaded } from '@src/helpers/shouldPlayEntry';
+import { useSession } from '@src/providers/SessionProvider';
 import { LayoutHeader, type LayoutHeaderVariant } from './LayoutHeader/LayoutHeader';
 import { LayoutFooter } from './LayoutFooter/LayoutFooter';
 import './page-layout.css';
@@ -11,7 +12,6 @@ type PageLayoutProps = {
   shouldShowLandingPageHeader?: boolean;
   shouldShowLandingPageFooter?: boolean;
   hasStaticHeader?: boolean;
-  headerVariant?: LayoutHeaderVariant;
 };
 
 export function PageLayout({
@@ -20,10 +20,16 @@ export function PageLayout({
   hasStaticHeader = false,
   shouldShowLandingPageHeader,
   shouldShowLandingPageFooter,
-  headerVariant,
 }: PageLayoutProps) {
   const { pathname } = useLocation();
-  const resolvedHeaderVariant = headerVariant ?? 'loggedOut';
+  const { isLoggedIn } = useSession();
+  const isAuthPage = pathname === '/login-ui'
+    || pathname === '/signup-ui'
+    || pathname === '/signup-final-ui'
+    || pathname === '/reset-password-ui';
+  const headerVariant: LayoutHeaderVariant = isAuthPage
+    ? 'auth'
+    : isLoggedIn ? 'loggedIn' : 'loggedOut';
   const isHomePage = pathname === '/landing-ui' || pathname === '/home-ui';
 
   // scroll to top whenever new route is loaded
@@ -41,7 +47,7 @@ export function PageLayout({
       hasStaticHeader && 'layout--has-static-header',
       'antialiased',
     ].filter(Boolean).join(' ')}>
-      <LayoutHeader isHomePage={isHomePage} variant={resolvedHeaderVariant} />
+      <LayoutHeader isHomePage={isHomePage} variant={headerVariant} />
       {isLanding ? (
         children
       ) : (

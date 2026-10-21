@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PageLayout } from '@src/components';
-import { getLandingPageData } from '@src/data';
+import { getLandingPageData, SESSION_SEEDS } from '@src/data';
 import type { LandingPageData } from '@src/common-libs/types';
 import { useScrolledPastDistance } from '@src/hooks/useScrolledPastDistance';
 import { getShouldPlayEntry } from '@src/helpers/shouldPlayEntry';
+import { useSessionSeed } from '@src/providers/SessionProvider';
 import {
   LandingHero,
   LandingInterests,
@@ -13,6 +14,7 @@ import {
 import './landing-page.css';
 
 export function LandingPage() {
+  useSessionSeed(SESSION_SEEDS.loggedOut);
   // data state
   const [landingPageData, setLandingPageData] = useState<LandingPageData | null>(null);
   // ui-orchestration states

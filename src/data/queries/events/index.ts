@@ -89,6 +89,7 @@ export async function getSessionEventStatus(
   if (
     eventStatus === 'attending'
     || eventStatus === 'late'
+    || eventStatus === 'notAttending'
     || eventStatus === 'waitlisted'
   ) {
     return eventStatus;

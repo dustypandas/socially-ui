@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import IconUser from '@src/assets/icon-user-outline.svg?react';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
+import { useSession } from '@src/providers/SessionProvider';
 import './layout-header.css';
 
 export type LayoutHeaderVariant = 'loggedOut' | 'loggedIn' | 'auth';
@@ -26,11 +28,22 @@ export function LayoutHeader({
   isHomePage = false,
   variant = 'loggedOut',
 }: LayoutHeaderProps) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { logout } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isLoggedOut = variant === 'loggedOut';
   const isLoggedIn = variant === 'loggedIn';
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  const handleLogout = async () => {
+    closeMenu();
+    await logout();
+    if (pathname === '/home-ui') {
+      navigate('/landing-ui');
+    }
+  };
 
   const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (isHomePage) {
@@ -85,13 +98,13 @@ export function LayoutHeader({
               </a>
             )}
             {isLoggedIn && (
-              <a
-                href="#/landing-ui"
-                className="layout-header__nav-link"
-                onClick={closeMenu}
+              <button
+                type="button"
+                className="layout-header__nav-link layout-header__nav-link--button"
+                onClick={handleLogout}
               >
                 Log out
-              </a>
+              </button>
             )}
           </nav>
           {isLoggedIn && (

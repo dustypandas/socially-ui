@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { signupFinal } from '@src/data';
+import { useSession } from '@src/providers/SessionProvider';
 import { countries } from './data/countries';
 import { getMadridSinceOptions } from './data/madridSinceOptions';
 import { SearchSelect } from '../inputs/SearchSelect/SearchSelect';
@@ -21,6 +22,7 @@ export function AuthSignupFinal({
   submitLabel = 'Create My Account',
   subtitle,
 }: AuthSignupFinalProps) {
+  const { refreshSession } = useSession();
   const [passwordError, setPasswordError] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState<SignupFinalStatus>('idle');
@@ -59,6 +61,7 @@ export function AuthSignupFinal({
         madridSince,
         previousHomes,
       });
+      await refreshSession();
       await onSuccess();
     } catch {
       setStatus('idle');

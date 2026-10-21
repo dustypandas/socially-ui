@@ -35,7 +35,7 @@ export function InterestsPageClient() {
   };
 
   return (
-    <PageLayout headerVariant="loggedIn">
+    <PageLayout>
       <section className="interests-page">
         <div className="width-container">
           <ColumnsLayout>

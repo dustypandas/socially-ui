@@ -3,11 +3,18 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
-import { getSessionUser } from '@src/data';
+import {
+  getSessionUser,
+  logoutSession,
+  seedSession,
+  type SessionSeed,
+} from '@src/data';
 import type { MemberProfile } from '@src/common-libs/types';
 
 type SessionContextValue = {
@@ -15,6 +22,7 @@ type SessionContextValue = {
   isLoggedIn: boolean;
   isLoading: boolean;
   refreshSession: () => Promise<void>;
+  logout: () => Promise<void>;
 };
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -44,12 +52,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const logout = useCallback(async () => {
+    await logoutSession();
+    await refreshSession();
+  }, [refreshSession]);
+
   const value = useMemo((): SessionContextValue => ({
     sessionUser,
     isLoggedIn: sessionUser !== null,
     isLoading,
     refreshSession,
-  }), [sessionUser, isLoading, refreshSession]);
+    logout,
+  }), [sessionUser, isLoading, refreshSession, logout]);
 
   return (
     <SessionContext.Provider value={value}>
@@ -64,4 +78,17 @@ export function useSession(): SessionContextValue {
     throw new Error('useSession must be used within SessionProvider');
   }
   return context;
+}
+
+export function useSessionSeed(seed: SessionSeed): void {
+  const { refreshSession } = useSession();
+  const seededRef = useRef<SessionSeed | null>(null);
+
+  useLayoutEffect(() => {
+    if (seededRef.current === seed) return;
+
+    seededRef.current = seed;
+    seedSession(seed);
+    void refreshSession();
+  }, [seed, refreshSession]);
 }

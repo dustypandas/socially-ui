@@ -8,7 +8,7 @@ export function LoginPage() {
   const [searchParams] = useSearchParams();
 
   return (
-    <PageLayout hasStaticHeader headerVariant="auth">
+    <PageLayout hasStaticHeader>
       <section className="auth-page">
         <div className="width-container">
           <h1 className="auth-page__title">Welcome back</h1>

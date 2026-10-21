@@ -1,23 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getEntryConditionsForOneCommunity, getEventPageData } from '@src/data';
+import {
+  getEntryConditionsForOneCommunity,
+  getEventPageData,
+  SESSION_SEEDS,
+  type SessionSeed,
+} from '@src/data';
 import type { CommunityJoinConditions, EventPageData, EventViewerStatus } from '@src/common-libs/types';
+import { useSession, useSessionSeed } from '@src/providers/SessionProvider';
 
 export function useEventPageStates({ variant }: EventPageClientProps) {
+  useSessionSeed(variant ? EVENT_PAGE_VARIANTS[variant] : SESSION_SEEDS.loggedIn);
+  const { isLoggedIn } = useSession();
   const [rawEventPageData, setRawEventPageData] = useState<EventPageData | null>(null);
   const [joinConditions, setJoinConditions] = useState<CommunityJoinConditions | undefined>();
 
   const applyPageData = useCallback((data: EventPageData) => {
-    setRawEventPageData(
-      variant === 'attending'
-        ? { ...data, viewerStatus: 'attending' }
-        : data,
-    );
-  }, [variant]);
+    setRawEventPageData(data);
+  }, []);
 
   useEffect(() => {
     getEventPageData().then(applyPageData);
+  }, [applyPageData, isLoggedIn]);
+
+  useEffect(() => {
     getEntryConditionsForOneCommunity().then(setJoinConditions);
-  }, [applyPageData]);
+  }, []);
 
   const setEventViewerStatus = useCallback((status: EventViewerStatus | null) => {
     setRawEventPageData(current => {
@@ -42,40 +49,9 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
       return null;
     }
 
-    if (variant === 'rejected') {
-      return {
-        ...rawEventPageData,
-        viewerStatus: 'banned' as const,
-      };
-    }
-
-    if (variant === 'public') {
-      return {
-        ...rawEventPageData,
-        viewerStatus: null,
-      };
-    }
-
-    if (variant === 'member') {
-      const { viewerStatus } = rawEventPageData;
-      if (
-        viewerStatus === 'attending'
-        || viewerStatus === 'late'
-        || viewerStatus === 'waitlisted'
-        || viewerStatus === 'notAttending'
-      ) {
-        return rawEventPageData;
-      }
-      return {
-        ...rawEventPageData,
-        viewerStatus: 'member' as const,
-      };
-    }
-
     if (variant === 'empty') {
       return {
         ...rawEventPageData,
-        viewerStatus: 'visitor' as const,
         hosts: rawEventPageData.hosts.slice(0, 1),
         attendeesSummary: {
           attendeesCount: 1,
@@ -87,18 +63,10 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
       };
     }
 
-    if (variant === 'attending') {
-      return {
-        ...rawEventPageData,
-        viewerStatus: 'attending' as const,
-      };
-    }
-
     if (variant === 'host') {
       return {
         ...rawEventPageData,
-        viewerStatus: 'attending' as const,
-        isHost: true,
+        isHost: rawEventPageData.viewerStatus !== null,
       };
     }
 
@@ -108,15 +76,11 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
 
       return {
         ...rawEventPageData,
-        viewerStatus: 'attending' as const,
         startTime,
       };
     }
 
-    return {
-      ...rawEventPageData,
-      viewerStatus: 'visitor' as const,
-    };
+    return rawEventPageData;
   }, [variant, rawEventPageData]);
 
   return {
@@ -127,18 +91,18 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
   };
 }
 
-export const PAGE_VARIANT_OPTIONS = [
-  'empty',
-  'public',
-  'member',
-  'attending',
-  'host',
-  'past',
-  'rejected',
-] as const;
+const EVENT_PAGE_VARIANTS = {
+  empty: SESSION_SEEDS.loggedIn,
+  public: SESSION_SEEDS.loggedOut,
+  member: SESSION_SEEDS.communityMember,
+  attending: SESSION_SEEDS.eventAttending,
+  host: SESSION_SEEDS.eventAttending,
+  past: SESSION_SEEDS.eventAttending,
+  rejected: SESSION_SEEDS.eventRejected,
+} as const satisfies Record<string, SessionSeed>;
 
 export type EventPageClientProps = {
-  variant?: (typeof PAGE_VARIANT_OPTIONS)[number];
+  variant?: keyof typeof EVENT_PAGE_VARIANTS;
 };
 
 function getFirstTwoParagraphs(descriptionHtml: string): string {

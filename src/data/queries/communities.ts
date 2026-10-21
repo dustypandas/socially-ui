@@ -16,7 +16,7 @@ import type {
   CommunityAvatar,
   CommunityBasic,
   CommunityJoinConditions,
-  CommunityMemberStatus,
+  CommunityViewerStatus,
   MapLocation,
 } from '@src/common-libs/types';
 import type { CommunityScope } from '@src/common-libs/helpers';
@@ -97,10 +97,10 @@ export async function resolveCommunityMemberRequests(
 
 export async function getSessionCommunityStatus(
   communityId: string,
-): Promise<CommunityMemberStatus | null> {
+): Promise<CommunityViewerStatus> {
   if (!sessionState.isLoggedIn) {
     return null;
   }
 
-  return tempMemberCommunitiesMap[communityId]?.status ?? null;
+  return tempMemberCommunitiesMap[communityId]?.status ?? 'visitor';
 }

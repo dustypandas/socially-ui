@@ -13,8 +13,8 @@ import {
   HomeUpcomingEvents,
 } from './components';
 import { useHomeResolveSections } from './hooks/useHomeResolveSections';
-import { ensureSession, getHomePageData } from '@src/data';
-import { useSession } from '@src/providers/SessionProvider';
+import { getHomePageData, SESSION_SEEDS } from '@src/data';
+import { useSessionSeed } from '@src/providers/SessionProvider';
 import './home-page.css';
 
 type HomeVisibleSection = {
@@ -25,12 +25,8 @@ type HomeVisibleSection = {
 };
 
 export function HomePage() {
-  const { refreshSession } = useSession();
+  useSessionSeed(SESSION_SEEDS.loggedIn);
   const [homePageData, setHomePageData] = useState<HomePageData | null>(null);
-
-  useEffect(() => {
-    void ensureSession().then(refreshSession);
-  }, [refreshSession]);
 
   useEffect(() => {
     getHomePageData().then(setHomePageData);
@@ -97,7 +93,7 @@ export function HomePage() {
   }));
 
   return (
-    <PageLayout headerVariant="loggedIn">
+    <PageLayout>
       <section className="home-page">
         <div id="home-top" />
         <div className="width-container">

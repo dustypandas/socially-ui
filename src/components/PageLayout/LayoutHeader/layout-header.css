@@ -57,6 +57,13 @@
   @apply clickable-text--muted;
 }
 
+.layout-header__nav-link--button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
 .layout-header__join-link {
   color: var(--global-purple);
   font-weight: 600;

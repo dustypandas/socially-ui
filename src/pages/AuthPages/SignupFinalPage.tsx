@@ -9,7 +9,7 @@ export function SignupFinalPage() {
   const [searchParams] = useSearchParams();
 
   return (
-    <PageLayout hasStaticHeader headerVariant="auth2">
+    <PageLayout hasStaticHeader>
       <section className="signup-final-page">
         <div className="width-container signup-final-page__content">
           <h1 className="auth-page__title">

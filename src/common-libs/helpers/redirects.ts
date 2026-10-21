@@ -1,13 +1,13 @@
 import { AUTH_INTENTS } from '../types/primitives.ts';
 
-export function getPathWithRedirect(
+export function getPathWithQuery(
   pathname: string,
-  fromPath?: string,
-  intent?: string,
+  queryParams?: Record<string, string | undefined>,
 ): string {
   const params = new URLSearchParams();
-  if (fromPath) params.set('from', fromPath);
-  if (intent) params.set('intent', intent);
+  Object.entries(queryParams ?? {}).forEach(([key, value]) => {
+    if (value) params.set(key, value);
+  });
 
   const query = params.toString();
   return query ? `${pathname}?${query}` : pathname;

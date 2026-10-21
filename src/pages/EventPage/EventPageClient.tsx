@@ -4,7 +4,7 @@ import { AuthOverlay, ColumnsLayout, PageLayout } from '@src/components';
 import { addReview } from '@src/data';
 import { getElementDocumentOffsetTop, useScrolledPastDistance } from '@src/hooks/useScrolledPastDistance';
 import { CommunityOverlayJoin } from '@src/pages/CommunityPage/components';
-import { isLoggedOut, useEventAccess } from './accessControl';
+import { useEventAccess } from './accessControl';
 import {
   EventAttendCard,
   EventOverlayActions,
@@ -135,7 +135,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
   const isPastEvent = variant === 'past';
 
   return (
-    <PageLayout hasStaticHeader headerVariant={isLoggedOut(eventViewerStatus) ? 'loggedOut' : undefined}>
+    <PageLayout hasStaticHeader>
       <section className="event-page">
         <div className="width-container">
           <ColumnsLayout mainPosition="right">

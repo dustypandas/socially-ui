@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import type { AuthIntent } from '@src/common-libs/types';
+import { getAuthContextSubtitle } from '@src/common-libs/helpers';
+import { AUTH_INTENTS, type AuthIntent } from '@src/common-libs/types';
 import { Overlay } from '../Overlay/Overlay';
 import { AuthSignupAllSteps, type SignupStep } from './AuthSignupAllSteps';
 import { AuthLogin } from './AuthLogin';
@@ -72,22 +73,15 @@ export function AuthOverlay({
   }, [onSuccess, onClose]);
 
   let title: ReactNode;
-  let subtitle: string | undefined;
+  const subtitle = getAuthContextSubtitle({
+    intent: authIntent,
+    isSignIn: mode === 'login',
+  }) || undefined;
 
   if (mode === 'login') {
     title = authIntent ? 'Welcome back' : 'Sign in';
-    if (authIntent?.intentLabel) {
-      subtitle = `Sign in to ${authIntent.intentLabel}`;
-    }
   } else if (signupStep === 'initial') {
-    if (authIntent?.intent === 'fresh') {
-      title = "Bienvenido, let's get started!";
-    } else {
-      title = authIntent ? 'Join Socially' : 'Sign up';
-    }
-    if (authIntent?.intentLabel) {
-      subtitle = `Sign up to ${authIntent.intentLabel}`;
-    }
+    title = authIntent ? 'Join Socially' : 'Sign up';
   } else if (signupStep === 'verify') {
     title = 'Verify Code';
   } else if (signupStep === 'final') {
@@ -108,7 +102,7 @@ export function AuthOverlay({
         onSwitchToLogin={handleSwitchToLogin}
         onComplete={handleAuthSuccess}
         onStepChange={setSignupStep}
-        submitLabel={authIntent?.actionLabel}
+        submitLabel={getSubmitLabel(authIntent)}
         subtitle={subtitle}
       />
     )
@@ -129,4 +123,10 @@ export function AuthOverlay({
       {content}
     </Overlay>
   );
+}
+
+function getSubmitLabel(intent?: AuthIntent): string | undefined {
+  if (intent === AUTH_INTENTS.eventAttend) return 'Request to Join Event';
+  if (intent?.startsWith('community-')) return 'Request to Join community';
+  return undefined;
 }

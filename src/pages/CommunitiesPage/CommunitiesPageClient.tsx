@@ -20,7 +20,7 @@ export function CommunitiesPageClient() {
   };
 
   return (
-    <PageLayout headerVariant="loggedIn">
+    <PageLayout>
       <section className="communities-page">
         <div className="width-container">
           <ColumnsLayout>

@@ -21,7 +21,7 @@ export function EventsPageClient() {
   };
 
   return (
-    <PageLayout headerVariant="loggedIn">
+    <PageLayout>
       <section className="events-page">
         <div className="width-container">
           <ColumnsLayout>

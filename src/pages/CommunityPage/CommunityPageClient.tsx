@@ -58,7 +58,6 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
   }, [scrollToTop]);
 
   const {
-    isLoggedOut,
     requireMemberAccess,
     handleJoinBtnClick,
     handleNavigateClick,
@@ -104,7 +103,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
   const handleActionsOverlayClose = () => setIsActionsOverlayOpen(false);
 
   return (
-    <PageLayout hasStaticHeader headerVariant={isLoggedOut ? 'loggedOut' : undefined}>
+    <PageLayout hasStaticHeader>
       <section className="community-page">
         <div id="community-hero" className="width-container community-page__hero">
           <ColumnsLayout>

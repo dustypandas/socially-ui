@@ -1,4 +1,6 @@
 export { AuthLogin } from './AuthForms/AuthLogin';
+export { AuthOverlay } from './AuthForms/AuthOverlay';
+export { AuthSignupAllSteps } from './AuthForms/AuthSignupAllSteps';
 export { AuthSignupInitial } from './AuthForms/AuthSignupInitial';
 export { AuthSignupFinal } from './AuthForms/AuthSignupFinal';
 export { AuthSignupVerify } from './AuthForms/AuthSignupVerify';

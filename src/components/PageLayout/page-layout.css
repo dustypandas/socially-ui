@@ -9,6 +9,13 @@
   /* color: var(--global-text); */
 }
 
+.layout__signup-gate-subtitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--global-text);
+}
+
 .layout__main {
   position: relative;
   z-index: theme(--z-index-page-layout-main);

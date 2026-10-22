@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
-import { AuthOverlay, ColumnsLayout, PageLayout } from '@src/components';
-import { AUTH_INTENTS } from '@src/common-libs/types';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { ColumnsLayout, PageLayout } from '@src/components';
+import { AUTH_INTENTS, type AuthIntent } from '@src/common-libs/types';
 import { getElementDocumentOffsetTop } from '@src/hooks/useScrolledPastDistance';
 import {
   CommunityHero,
@@ -13,12 +14,19 @@ import {
   CommunityPanelMembers,
   CommunityPanelReviews,
 } from './components';
-import type { CommunityEventFilterId, CommunityPanelId } from './components';
-import { canRenderLoginGatedPanel, canRenderMemberGatedPanel, isMember, useCommunityAccess } from './accessControl';
+import type { CommunityEventFilterId } from './components';
+import {
+  canRenderLoginGatedPanel,
+  canRenderMemberGatedPanel,
+  useCommunityAccess,
+  type CommunityPanelId,
+} from './accessControl';
 import { CommunityPageClientProps, useCommunityPageStates } from './useCommunityPageStates';
 import './community-page.css';
 
 export function CommunityPageClient({ variant }: CommunityPageClientProps) {
+  const [searchParams] = useSearchParams();
+  const intent = searchParams.get('intent') ?? undefined;
   const {
     communityPageData,
     communityMembers,
@@ -28,10 +36,14 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
     viewerStatus,
     hasResolvedMemberRequests,
     resolveMemberRequests,
-    markJoinPending,
+    joinCommunityLocally,
     markMembershipCleared,
-    refreshCommunityPageData,
   } = useCommunityPageStates({ variant });
+  const urlIntentRef = useRef(false);
+  const joinSuccessRef = useRef<((status?: 'member' | 'pending') => void) | undefined>(undefined);
+  const [joinIntent, setJoinIntent] = useState<AuthIntent>(AUTH_INTENTS.communityJoin);
+  const [hasJoinOverlayCompleted, setHasJoinOverlayCompleted] = useState(false);
+  const [isJoinOverlayOpen, setIsJoinOverlayOpen] = useState(false);
   const [isActionsOverlayOpen, setIsActionsOverlayOpen] = useState(false);
   const [activePanel, setActivePanel] = useState<CommunityPanelId>('about');
   const [eventFilter, setEventFilter] = useState<CommunityEventFilterId>('upcoming');
@@ -58,23 +70,33 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
   }, [scrollToTop]);
 
   const {
+    requireLoggedIn,
     requireMemberAccess,
-    handleJoinBtnClick,
-    handleNavigateClick,
-    isJoinOverlayOpen,
-    isAuthOverlayOpen,
-    authOverlayMode,
-    authOverlayIntent,
-    loginOnSuccess,
-    handleJoinOverlayClose,
-    handleAuthOverlayClose,
   } = useCommunityAccess({
     communityId: communityPageData?.id ?? '',
     viewerStatus,
-    refreshCommunityPageData,
-    navigateToPanel,
-    authOverlayDefault: variant === 'public' ? 'signup' : 'login',
+    hasJoinQuestions: communityPageData?.hasJoinQuestions,
+    openJoinOverlay,
+    joinCommunityLocally,
   });
+
+  useEffect(() => {
+    if (!intent || urlIntentRef.current) return;
+    if (!viewerStatus || viewerStatus === 'banned') return;
+
+    let isCancelled = false;
+    const timeout = window.setTimeout(() => {
+      if (isCancelled) return;
+      handleAuthIntent();
+    }, 0);
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timeout);
+    };
+    // The resume runs once for this intent. Later viewerStatus updates must not repeat it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [intent, viewerStatus]);
 
   if (!communityPageData) {
     return null;
@@ -96,12 +118,6 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
 
   const shouldUseExactValue = communityPageData.isOrganiser === true;
 
-  const handleMembershipBtnClick = () => {
-    setIsActionsOverlayOpen(true);
-  };
-
-  const handleActionsOverlayClose = () => setIsActionsOverlayOpen(false);
-
   return (
     <PageLayout hasStaticHeader>
       <section className="community-page">
@@ -118,9 +134,9 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
                 ratingCount={communityPageData.ratingsCount}
                 viewerStatus={communityPageData.viewerStatus}
                 isOrganiser={communityPageData.isOrganiser === true}
-                onJoinBtnClick={handleJoinBtnClick}
-                onMemberBtnClick={handleMembershipBtnClick}
-                onNavigate={handleNavigateClick}
+                onJoinBtnClick={handleJoinAction}
+                onMemberBtnClick={() => setIsActionsOverlayOpen(true)}
+                onNavigate={handleNavigateAction}
               />
             </ColumnsLayout.Aside>
           </ColumnsLayout>
@@ -131,9 +147,9 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
           viewerStatus={communityPageData.viewerStatus}
           isOrganiser={communityPageData.isOrganiser === true}
           membersBadgeCount={requestBadgeCount}
-          onJoinBtnClick={handleJoinBtnClick}
-          onMemberBtnClick={handleMembershipBtnClick}
-          onNavigate={handleNavigateClick}
+          onJoinBtnClick={handleJoinAction}
+          onMemberBtnClick={() => setIsActionsOverlayOpen(true)}
+          onNavigate={handleNavigateAction}
         />
 
         <div className="width-container community-page__content">
@@ -146,18 +162,15 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               reviews={reviews}
               organisers={communityPageData.organisers}
               recentLocations={communityPageData.recentLocations}
-              onMoreEventsClick={() => requireMemberAccess(
-                () => navigateToPanel('events'),
-                AUTH_INTENTS.communityMoreEvents,
-              )}
-              onPastEventsClick={() => requireMemberAccess(
-                () => navigateToPanel('events', { eventFilter: 'past' }),
-                AUTH_INTENTS.communityMoreEvents,
-              )}
-              onMoreReviewsClick={() => requireMemberAccess(
-                () => navigateToPanel('reviews'),
-                AUTH_INTENTS.communityMoreReviews,
-              )}
+              onMoreEventsClick={() => requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
+                .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('events'))
+              }
+              onPastEventsClick={() => requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
+                .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('events', { eventFilter: 'past' }))
+              }
+              onMoreReviewsClick={() => requireMemberAccess(AUTH_INTENTS.communityMoreReviews)
+                .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('reviews'))
+              }
               shouldUseExactValue={shouldUseExactValue}
             />
           )}
@@ -170,11 +183,11 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               onEventFilterChange={setEventFilter}
               onScrollToTop={scrollToTop}
               shouldUseExactValue={shouldUseExactValue}
-              requireMemberAccess={action => requireMemberAccess(
-                action,
-                AUTH_INTENTS.communityMoreEvents,
-              )}
-              canShowMore={isMember(viewerStatus)}
+              requireMemberAccess={action => {
+                void requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
+                  .then(result => canRenderMemberGatedPanel(result) && action());
+              }}
+              canShowMore
             />
           )}
           {activePanel === 'members' && canRenderMemberGatedPanel(viewerStatus) && (
@@ -185,11 +198,11 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               requestBadgeCount={requestBadgeCount}
               onRequestsViewed={resolveMemberRequests}
               onScrollToTop={scrollToTop}
-              requireMemberAccess={action => requireMemberAccess(
-                action,
-                AUTH_INTENTS.communityViewMembers,
-              )}
-              canShowMore={isMember(viewerStatus)}
+              requireMemberAccess={action => {
+                void requireMemberAccess(AUTH_INTENTS.communityViewMembers)
+                  .then(result => canRenderMemberGatedPanel(result) && action());
+              }}
+              canShowMore
             />
           )}
           {activePanel === 'reviews' && (
@@ -197,40 +210,113 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               reviews={reviews}
               onScrollToTop={scrollToTop}
               shouldUseExactValue={shouldUseExactValue}
-              requireMemberAccess={action => requireMemberAccess(
-                action,
-                AUTH_INTENTS.communityMoreReviews,
-              )}
-              canShowMore={isMember(viewerStatus)}
+              requireMemberAccess={action => {
+                void requireMemberAccess(AUTH_INTENTS.communityMoreReviews)
+                  .then(result => canRenderMemberGatedPanel(result) && action());
+              }}
+              canShowMore
             />
           )}
         </div>
       </section>
 
-      <AuthOverlay
-        isOpen={isAuthOverlayOpen}
-        initialMode={authOverlayMode}
-        authIntent={authOverlayIntent}
-        onClose={handleAuthOverlayClose}
-        onSuccess={loginOnSuccess}
-      />
-
       <CommunityOverlayJoin
         communityId={communityPageData.id}
+        communityName={communityPageData.name}
         entryConditions={joinConditions}
+        intent={joinIntent}
         isOpen={isJoinOverlayOpen}
-        title="Join this community"
-        onClose={handleJoinOverlayClose}
-        onJoinSuccess={markJoinPending}
+        onClose={closeJoinOverlay}
+        onJoinSuccess={resolveJoinOverlay}
+        hasJoinQuestions={communityPageData.hasJoinQuestions}
+        hasCompleted={hasJoinOverlayCompleted}
       />
 
       <CommunityOverlayActions
         communityId={communityPageData.id}
         isOpen={isActionsOverlayOpen}
         isOrganiser={communityPageData.isOrganiser === true}
-        onClose={handleActionsOverlayClose}
+        onClose={() => setIsActionsOverlayOpen(false)}
         onLeaveSuccess={markMembershipCleared}
       />
     </PageLayout>
   );
+
+  function handleAuthIntent() {
+    if (urlIntentRef.current || !intent) return;
+
+    urlIntentRef.current = true;
+
+    switch (intent) {
+      case AUTH_INTENTS.communityJoin:
+        void handleJoinAction();
+        break;
+      case AUTH_INTENTS.communityViewEvents:
+        void handleNavigateAction('events');
+        break;
+      case AUTH_INTENTS.communityViewMembers:
+        void handleNavigateAction('members');
+        break;
+      case AUTH_INTENTS.communityMoreEvents:
+        void handleNavigateAction('events', true);
+        break;
+      case AUTH_INTENTS.communityMoreReviews:
+        void handleNavigateAction('reviews', true);
+        break;
+    }
+  }
+
+  function handleNavigateAction(panelId: CommunityPanelId, shouldRequireMemberAccess?: boolean) {
+    if (panelId === 'events') {
+      if (shouldRequireMemberAccess) {
+        return requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
+          .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('events'));
+      }
+      return requireLoggedIn(AUTH_INTENTS.communityViewEvents)
+        .then(hasAccess => !!hasAccess && navigateToPanel('events'));
+    }
+    if (panelId === 'members') {
+      return requireMemberAccess(AUTH_INTENTS.communityViewMembers)
+        .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('members'));
+    }
+    if (panelId === 'reviews' && shouldRequireMemberAccess) {
+      return requireMemberAccess(AUTH_INTENTS.communityMoreReviews)
+        .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('reviews'));
+    }
+
+    return navigateToPanel(panelId);
+  }
+
+  function handleJoinAction() {
+    return requireMemberAccess(AUTH_INTENTS.communityJoin, {
+      shouldJoinIfCommunityHasNoQuestions: true,
+    });
+  }
+
+  function openJoinOverlay(
+    nextIntent: AuthIntent,
+    hasCompleted?: boolean,
+  ): Promise<'member' | 'pending' | undefined> {
+    if (isJoinOverlayOpen) return Promise.resolve(undefined);
+
+    setJoinIntent(nextIntent);
+    setHasJoinOverlayCompleted(!!hasCompleted);
+    setIsJoinOverlayOpen(true);
+
+    return new Promise((resolve) => {
+      joinSuccessRef.current = resolve;
+    });
+  }
+
+  function resolveJoinOverlay(status?: 'member' | 'pending') {
+    if (status) setHasJoinOverlayCompleted(true);
+    const resolve = joinSuccessRef.current;
+    joinSuccessRef.current = undefined;
+    resolve?.(status);
+  }
+
+  function closeJoinOverlay() {
+    setIsJoinOverlayOpen(false);
+    resolveJoinOverlay();
+  }
 }

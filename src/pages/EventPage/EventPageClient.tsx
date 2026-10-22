@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import type { EventAttendeeAvatar } from '@src/common-libs/types';
-import { AuthOverlay, ColumnsLayout, PageLayout } from '@src/components';
-import { addReview } from '@src/data';
+import { useSearchParams } from 'react-router-dom';
+import { AUTH_INTENTS, type AuthIntent, type EventAttendeeAvatar } from '@src/common-libs/types';
+import { ColumnsLayout, PageLayout } from '@src/components';
+import { addReview, attendEvent } from '@src/data';
 import { getElementDocumentOffsetTop, useScrolledPastDistance } from '@src/hooks/useScrolledPastDistance';
+import { canRenderMemberGatedPanel } from '@src/pages/CommunityPage/accessControl';
 import { CommunityOverlayJoin } from '@src/pages/CommunityPage/components';
-import { useEventAccess } from './accessControl';
+import { hasRsvp, useEventAccess } from './accessControl';
 import {
   EventAttendCard,
   EventOverlayActions,
@@ -24,12 +26,20 @@ import { EventPageClientProps, useEventPageStates } from './useEventPageStates';
 import './event-page.css';
 
 export function EventPageClient({ variant }: EventPageClientProps) {
+  const [searchParams] = useSearchParams();
+  const intent = searchParams.get('intent') ?? undefined;
   const {
     eventPageData,
     joinConditions,
     setEventViewerStatus,
     refreshEventPageData,
   } = useEventPageStates({ variant });
+  const urlIntentRef = useRef(false);
+  const joinSuccessRef = useRef<((status?: 'member' | 'pending') => void) | undefined>(undefined);
+  const [joinIntent, setJoinIntent] = useState<AuthIntent>(AUTH_INTENTS.eventAttend);
+  const [hasJoinOverlayCompleted, setHasJoinOverlayCompleted] = useState(false);
+  const [isJoinOverlayOpen, setIsJoinOverlayOpen] = useState(false);
+  const [isJoinLoading, setIsJoinLoading] = useState(false);
   const [isActionsOverlayOpen, setIsActionsOverlayOpen] = useState(false);
   const [isAttendeesOverlayOpen, setIsAttendeesOverlayOpen] = useState(false);
   const [isReviewsOverlayOpen, setIsReviewsOverlayOpen] = useState(false);
@@ -48,27 +58,33 @@ export function EventPageClient({ variant }: EventPageClientProps) {
   );
 
   const {
-    handleJoinBtnClick,
-    handleJoinOverlaySuccess,
+    requireLoggedIn,
     requireMemberAccess,
-    requireLoginAccess,
-    isJoinOverlayOpen,
-    joinOverlayTitle,
-    isAuthOverlayOpen,
-    authOverlayMode,
-    authOverlayIntent,
-    loginOnSuccess,
-    isJoinLoading,
-    handleJoinOverlayClose,
-    handleAuthOverlayClose,
   } = useEventAccess({
-    eventId: eventPageData?.id ?? '',
     communityId: eventPageData?.community.id ?? '',
     viewerStatus: eventPageData?.viewerStatus,
-    refreshEventPageData,
+    hasJoinQuestions: eventPageData?.hasJoinQuestions,
+    openJoinOverlay,
     setEventViewerStatus,
-    authOverlayDefault: variant === 'public' ? 'signup' : 'login',
   });
+
+  useEffect(() => {
+    if (!intent || urlIntentRef.current) return;
+    if (!eventPageData?.viewerStatus || eventPageData.viewerStatus === 'banned') return;
+
+    let isCancelled = false;
+    const timeout = window.setTimeout(() => {
+      if (isCancelled) return;
+      handleAuthIntent();
+    }, 0);
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timeout);
+    };
+    // The resume runs once for this intent. Later viewerStatus updates must not repeat it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [intent, eventPageData?.viewerStatus]);
 
   useEffect(() => {
     const $title = asideTitleRef.current;
@@ -114,24 +130,6 @@ export function EventPageClient({ variant }: EventPageClientProps) {
     || eventViewerStatus === 'late'
     || eventPageData.isHost === true;
 
-  const handleUpdateClick = () => {
-    setIsActionsOverlayOpen(true);
-  };
-  const handleActionsOverlayClose = () => setIsActionsOverlayOpen(false);
-  const handleAttendeesClick = () => {
-    requireMemberAccess(() => setIsAttendeesOverlayOpen(true));
-  };
-  const handleAttendeesOverlayClose = () => setIsAttendeesOverlayOpen(false);
-  const handleReviewsMoreClick = () => {
-    requireLoginAccess(() => setIsReviewsOverlayOpen(true));
-  };
-  const handleReviewsOverlayClose = () => setIsReviewsOverlayOpen(false);
-  const handleAddReviewClick = () => setIsAddReviewOverlayOpen(true);
-  const handleAddReviewOverlayClose = () => setIsAddReviewOverlayOpen(false);
-  const handleAddReviewSubmit = async (review: { rating: number; content: string }) => {
-    await addReview(eventPageData.id, eventPageData.community.id, review);
-    await refreshEventPageData();
-  };
   const isPastEvent = variant === 'past';
 
   return (
@@ -157,9 +155,9 @@ export function EventPageClient({ variant }: EventPageClientProps) {
                 profiles={eventPageData.attendeesSummary.visibleAttendees}
                 attendeeCount={eventPageData.attendeesSummary.attendeesCount}
                 eventViewerStatus={eventViewerStatus}
-                onJoinBtnClick={handleJoinBtnClick}
+                onJoinBtnClick={handleAttendAction}
                 onUpdateClick={handleUpdateClick}
-                onAttendeesClick={handleAttendeesClick}
+                onAttendeesClick={handleOpenAttendees}
                 isJoinLoading={isJoinLoading}
                 isHost={eventPageData.isHost === true}
                 isPastEvent={isPastEvent}
@@ -212,29 +210,25 @@ export function EventPageClient({ variant }: EventPageClientProps) {
         profiles={eventPageData.attendeesSummary.visibleAttendees}
         attendeeCount={eventPageData.attendeesSummary.attendeesCount}
         eventViewerStatus={eventViewerStatus}
-        onJoinBtnClick={handleJoinBtnClick}
+        onJoinBtnClick={handleAttendAction}
         onUpdateClick={handleUpdateClick}
-        onAttendeesClick={handleAttendeesClick}
+        onAttendeesClick={handleOpenAttendees}
         isJoinLoading={isJoinLoading}
         isHost={eventPageData.isHost === true}
         isPastEvent={isPastEvent}
         hasReviewed={eventPageData.hasBeenReviewed}
         onAddReviewClick={handleAddReviewClick}
       />
-      <AuthOverlay
-        isOpen={isAuthOverlayOpen}
-        initialMode={authOverlayMode}
-        authIntent={authOverlayIntent}
-        onClose={handleAuthOverlayClose}
-        onSuccess={loginOnSuccess}
-      />
       <CommunityOverlayJoin
         communityId={eventPageData.community.id}
+        communityName={eventPageData.community.name}
         entryConditions={joinConditions}
+        intent={joinIntent}
         isOpen={isJoinOverlayOpen}
-        title={joinOverlayTitle}
-        onClose={handleJoinOverlayClose}
-        onJoinSuccess={handleJoinOverlaySuccess}
+        onClose={closeJoinOverlay}
+        onJoinSuccess={resolveJoinOverlay}
+        hasJoinQuestions={eventPageData.hasJoinQuestions}
+        hasCompleted={hasJoinOverlayCompleted}
       />
       <EventOverlayActions
         eventId={eventPageData.id}
@@ -263,4 +257,105 @@ export function EventPageClient({ variant }: EventPageClientProps) {
       />
     </PageLayout>
   );
+
+  function handleAuthIntent() {
+    if (urlIntentRef.current || !intent) return;
+
+    urlIntentRef.current = true;
+
+    switch (intent) {
+      case AUTH_INTENTS.eventAttend:
+        void handleAttendAction();
+        break;
+      case AUTH_INTENTS.eventViewAttendees:
+        void handleOpenAttendees();
+        break;
+      case AUTH_INTENTS.eventMoreReviews:
+        void handleOpenReviews();
+        break;
+    }
+  }
+
+  function openJoinOverlay(
+    nextIntent: AuthIntent,
+    hasCompleted?: boolean,
+  ): Promise<'member' | 'pending' | undefined> {
+    if (isJoinOverlayOpen) return Promise.resolve(undefined);
+
+    setJoinIntent(nextIntent);
+    setHasJoinOverlayCompleted(!!hasCompleted);
+    setIsJoinOverlayOpen(true);
+
+    return new Promise((resolve) => {
+      joinSuccessRef.current = resolve;
+    });
+  }
+
+  function resolveJoinOverlay(status?: 'member' | 'pending') {
+    if (status) setHasJoinOverlayCompleted(true);
+    const resolve = joinSuccessRef.current;
+    joinSuccessRef.current = undefined;
+    resolve?.(status);
+  }
+
+  function closeJoinOverlay() {
+    setIsJoinOverlayOpen(false);
+    resolveJoinOverlay();
+  }
+
+  async function handleOpenAttendees() {
+    const result = await requireMemberAccess(AUTH_INTENTS.eventViewAttendees);
+    if (canRenderMemberGatedPanel(result)) setIsAttendeesOverlayOpen(true);
+  }
+
+  async function handleOpenReviews() {
+    if (await requireLoggedIn(AUTH_INTENTS.eventMoreReviews)) setIsReviewsOverlayOpen(true);
+  }
+
+  async function handleAttendAction() {
+    if (hasRsvp(eventPageData?.viewerStatus)) return;
+
+    const result = await requireMemberAccess(AUTH_INTENTS.eventAttend, {
+      canPassIfHasNoCommunity: true,
+    });
+    if (result !== 'member' || !eventPageData) return;
+
+    setIsJoinLoading(true);
+    try {
+      await attendEvent(eventPageData.id);
+      setEventViewerStatus('attending');
+    } finally {
+      setIsJoinLoading(false);
+    }
+  }
+
+  function handleUpdateClick() {
+    setIsActionsOverlayOpen(true);
+  }
+
+  function handleActionsOverlayClose() {
+    setIsActionsOverlayOpen(false);
+  }
+
+  function handleAttendeesOverlayClose() {
+    setIsAttendeesOverlayOpen(false);
+  }
+
+  function handleReviewsOverlayClose() {
+    setIsReviewsOverlayOpen(false);
+  }
+
+  function handleAddReviewClick() {
+    setIsAddReviewOverlayOpen(true);
+  }
+
+  function handleAddReviewOverlayClose() {
+    setIsAddReviewOverlayOpen(false);
+  }
+
+  async function handleAddReviewSubmit(review: { rating: number; content: string }) {
+    if (!eventPageData) return;
+    await addReview(eventPageData.id, eventPageData.community.id, review);
+    await refreshEventPageData();
+  }
 }

@@ -1,5 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { getAuthContextSubtitle } from '@src/common-libs/helpers';
+import { Overlay } from '@src/components/Overlay/Overlay';
 import { markRouteLoaded } from '@src/helpers/shouldPlayEntry';
 import { useSession } from '@src/providers/SessionProvider';
 import { LayoutHeader, type LayoutHeaderVariant } from './LayoutHeader/LayoutHeader';
@@ -22,7 +24,8 @@ export function PageLayout({
   shouldShowLandingPageFooter,
 }: PageLayoutProps) {
   const { pathname } = useLocation();
-  const { isLoggedIn } = useSession();
+  const { isLoggedIn, signupGate, closeSignupGate } = useSession();
+  const pathnameRef = useRef(pathname);
   const isAuthPage = pathname === '/login-ui'
     || pathname === '/signup-ui'
     || pathname === '/signup-final-ui'
@@ -37,6 +40,16 @@ export function PageLayout({
     window.scrollTo(0, 0);
     markRouteLoaded();
   }, [pathname]);
+
+  useEffect(() => {
+    if (pathnameRef.current === pathname) return;
+    pathnameRef.current = pathname;
+    closeSignupGate();
+  }, [pathname, closeSignupGate]);
+
+  const signupSubtitle = signupGate
+    ? getAuthContextSubtitle({ fromPath: signupGate.from, intent: signupGate.intent })
+    : '';
 
   return (
     <div className={[
@@ -54,6 +67,15 @@ export function PageLayout({
         <main className="layout__main">{children}</main>
       )}
       <LayoutFooter />
+      {!isLoggedIn && !isAuthPage && (
+        <Overlay
+          isOpen={signupGate !== null}
+          onClose={closeSignupGate}
+          title="Members Only"
+        >
+          {signupSubtitle && <p className="layout__signup-gate-subtitle">{signupSubtitle}</p>}
+        </Overlay>
+      )}
     </div>
   );
 }

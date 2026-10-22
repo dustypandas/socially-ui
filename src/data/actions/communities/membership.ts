@@ -5,19 +5,19 @@ import { tempMemberCommunitiesMap } from '../../stores/userData/index.ts';
 export async function joinCommunity(
   communityId: string,
   responses: { question: string; response: string }[],
-): Promise<void> {
-  void responses;
+): Promise<'member' | 'pending'> {
   await new Promise(resolve => setTimeout(resolve, 1000));
 
+  const status = responses.length > 0 ? 'pending' : 'member';
   const community = communities.find(c => c.id === communityId);
   if (!community) {
-    return;
+    return status;
   }
 
   const existingCommunity = tempMemberCommunitiesMap[communityId];
   if (existingCommunity) {
-    existingCommunity.status = 'pending';
-    return;
+    existingCommunity.status = status;
+    return status;
   }
 
   const engagement: CommunityMemberWithCommunityAvatar = {
@@ -29,10 +29,11 @@ export async function joinCommunity(
     attendedCount: 0,
     hostedCount: 0,
     createdAt: new Date(),
-    status: 'pending',
+    status,
   };
 
   tempMemberCommunitiesMap[communityId] = engagement;
+  return status;
 }
 
 export async function leaveCommunity(communityId: string): Promise<void> {

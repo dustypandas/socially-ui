@@ -1,179 +1,77 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { AUTH_INTENTS, type AuthIntent, type CommunityViewerStatus } from '@src/common-libs/types';
-import type { CommunityEventFilterId } from '../components';
-import {
-  isLoggedOut,
-  isLoginGatedPanel,
-  isMember,
-  isMemberGatedPanel,
-  resolveMembershipAfterLogin,
-  type CommunityPanelId,
-  type RequireMemberAccess,
-} from './communityAccess';
+import { joinCommunity } from '@src/data';
+import { useRequireLoggedIn } from '@src/hooks/useRequireLoggedIn';
 
-type AuthOverlayType = 'login' | 'signup';
-
-type NavigateToPanelOptions = {
-  eventFilter?: CommunityEventFilterId;
+type MemberAccessOptions = {
+  shouldJoinIfCommunityHasNoQuestions?: boolean;
 };
+
+type MemberAccessResult = 'member' | 'pending';
 
 type UseCommunityAccessOptions = {
   communityId: string;
   viewerStatus: CommunityViewerStatus | null | undefined;
-  refreshCommunityPageData: () => Promise<void>;
-  navigateToPanel: (panelId: CommunityPanelId, options?: NavigateToPanelOptions) => void;
-  authOverlayDefault?: AuthOverlayType;
+  hasJoinQuestions?: boolean;
+  openJoinOverlay: (
+    intent: AuthIntent,
+    hasCompleted?: boolean,
+  ) => Promise<'member' | 'pending' | undefined>;
+  joinCommunityLocally: (status: 'member' | 'pending') => void;
 };
 
 export function useCommunityAccess({
   communityId,
   viewerStatus,
-  refreshCommunityPageData,
-  navigateToPanel,
-  authOverlayDefault = 'login',
+  hasJoinQuestions,
+  openJoinOverlay,
+  joinCommunityLocally,
 }: UseCommunityAccessOptions) {
-  const [isJoinOverlayOpen, setIsJoinOverlayOpen] = useState(false);
-  const [authIntent, setAuthIntent] = useState<AuthIntent | undefined>();
-  const [authOverlay, setAuthOverlay] = useState<{
-    type: AuthOverlayType;
-    onSuccess?: () => void | Promise<void>;
-  } | null>(null);
+  const { requireLoggedIn } = useRequireLoggedIn();
 
-  const openAuthOverlay = useCallback((
-    onSuccess: () => void | Promise<void>,
-    intent?: AuthIntent,
-  ) => {
-    setAuthIntent(intent);
-    setAuthOverlay({
-      type: authOverlayDefault,
-      onSuccess: authOverlayDefault === 'login' ? onSuccess : undefined,
-    });
-  }, [authOverlayDefault]);
+  // requireMemberAccess stays separate between community and event pages.
+  // Login, rejected/banned, and the visitor join-or-overlay tail match the event
+  // hook. Pending and an existing membership do not: Join
+  // stops when the viewer is already member or pending, with no overlay. A
+  // shared function would take those branches as callbacks.
+  const requireMemberAccess = useCallback(async (
+    intent: AuthIntent,
+    options?: MemberAccessOptions,
+  ): Promise<MemberAccessResult | undefined> => {
+    if (!(await requireLoggedIn(intent))) return;
 
-  const openJoinOverlay = useCallback(() => {
-    setIsJoinOverlayOpen(true);
-  }, []);
-
-  const handleJoinOverlayClose = useCallback(() => {
-    setIsJoinOverlayOpen(false);
-  }, []);
-
-  const handleAuthOverlayClose = useCallback(() => {
-    setAuthOverlay(null);
-  }, []);
-
-  const resolveMemberAccessAfterLogin = useCallback((
-    targetAction: () => void,
-  ) => async () => {
-    const allowed = await resolveMembershipAfterLogin(communityId, refreshCommunityPageData);
-    if (allowed) {
-      targetAction();
-      return;
-    }
-    openJoinOverlay();
-  }, [communityId, refreshCommunityPageData, openJoinOverlay]);
-
-  const requireMemberAccess = useCallback<RequireMemberAccess>((
-    targetAction,
-    intent = AUTH_INTENTS.communityViewMembers,
-  ) => {
-    if (isMember(viewerStatus)) {
-      targetAction();
-      return;
+    if (viewerStatus === 'rejected' || viewerStatus === 'banned') return;
+    if (viewerStatus === 'member' || viewerStatus === 'pending') {
+      if (intent === AUTH_INTENTS.communityJoin) return;
+      return viewerStatus;
     }
 
-    if (viewerStatus === 'visitor') {
-      openJoinOverlay();
-      return;
+    if (
+      (viewerStatus === 'visitor' || viewerStatus === 'former')
+      && options?.shouldJoinIfCommunityHasNoQuestions
+      && !hasJoinQuestions
+    ) {
+      const status = await joinCommunity(communityId, []);
+      joinCommunityLocally(status);
+      return status;
     }
 
-    if (isLoggedOut(viewerStatus)) {
-      openAuthOverlay(
-        resolveMemberAccessAfterLogin(targetAction),
-        intent,
-      );
+    if (viewerStatus === 'visitor' || viewerStatus === 'former') {
+      const status = await openJoinOverlay(intent);
+      if (status) joinCommunityLocally(status);
+      return status;
     }
   }, [
-    viewerStatus,
-    openJoinOverlay,
-    openAuthOverlay,
-    resolveMemberAccessAfterLogin,
-  ]);
-
-  const handleJoinBtnClick = useCallback(() => {
-    if (isLoggedOut(viewerStatus)) {
-      openAuthOverlay(
-        resolveMemberAccessAfterLogin(() => {}),
-        AUTH_INTENTS.communityJoin,
-      );
-      return;
-    }
-
-    if (viewerStatus === 'pending' || viewerStatus === 'member') {
-      return;
-    }
-
-    openJoinOverlay();
-  }, [
-    viewerStatus,
-    openAuthOverlay,
-    openJoinOverlay,
-    resolveMemberAccessAfterLogin,
-  ]);
-
-  const handleNavigateClick = useCallback((
-    panelId: CommunityPanelId,
-    options?: NavigateToPanelOptions,
-  ) => {
-    const targetAction = () => navigateToPanel(panelId, options);
-
-    if (isLoggedOut(viewerStatus) && isLoginGatedPanel(panelId)) {
-      openAuthOverlay(async () => {
-        await refreshCommunityPageData();
-        if (isMemberGatedPanel(panelId)) {
-          const allowed = await resolveMembershipAfterLogin(communityId, refreshCommunityPageData);
-          if (allowed) {
-            targetAction();
-            return;
-          }
-          openJoinOverlay();
-        } else {
-          targetAction();
-        }
-      }, panelId === 'members'
-        ? AUTH_INTENTS.communityViewMembers
-        : AUTH_INTENTS.communityViewEvents);
-      return;
-    }
-
-    if (isMemberGatedPanel(panelId)) {
-      requireMemberAccess(targetAction, AUTH_INTENTS.communityViewMembers);
-      return;
-    }
-
-    navigateToPanel(panelId, options);
-  }, [
-    viewerStatus,
-    openAuthOverlay,
-    refreshCommunityPageData,
     communityId,
+    hasJoinQuestions,
+    joinCommunityLocally,
     openJoinOverlay,
-    requireMemberAccess,
-    navigateToPanel,
+    requireLoggedIn,
+    viewerStatus,
   ]);
 
   return {
-    isLoggedOut: isLoggedOut(viewerStatus),
-    isMember: isMember(viewerStatus),
+    requireLoggedIn,
     requireMemberAccess,
-    handleJoinBtnClick,
-    handleNavigateClick,
-    isJoinOverlayOpen,
-    isAuthOverlayOpen: authOverlay !== null,
-    authOverlayMode: authOverlay?.type ?? 'login',
-    authOverlayIntent: authIntent,
-    loginOnSuccess: authOverlay?.onSuccess,
-    handleJoinOverlayClose,
-    handleAuthOverlayClose,
   };
 }

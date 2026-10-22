@@ -1,6 +1,5 @@
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -17,10 +16,18 @@ import {
 } from '@src/data';
 import type { MemberProfile } from '@src/common-libs/types';
 
+export type SignupGateParams = {
+  from: string;
+  intent?: string;
+};
+
 type SessionContextValue = {
   sessionUser: MemberProfile | null;
   isLoggedIn: boolean;
   isLoading: boolean;
+  signupGate: SignupGateParams | null;
+  openSignupGate: (gate: SignupGateParams) => void;
+  closeSignupGate: () => void;
   refreshSession: () => Promise<void>;
   logout: () => Promise<void>;
 };
@@ -30,12 +37,7 @@ const SessionContext = createContext<SessionContextValue | null>(null);
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [sessionUser, setSessionUser] = useState<MemberProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-
-  const refreshSession = useCallback(async () => {
-    const user = await getSessionUser();
-    setSessionUser(user);
-    setIsLoading(false);
-  }, []);
+  const [signupGate, setSignupGate] = useState<SignupGateParams | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -52,24 +54,48 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const logout = useCallback(async () => {
-    await logoutSession();
-    await refreshSession();
-  }, [refreshSession]);
+  if (sessionUser && signupGate) {
+    setSignupGate(null);
+  }
 
   const value = useMemo((): SessionContextValue => ({
     sessionUser,
     isLoggedIn: sessionUser !== null,
     isLoading,
+    signupGate,
+    openSignupGate,
+    closeSignupGate,
     refreshSession,
     logout,
-  }), [sessionUser, isLoading, refreshSession, logout]);
+    // These close over setState and are new each render. Leave them out so this
+    // value stays put until the session or the gate changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [sessionUser, isLoading, signupGate]);
 
   return (
     <SessionContext.Provider value={value}>
       {children}
     </SessionContext.Provider>
   );
+
+  async function refreshSession() {
+    const user = await getSessionUser();
+    setSessionUser(user);
+    setIsLoading(false);
+  }
+
+  async function logout() {
+    await logoutSession();
+    await refreshSession();
+  }
+
+  function openSignupGate(gate: SignupGateParams) {
+    setSignupGate(gate);
+  }
+
+  function closeSignupGate() {
+    setSignupGate(null);
+  }
 }
 
 export function useSession(): SessionContextValue {

@@ -7,7 +7,6 @@ export {
   isMemberGatedPanel,
   LOGIN_GATED_PANELS,
   MEMBER_GATED_PANELS,
-  resolveMembershipAfterLogin,
   shouldShowGatedNavLink,
   type CommunityPanelId,
   type RequireMemberAccess,

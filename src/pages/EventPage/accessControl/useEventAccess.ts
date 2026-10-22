@@ -1,207 +1,87 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { AUTH_INTENTS, type AuthIntent, type EventViewerStatus } from '@src/common-libs/types';
-import { attendEvent, getSessionCommunityStatus } from '@src/data';
-import {
-  canViewEventAttendees,
-  hasRsvp,
-  isLoggedOut,
-  isMember,
-  resolveMembershipAfterLogin,
-} from './eventAccess';
+import { joinCommunity } from '@src/data';
+import { useRequireLoggedIn } from '@src/hooks/useRequireLoggedIn';
+import { hasRsvp, isMember } from './eventAccess';
 
-type JoinOverlayIntent = 'joinEvent' | 'memberRequirement';
-type AuthOverlayType = 'login' | 'signup';
+type MemberAccessOptions = {
+  shouldJoinIfCommunityHasNoQuestions?: boolean;
+  canPassIfHasNoCommunity?: boolean;
+};
+
+type MemberAccessResult = 'member' | 'pending';
 
 type UseEventAccessOptions = {
-  eventId: string;
   communityId: string;
-  viewerStatus: EventViewerStatus | null | undefined;
-  refreshEventPageData: () => Promise<void>;
-  setEventViewerStatus: (status: EventViewerStatus | null) => void;
-  authOverlayDefault?: AuthOverlayType;
+  viewerStatus?: EventViewerStatus | null;
+  hasJoinQuestions?: boolean;
+  openJoinOverlay: (
+    intent: AuthIntent,
+    hasCompleted?: boolean,
+  ) => Promise<'member' | 'pending' | undefined>;
+  setEventViewerStatus: (status: 'member' | 'pending') => void;
 };
 
 export function useEventAccess({
-  eventId,
   communityId,
   viewerStatus,
-  refreshEventPageData,
+  hasJoinQuestions,
+  openJoinOverlay,
   setEventViewerStatus,
-  authOverlayDefault = 'login',
 }: UseEventAccessOptions) {
-  const [isJoinOverlayOpen, setIsJoinOverlayOpen] = useState(false);
-  const [joinOverlayIntent, setJoinOverlayIntent] = useState<JoinOverlayIntent | null>(null);
-  const [pendingMemberAction, setPendingMemberAction] = useState<(() => void) | undefined>();
-  const [authIntent, setAuthIntent] = useState<AuthIntent | undefined>();
-  const [authOverlay, setAuthOverlay] = useState<{
-    type: AuthOverlayType;
-    onSuccess?: () => void | Promise<void>;
-  } | null>(null);
-  const [isJoinLoading, setIsJoinLoading] = useState(false);
+  const { requireLoggedIn } = useRequireLoggedIn();
 
-  const joinOverlayTitle = joinOverlayIntent === 'joinEvent'
-    ? 'Community questions'
-    : 'Join this community';
+  // requireMemberAccess stays separate between community and event pages.
+  // Login, rejected/banned, and the visitor join-or-overlay tail match the
+  // community hook. Pending and an existing membership do not:
+  // attend opens the completed overlay for pending and stops on an existing RSVP,
+  // while an RSVP still counts as a member for other intents. A shared function
+  // would take those branches as callbacks.
+  const requireMemberAccess = useCallback(async (
+    intent: AuthIntent,
+    options?: MemberAccessOptions,
+  ): Promise<MemberAccessResult | undefined> => {
+    if (!(await requireLoggedIn(intent))) return;
 
-  const openAuthOverlay = useCallback((
-    onSuccess: () => void | Promise<void>,
-    intent?: AuthIntent,
-  ) => {
-    setAuthIntent(intent);
-    setAuthOverlay({
-      type: authOverlayDefault,
-      onSuccess: authOverlayDefault === 'login' ? onSuccess : undefined,
-    });
-  }, [authOverlayDefault]);
-
-  const openJoinOverlay = useCallback((
-    intent: JoinOverlayIntent,
-    pendingAction?: () => void,
-  ) => {
-    setJoinOverlayIntent(intent);
-    setPendingMemberAction(pendingAction ? () => pendingAction : undefined);
-    setIsJoinOverlayOpen(true);
-  }, []);
-
-  const handleJoinOverlayClose = useCallback(() => {
-    setIsJoinOverlayOpen(false);
-    setJoinOverlayIntent(null);
-    setPendingMemberAction(undefined);
-  }, []);
-
-  const handleAuthOverlayClose = useCallback(() => {
-    setAuthOverlay(null);
-  }, []);
-
-  const proceedToAttend = useCallback(async () => {
-    setIsJoinLoading(true);
-    try {
-      await attendEvent(eventId);
-      setEventViewerStatus('attending');
-    } finally {
-      setIsJoinLoading(false);
-    }
-  }, [eventId, setEventViewerStatus]);
-
-  const resolveMemberAccessAfterLogin = useCallback((
-    targetAction: () => void,
-  ) => async () => {
-    const allowed = await resolveMembershipAfterLogin(communityId, refreshEventPageData);
-    if (allowed) {
-      targetAction();
-      return;
-    }
-    openJoinOverlay('memberRequirement', targetAction);
-  }, [communityId, refreshEventPageData, openJoinOverlay]);
-
-  const requireMemberAccess = useCallback((targetAction: () => void) => {
-    if (canViewEventAttendees(viewerStatus)) {
-      targetAction();
-      return;
-    }
-
-    if (isLoggedOut(viewerStatus)) {
-      openAuthOverlay(
-        resolveMemberAccessAfterLogin(targetAction),
-        AUTH_INTENTS.eventViewAttendees,
-      );
-      return;
-    }
-
-    openJoinOverlay('memberRequirement', targetAction);
-  }, [
-    viewerStatus,
-    openAuthOverlay,
-    resolveMemberAccessAfterLogin,
-    openJoinOverlay,
-  ]);
-
-  const requireLoginAccess = useCallback((targetAction: () => void) => {
-    if (isLoggedOut(viewerStatus)) {
-      openAuthOverlay(async () => {
-        await refreshEventPageData();
-        targetAction();
-      }, AUTH_INTENTS.eventMoreReviews);
-      return;
-    }
-
-    targetAction();
-  }, [viewerStatus, openAuthOverlay, refreshEventPageData]);
-
-  const resolveAttendAccessAfterLogin = useCallback(() => async () => {
-    const allowed = await resolveMembershipAfterLogin(communityId, refreshEventPageData);
-    if (allowed) {
-      await proceedToAttend();
-      return;
-    }
-    openJoinOverlay('joinEvent');
-  }, [communityId, refreshEventPageData, proceedToAttend, openJoinOverlay]);
-
-  const handleJoinBtnClick = useCallback(() => {
-    if (viewerStatus === 'pending' || viewerStatus === 'banned' || hasRsvp(viewerStatus)) {
-      return;
-    }
-
-    if (isLoggedOut(viewerStatus)) {
-      openAuthOverlay(resolveAttendAccessAfterLogin(), AUTH_INTENTS.eventAttend);
-      return;
-    }
-
-    if (isMember(viewerStatus)) {
-      void proceedToAttend();
-      return;
-    }
-
-    openJoinOverlay('joinEvent');
-  }, [
-    viewerStatus,
-    openAuthOverlay,
-    resolveAttendAccessAfterLogin,
-    proceedToAttend,
-    openJoinOverlay,
-  ]);
-
-  const handleJoinOverlaySuccess = useCallback(async () => {
-    await refreshEventPageData();
-    const status = await getSessionCommunityStatus(communityId);
-
-    if (joinOverlayIntent === 'memberRequirement') {
-      if (status === 'member') {
-        pendingMemberAction?.();
-      } else {
-        setEventViewerStatus('pending');
+    if (viewerStatus === 'rejected' || viewerStatus === 'banned') return;
+    if (viewerStatus === 'pending') {
+      if (intent === AUTH_INTENTS.eventAttend) {
+        await openJoinOverlay(intent, true);
       }
-      return;
+      return 'pending';
+    }
+    if (hasRsvp(viewerStatus) && intent === AUTH_INTENTS.eventAttend) return;
+    if (isMember(viewerStatus)) return 'member';
+
+    // An event with no community has nothing to join.
+    if (options?.canPassIfHasNoCommunity && !communityId) return 'member';
+
+    if (
+      (viewerStatus === 'visitor' || viewerStatus === 'former')
+      && options?.shouldJoinIfCommunityHasNoQuestions
+      && !hasJoinQuestions
+    ) {
+      const status = await joinCommunity(communityId, []);
+      setEventViewerStatus(status);
+      return status;
     }
 
-    if (status === 'member') {
-      await proceedToAttend();
-      return;
+    if (viewerStatus === 'visitor' || viewerStatus === 'former') {
+      const status = await openJoinOverlay(intent);
+      if (status) setEventViewerStatus(status);
+      return status;
     }
-    setEventViewerStatus('pending');
   }, [
     communityId,
-    refreshEventPageData,
-    joinOverlayIntent,
-    pendingMemberAction,
-    proceedToAttend,
+    hasJoinQuestions,
+    openJoinOverlay,
+    requireLoggedIn,
     setEventViewerStatus,
+    viewerStatus,
   ]);
 
   return {
-    isLoggedOut: isLoggedOut(viewerStatus),
-    handleJoinBtnClick,
-    handleJoinOverlaySuccess,
+    requireLoggedIn,
     requireMemberAccess,
-    requireLoginAccess,
-    isJoinOverlayOpen,
-    joinOverlayTitle,
-    isAuthOverlayOpen: authOverlay !== null,
-    authOverlayMode: authOverlay?.type ?? 'login',
-    authOverlayIntent: authIntent,
-    loginOnSuccess: authOverlay?.onSuccess,
-    isJoinLoading,
-    handleJoinOverlayClose,
-    handleAuthOverlayClose,
   };
 }

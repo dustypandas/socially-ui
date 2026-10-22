@@ -1,12 +1,13 @@
 import type { EventViewerStatus } from '@src/common-libs/types';
-import { getSessionCommunityStatus } from '@src/data';
 
 export function isLoggedOut(viewerStatus: EventViewerStatus | null | undefined): viewerStatus is null {
   return !viewerStatus;
 }
 
+// An RSVP replaces the community status on this page, so a member who has responded
+// is attending, late, waitlisted, or notAttending.
 export function isMember(viewerStatus: EventViewerStatus | null | undefined): boolean {
-  return viewerStatus === 'member';
+  return viewerStatus === 'member' || hasRsvp(viewerStatus);
 }
 
 export function hasRsvp(viewerStatus: EventViewerStatus | null | undefined): boolean {
@@ -20,13 +21,4 @@ export function canViewEventAttendees(
   viewerStatus: EventViewerStatus | null | undefined,
 ): boolean {
   return isMember(viewerStatus) || hasRsvp(viewerStatus);
-}
-
-export async function resolveMembershipAfterLogin(
-  communityId: string,
-  refreshEventPageData: () => Promise<void>,
-): Promise<boolean> {
-  await refreshEventPageData();
-  const status = await getSessionCommunityStatus(communityId);
-  return status === 'member';
 }

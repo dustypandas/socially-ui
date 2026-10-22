@@ -44,7 +44,7 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
     getResolvedCommunityMemberRequests().then(setResolvedMemberRequestIds);
   }, []);
 
-  const markJoinPending = useCallback(() => {
+  const joinCommunityLocally = useCallback((status: 'member' | 'pending') => {
     setHasLeftMembership(false);
     setRawCommunityPageData(current => {
       if (!current) {
@@ -53,7 +53,8 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
 
       return {
         ...current,
-        viewerStatus: 'pending',
+        viewerStatus: status,
+        isOrganiser: false,
       };
     });
   }, []);
@@ -140,7 +141,7 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
     viewerStatus,
     hasResolvedMemberRequests,
     resolveMemberRequests,
-    markJoinPending,
+    joinCommunityLocally,
     markMembershipCleared,
     refreshCommunityPageData,
   };

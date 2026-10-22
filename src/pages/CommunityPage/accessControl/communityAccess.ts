@@ -1,5 +1,4 @@
 import type { AuthIntent, CommunityViewerStatus } from '@src/common-libs/types';
-import { getSessionCommunityStatus } from '@src/data';
 
 export type CommunityPanelId = 'about' | 'events' | 'members' | 'reviews';
 
@@ -32,7 +31,7 @@ export function canRenderLoginGatedPanel(viewerStatus: CommunityViewerStatus | n
 }
 
 export function canRenderMemberGatedPanel(viewerStatus: CommunityViewerStatus | null | undefined): boolean {
-  return isMember(viewerStatus);
+  return viewerStatus === 'member' || viewerStatus === 'pending';
 }
 
 export function shouldShowGatedNavLink(
@@ -40,13 +39,4 @@ export function shouldShowGatedNavLink(
   panelId: CommunityPanelId,
 ): boolean {
   return viewerStatus !== 'pending' || !isMemberGatedPanel(panelId);
-}
-
-export async function resolveMembershipAfterLogin(
-  communityId: string,
-  refreshCommunityPageData: () => Promise<void>,
-): Promise<boolean> {
-  await refreshCommunityPageData();
-  const status = await getSessionCommunityStatus(communityId);
-  return status === 'member';
 }

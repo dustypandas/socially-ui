@@ -13,6 +13,13 @@ export function getPathWithQuery(
   return query ? `${pathname}?${query}` : pathname;
 }
 
+// mockup app uses HashRouter only reads the hash.
+// vite can handle mock url router, but not the compiled version deployed into github pages.
+export function toHashHref(path: string): string {
+  if (path.startsWith('#')) return path;
+  return `#${path.startsWith('/') ? path : `/${path}`}`;
+}
+
 export function getSafeRedirectPath(fromPath?: string): string {
   if (fromPath && fromPath.startsWith('/') && !fromPath.startsWith('//')) return fromPath;
   return '';

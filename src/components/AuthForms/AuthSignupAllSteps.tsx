@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { AuthSignupInitial } from './AuthSignupInitial';
+import { useState, type ReactNode } from 'react';
 import { AuthSignupFinal } from './AuthSignupFinal';
+import { AuthSignupInitial } from './AuthSignupInitial';
 import { AuthSignupVerify } from './AuthSignupVerify';
 import './auth-forms.css';
 
@@ -9,50 +9,44 @@ const SWITCH_ANIMATION_MS = 600;
 export type SignupStep = 'initial' | 'verify' | 'final';
 
 type AuthSignupAllStepsProps = {
-  onSwitchToLogin?: () => void;
+  loginHref: string;
+  authContextSubtitle: string;
+  initialEmail?: string;
+  initialStep?: SignupStep;
   onComplete: () => void | Promise<void>;
-  onStepChange?: (step: SignupStep) => void;
-  submitLabel?: string;
-  subtitle?: string;
 };
 
 export function AuthSignupAllSteps({
-  onSwitchToLogin,
+  loginHref,
+  authContextSubtitle,
+  initialEmail = '',
+  initialStep,
   onComplete,
-  onStepChange,
-  submitLabel,
-  subtitle,
 }: AuthSignupAllStepsProps) {
-  const [step, setStep] = useState<SignupStep>('initial');
-  const [email, setEmail] = useState('');
+  const [signupStep, setSignupStep] = useState<SignupStep>(
+    initialStep ?? (initialEmail ? 'verify' : 'initial'),
+  );
+  const [email, setEmail] = useState(initialEmail);
   const [isSwitching, setIsSwitching] = useState(false);
 
-  useEffect(() => {
-    onStepChange?.(step);
-  }, [step, onStepChange]);
-
-  const goToStep = (next: SignupStep) => {
-    if (isSwitching || next === step) {
-      return;
-    }
+  const goToStep = (nextStep: SignupStep) => {
+    if (isSwitching || nextStep === signupStep) return;
 
     setIsSwitching(true);
-    setStep(next);
+    setSignupStep(nextStep);
     window.setTimeout(() => setIsSwitching(false), SWITCH_ANIMATION_MS);
   };
 
   let stepPanel: ReactNode;
-
-  switch (step) {
+  switch (signupStep) {
     case 'initial':
       stepPanel = (
         <AuthSignupInitial
-          onSwitchToLogin={onSwitchToLogin}
+          loginHref={loginHref}
           onSuccess={async (submittedEmail) => {
             setEmail(submittedEmail);
             goToStep('verify');
           }}
-          subtitle={subtitle}
         />
       );
       break;
@@ -67,16 +61,26 @@ export function AuthSignupAllSteps({
       break;
     case 'final':
       stepPanel = (
-        <AuthSignupFinal
-          onSuccess={onComplete}
-          submitLabel={submitLabel}
-          subtitle={subtitle}
-        />
+        <AuthSignupFinal onSuccess={onComplete} />
       );
       break;
   }
 
-  return isSwitching
-    ? <div className="auth-page--entering">{stepPanel}</div>
-    : stepPanel;
+  const title = signupStep === 'final'
+    ? <>Bienvenidx <span className="text--full-color">🙂</span> Last Step!</>
+    : 'Bienvenidx, let\'s get started!';
+
+  return (
+    <>
+      <div className="auth-page__heading">
+        <h1 className="auth-page__title">{title}</h1>
+        {authContextSubtitle && (
+          <p className="auth-page__subtitle">{authContextSubtitle}</p>
+        )}
+      </div>
+      {isSwitching
+        ? <div className="auth-page--entering">{stepPanel}</div>
+        : stepPanel}
+    </>
+  );
 }

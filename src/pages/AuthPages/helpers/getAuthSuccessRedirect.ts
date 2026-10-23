@@ -1,7 +1,9 @@
+import { getReturnPath, getSafeRedirectPath } from '@src/common-libs/helpers';
+
 export function getAuthSuccessRedirect(searchParams: URLSearchParams): string {
-  const redirect = searchParams.get('redirect')?.trim();
-  if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
-    return redirect;
-  }
-  return '/home-ui';
+  const fromPath = getSafeRedirectPath(searchParams.get('from') ?? undefined);
+  if (!fromPath) return '/home-ui';
+
+  const intent = searchParams.get('intent') ?? undefined;
+  return getReturnPath(fromPath, intent);
 }

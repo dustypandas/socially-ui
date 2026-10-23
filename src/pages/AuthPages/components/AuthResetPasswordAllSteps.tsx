@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import '../../../components/AuthForms/auth-forms.css';
 import { AuthResetPasswordFinal } from './AuthResetPasswordFinal';
 import { AuthResetPasswordInitial } from './AuthResetPasswordInitial';
@@ -8,28 +8,22 @@ const SWITCH_ANIMATION_MS = 600;
 export type ResetPasswordStep = 'initial' | 'final';
 
 type AuthResetPasswordAllStepsProps = {
-  onSwitchToLogin?: () => void;
+  loginHref: string;
   onComplete: () => void | Promise<void>;
-  onStepChange?: (step: ResetPasswordStep) => void;
+  initialStep?: ResetPasswordStep;
 };
 
 export function AuthResetPasswordAllSteps({
-  onSwitchToLogin,
+  loginHref,
   onComplete,
-  onStepChange,
+  initialStep = 'initial',
 }: AuthResetPasswordAllStepsProps) {
-  const [step, setStep] = useState<ResetPasswordStep>('initial');
+  const [step, setStep] = useState<ResetPasswordStep>(initialStep);
   const [email, setEmail] = useState('');
   const [isSwitching, setIsSwitching] = useState(false);
 
-  useEffect(() => {
-    onStepChange?.(step);
-  }, [step, onStepChange]);
-
   const goToStep = (next: ResetPasswordStep) => {
-    if (isSwitching || next === step) {
-      return;
-    }
+    if (isSwitching || next === step) return;
 
     setIsSwitching(true);
     setStep(next);
@@ -37,12 +31,11 @@ export function AuthResetPasswordAllSteps({
   };
 
   let stepPanel: ReactNode;
-
   switch (step) {
     case 'initial':
       stepPanel = (
         <AuthResetPasswordInitial
-          onSwitchToLogin={onSwitchToLogin}
+          loginHref={loginHref}
           onSuccess={async (submittedEmail) => {
             setEmail(submittedEmail);
             goToStep('final');

@@ -1,18 +1,17 @@
 import { useState } from 'react';
+import { toHashHref } from '@src/common-libs/helpers';
 import { login } from '@src/data';
-import { useSession } from '@src/providers/SessionProvider';
 import './login-page.css';
 
 type LoginStatus = 'idle' | 'loading';
 
 type AuthLoginProps = {
-  onSuccess: () => void | Promise<void>;
-  onSwitchToSignup?: () => void;
-  subtitle?: string;
+  signupHref: string;
+  resetHref: string;
+  onComplete: () => void | Promise<void>;
 };
 
-export function AuthLogin({ onSuccess, onSwitchToSignup, subtitle }: AuthLoginProps) {
-  const { refreshSession } = useSession();
+export function AuthLogin({ signupHref, resetHref, onComplete }: AuthLoginProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<LoginStatus>('idle');
@@ -27,8 +26,7 @@ export function AuthLogin({ onSuccess, onSwitchToSignup, subtitle }: AuthLoginPr
 
     try {
       await login(email, password);
-      await refreshSession();
-      await onSuccess();
+      await onComplete();
     } catch (caughtError) {
       setStatus('idle');
       setError(
@@ -40,25 +38,11 @@ export function AuthLogin({ onSuccess, onSwitchToSignup, subtitle }: AuthLoginPr
   };
 
   const handleSignupClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isLoading) {
-      event.preventDefault();
-      return;
-    }
-
-    if (onSwitchToSignup) {
-      event.preventDefault();
-      onSwitchToSignup();
-    }
+    if (isLoading) event.preventDefault();
   };
 
   return (
     <div className="auth-form__panel">
-      {subtitle && (
-        <div
-          className="auth-form__subtitle"
-          dangerouslySetInnerHTML={{ __html: subtitle }}
-        />
-      )}
       <form className="auth-form__form" onSubmit={handleSubmit}>
         <input
           type="email"
@@ -92,16 +76,10 @@ export function AuthLogin({ onSuccess, onSwitchToSignup, subtitle }: AuthLoginPr
                 {error || '\u00A0'}
               </div>
               <div className="auth-form__reset-prompt">
-                {error === 'Incorrect email or password.' ? (
-                  <>
-                    Can't log in?{' '}
-                    <a href="#/reset-password-ui" className="auth-form__cross-link">
-                      Reset my password
-                    </a>
-                  </>
-                ) : (
-                  '\u00A0'
-                )}
+                {"Can't log in?"}{' '}
+                <a href={toHashHref(resetHref)} className="auth-form__cross-link">
+                  Reset my password
+                </a>
               </div>
             </div>
           </div>
@@ -121,7 +99,7 @@ export function AuthLogin({ onSuccess, onSwitchToSignup, subtitle }: AuthLoginPr
         <div className="auth-form__divider" />
         Don't have an account yet?{' '}
         <a
-          href="#/signup-ui"
+          href={toHashHref(signupHref)}
           className={[
             'auth-form__cross-link',
             isLoading && 'auth-form__cross-link--disabled',

@@ -13,15 +13,9 @@ type SignupFinalStatus = 'idle' | 'loading';
 
 type AuthSignupFinalProps = {
   onSuccess: () => void | Promise<void>;
-  submitLabel?: string;
-  subtitle?: string;
 };
 
-export function AuthSignupFinal({
-  onSuccess,
-  submitLabel = 'Create My Account',
-  subtitle,
-}: AuthSignupFinalProps) {
+export function AuthSignupFinal({ onSuccess }: AuthSignupFinalProps) {
   const { refreshSession } = useSession();
   const [passwordError, setPasswordError] = useState('');
   const [error, setError] = useState('');
@@ -71,12 +65,6 @@ export function AuthSignupFinal({
 
   return (
     <div className="auth-form__panel">
-      {subtitle && (
-        <div
-          className="auth-form__subtitle"
-          dangerouslySetInnerHTML={{ __html: subtitle }}
-        />
-      )}
       <form className="auth-signup-final__form" onSubmit={handleSubmit}>
       <div className="auth-form__field">
         <label className="auth-form__label" htmlFor="signup-first-name">
@@ -172,7 +160,7 @@ export function AuthSignupFinal({
         ].filter(Boolean).join(' ')}
         disabled={isLoading}
       >
-        {submitLabel}
+        Create My Account
       </button>
     </form>
     </div>

@@ -62,7 +62,9 @@ createRoot(document.getElementById('root')!).render(
         {/* part 0.2 - auth, member critial path funnel */}
         <Route path='/login-ui' element={<LoginPage />} />
         <Route path='/reset-password-ui' element={<ResetPasswordPage />} />
+        <Route path='/reset-password-final-ui' element={<ResetPasswordPage initialStep="final" />} />
         <Route path='/signup-ui' element={<SignupPage />} />
+        <Route path='/signup-verify-ui' element={<SignupPage initialStep="verify" />} />
         <Route path='/signup-final-ui' element={<SignupFinalPage />} />
         {/* part 0.3 - create content */}
         <Route path='/create-event-ui' element={<EventEditPageClient />} />

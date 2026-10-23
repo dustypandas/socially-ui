@@ -56,6 +56,14 @@
   margin: 0;
 }
 
+.overlay__subtitle {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--global-text-light);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
 .overlay--entering .overlay__card {
   animation: overlayCardSlideIn 0.3s ease-out forwards;
 }

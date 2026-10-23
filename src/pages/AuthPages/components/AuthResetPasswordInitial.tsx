@@ -1,48 +1,37 @@
 import { useState } from 'react';
+import { toHashHref } from '@src/common-libs/helpers';
 import { resetPassword } from '@src/data';
 import './auth-reset-password-initial.css';
 
-type ResetPasswordStatus = 'idle' | 'loading';
-
 type AuthResetPasswordInitialProps = {
-  onSuccess?: (email: string) => void | Promise<void>;
-  onSwitchToLogin?: () => void;
+  loginHref: string;
+  onSuccess: (email: string) => void | Promise<void>;
 };
 
 export function AuthResetPasswordInitial({
+  loginHref,
   onSuccess,
-  onSwitchToLogin,
-}: AuthResetPasswordInitialProps = {}) {
+}: AuthResetPasswordInitialProps) {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<ResetPasswordStatus>('idle');
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-
-  const isLoading = status === 'loading';
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus('loading');
+    setIsLoading(true);
     setError('');
 
     try {
       await resetPassword(email);
-      await onSuccess?.(email);
+      await onSuccess(email.trim());
     } catch {
-      setStatus('idle');
+      setIsLoading(false);
       setError('Something went wrong. Please try again.');
     }
   };
 
   const handleLoginClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isLoading) {
-      event.preventDefault();
-      return;
-    }
-
-    if (onSwitchToLogin) {
-      event.preventDefault();
-      onSwitchToLogin();
-    }
+    if (isLoading) event.preventDefault();
   };
 
   return (
@@ -70,12 +59,11 @@ export function AuthResetPasswordInitial({
         </button>
         {error && <p className="auth-form__error">{error}</p>}
       </form>
-
       <div className="auth-form__cross-link-label">
         <div className="auth-form__divider" />
         Remember your password?{' '}
         <a
-          href="#/login-ui"
+          href={toHashHref(loginHref)}
           className={[
             'auth-form__cross-link',
             isLoading && 'auth-form__cross-link--disabled',

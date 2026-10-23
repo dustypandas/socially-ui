@@ -26,6 +26,7 @@ type SessionContextValue = {
   isLoggedIn: boolean;
   isLoading: boolean;
   signupGate: SignupGateParams | null;
+  signupFormKey: number;
   openSignupGate: (gate: SignupGateParams) => void;
   closeSignupGate: () => void;
   refreshSession: () => Promise<void>;
@@ -38,6 +39,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [sessionUser, setSessionUser] = useState<MemberProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [signupGate, setSignupGate] = useState<SignupGateParams | null>(null);
+  const [signupFormKey, setSignupFormKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -63,6 +65,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     isLoggedIn: sessionUser !== null,
     isLoading,
     signupGate,
+    signupFormKey,
     openSignupGate,
     closeSignupGate,
     refreshSession,
@@ -70,7 +73,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     // These close over setState and are new each render. Leave them out so this
     // value stays put until the session or the gate changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [sessionUser, isLoading, signupGate]);
+  }), [sessionUser, isLoading, signupGate, signupFormKey]);
 
   return (
     <SessionContext.Provider value={value}>
@@ -91,6 +94,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   function openSignupGate(gate: SignupGateParams) {
     setSignupGate(gate);
+    setSignupFormKey(key => key + 1);
   }
 
   function closeSignupGate() {

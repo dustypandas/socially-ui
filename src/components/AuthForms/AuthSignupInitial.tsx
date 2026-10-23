@@ -1,56 +1,38 @@
 import { useState } from 'react';
+import { toHashHref } from '@src/common-libs/helpers';
 import { signupInitial } from '@src/data';
 import './auth-signup-initial.css';
 
-type SignupStatus = 'idle' | 'loading';
-
 type AuthSignupInitialProps = {
-  onSwitchToLogin?: () => void;
-  onSuccess?: (email: string) => void | Promise<void>;
-  subtitle?: string;
+  loginHref: string;
+  onSuccess: (email: string) => void | Promise<void>;
 };
 
-export function AuthSignupInitial({ onSwitchToLogin, onSuccess, subtitle }: AuthSignupInitialProps = {}) {
+export function AuthSignupInitial({ loginHref, onSuccess }: AuthSignupInitialProps) {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<SignupStatus>('idle');
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-
-  const isLoading = status === 'loading';
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus('loading');
+    setIsLoading(true);
     setError('');
 
     try {
       await signupInitial(email);
-      await onSuccess?.(email);
+      await onSuccess(email.trim());
     } catch {
-      setStatus('idle');
+      setIsLoading(false);
       setError('Something went wrong. Please try again.');
     }
   };
 
   const handleLoginClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isLoading) {
-      event.preventDefault();
-      return;
-    }
-
-    if (onSwitchToLogin) {
-      event.preventDefault();
-      onSwitchToLogin();
-    }
+    if (isLoading) event.preventDefault();
   };
 
   return (
     <div className="auth-form__panel">
-      {subtitle && (
-        <div
-          className="auth-form__subtitle"
-          dangerouslySetInnerHTML={{ __html: subtitle }}
-        />
-      )}
       <form className="auth-form__form" onSubmit={handleSubmit}>
         <input
           type="email"
@@ -74,12 +56,11 @@ export function AuthSignupInitial({ onSwitchToLogin, onSuccess, subtitle }: Auth
         </button>
         {error && <p className="auth-form__error">{error}</p>}
       </form>
-
       <div className="auth-form__cross-link-label">
         <div className="auth-form__divider" />
         Already have an account?{' '}
         <a
-          href="#/login-ui"
+          href={toHashHref(loginHref)}
           className={[
             'auth-form__cross-link',
             isLoading && 'auth-form__cross-link--disabled',

@@ -23,7 +23,7 @@ export function CommunityEventFilters({
         {FILTERS.map(filter => (
           <ButtonsGroup
             key={filter.id}
-            selected={value === filter.id}
+            isSelected={value === filter.id}
             onClick={() => onChange(filter.id)}
           >
             {filter.label}

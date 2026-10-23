@@ -29,9 +29,7 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
               />
               <div className="interest-page__events">
                 {events.length > 0 ? (
-                  <>
-                    <EventTimeline events={events} className="interest-page__events-list" />
-                  </>
+                  <EventTimeline events={events} />
                 ) : (
                   <div className="interest-page__events-empty">No upcoming events</div>
                 )}

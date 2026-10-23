@@ -311,7 +311,7 @@ export function EventEditor({
         {OPEN_TO_OPTIONS.map(option => (
           <ButtonsGroup
             key={option.value}
-            selected={values.openTo === option.value}
+            isSelected={values.openTo === option.value}
             onClick={() => update('openTo', option.value)}
           >
             {option.label}

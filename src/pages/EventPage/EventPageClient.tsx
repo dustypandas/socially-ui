@@ -176,7 +176,9 @@ export function EventPageClient({ variant }: EventPageClientProps) {
               <div className="event-page__divider" />
               <EventReviews
                 reviews={eventPageData.reviews ?? []}
-                onMoreClick={handleReviewsMoreClick}
+                onMoreClick={() => {
+                  void handleOpenReviews();
+                }}
               />
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside>

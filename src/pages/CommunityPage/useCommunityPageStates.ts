@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   getCommunityMemberRequestsForOneCommunity,
   getCommunityMembersForOneCommunity,
@@ -14,7 +15,12 @@ import type { CommunityJoinConditions, CommunityMemberRequest, CommunityMemberWi
 import { useSession, useSessionSeed } from '@src/providers/SessionProvider';
 
 export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
-  useSessionSeed(variant ? COMMUNITY_PAGE_VARIANTS[variant] : SESSION_SEEDS.loggedIn);
+  const [searchParams] = useSearchParams();
+  // `intent` is the return from login or signup. Seeding again would replace that session.
+  useSessionSeed(
+    variant ? COMMUNITY_PAGE_VARIANTS[variant] : SESSION_SEEDS.loggedIn,
+    searchParams.has('intent'),
+  );
   const { isLoggedIn } = useSession();
   const [rawCommunityPageData, setRawCommunityPageData] = useState<CommunityPageData | null>(null);
   const [communityMembers, setCommunityMembers] = useState<CommunityMemberWithMemberAvatar[]>([]);

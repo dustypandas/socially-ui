@@ -16,6 +16,7 @@ type MemberItemBaseProps = {
   headline?: ReactNode;
   actions?: ReactNode;
   footer?: ReactNode;
+  isHomeFeed?: boolean;
 };
 
 export function MemberItemBase({
@@ -25,9 +26,14 @@ export function MemberItemBase({
   headline,
   actions,
   footer,
+  isHomeFeed,
 }: MemberItemBaseProps) {
   return (
-    <li className="member-item">
+    <li
+      className="member-item"
+      data-home-feed-type={isHomeFeed ? 'member' : undefined}
+      data-home-feed-subject={isHomeFeed ? member.id : undefined}
+    >
       <div className="member-item__main">
         <a href={MEMBER_PAGE_HREF} className="member-item__avatar-link" target="_blank">
           <img

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import IconUser from '@src/assets/icon-user-outline.svg?react';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
@@ -17,7 +17,7 @@ const mainNavLinks: HeaderNavLink[] = [
   { label: 'Communities', href: '#/communities-ui' },
 ];
 
-const PROFILE_HREF = '#/members/member-8';
+const MOBILE_BREAKPOINT_PX = 480;
 
 type LayoutHeaderProps = {
   isHomePage?: boolean;
@@ -30,10 +30,35 @@ export function LayoutHeader({
 }: LayoutHeaderProps) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { logout } = useSession();
+  const { logout, sessionUser } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isLoggedOut = variant === 'loggedOut';
   const isLoggedIn = variant === 'loggedIn';
+  const profileHref = sessionUser ? `#/members/${sessionUser.slug}` : '#/one-member-ui';
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX}px)`);
+
+    const handleViewportChange = () => {
+      if (!mediaQuery.matches) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleViewportChange);
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleViewportChange);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -108,7 +133,7 @@ export function LayoutHeader({
             )}
           </nav>
           {isLoggedIn && (
-            <a href={PROFILE_HREF} className="layout-header__profile" onClick={closeMenu}>
+            <a href={profileHref} className="layout-header__profile" onClick={closeMenu}>
               <IconUser className="layout-header__profile-icon" />
             </a>
           )}

@@ -2,14 +2,14 @@ import type { ReactNode } from 'react';
 import './buttons-group.css';
 
 type ButtonsGroupProps = {
-  selected?: boolean;
+  isSelected?: boolean;
   onClick?: () => void;
   children: ReactNode;
   className?: string;
 };
 
 export function ButtonsGroup({
-  selected = false,
+  isSelected = false,
   onClick,
   children,
   className,
@@ -19,7 +19,7 @@ export function ButtonsGroup({
       type="button"
       className={[
         'buttons-group',
-        selected && 'buttons-group--selected',
+        isSelected && 'buttons-group--selected',
         className,
       ].filter(Boolean).join(' ')}
       onClick={onClick}

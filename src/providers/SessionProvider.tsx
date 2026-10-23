@@ -110,15 +110,16 @@ export function useSession(): SessionContextValue {
   return context;
 }
 
-export function useSessionSeed(seed: SessionSeed): void {
+// shouldSkip is true if loading page on callback from login or signup (instead of initial)
+export function useSessionSeed(seed: SessionSeed, shouldSkip?: boolean): void {
   const { refreshSession } = useSession();
   const seededRef = useRef<SessionSeed | null>(null);
 
   useLayoutEffect(() => {
-    if (seededRef.current === seed) return;
+    if (shouldSkip || seededRef.current === seed) return;
 
     seededRef.current = seed;
     seedSession(seed);
     void refreshSession();
-  }, [seed, refreshSession]);
+  }, [seed, shouldSkip, refreshSession]);
 }

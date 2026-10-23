@@ -6,16 +6,22 @@ import './event-timeline.css';
 type EventTimelineProps = {
   events: EventBasic[];
   className?: string;
+  isHomeFeed?: boolean;
 };
 
-export function EventTimeline({ events, className }: EventTimelineProps) {
+export function EventTimeline({ events, className, isHomeFeed }: EventTimelineProps) {
   return (
     <div className={['event-timeline', className].filter(Boolean).join(' ')}>
       {events.map(event => {
         const { primaryLabel, yearLabel } = getEventTimelineLabel(event.startTime);
 
         return (
-          <div key={event.id} className="event-timeline__item">
+          <div
+            key={event.id}
+            className="event-timeline__item"
+            data-home-feed-type={isHomeFeed ? 'event' : undefined}
+            data-home-feed-subject={isHomeFeed ? event.id : undefined}
+          >
             <div className="event-timeline__item-line" />
             <div className="event-timeline__item-header">
               <div className="event-timeline__item-datetime">

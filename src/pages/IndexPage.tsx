@@ -1,9 +1,9 @@
 export function IndexPage() {
   return (<div style={{ padding: '5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <a href='#/landing-ui'>Landing ui</a>
+      <a href='#/landing-ui'>Landing</a>
       <span>
-        &emsp;<a href='#/home-ui'>Home ui</a>
+        &emsp;<a href='#/home-ui'>Home</a>
       </span>
     </div>
 
@@ -41,9 +41,9 @@ export function IndexPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <span>
         <a href='#/one-member-ui'>One Member ui visitor</a>
-        &emsp;&emsp;&emsp;<a href='#/one-interest-ui-empty'>(empty)</a>
-        &emsp;&emsp;&emsp;<a href='#/one-interest-ui-related'>(related)</a>
-        &emsp;&emsp;&emsp;<a href='#/one-interest-ui-admin'>(admin)</a>
+        &emsp;&emsp;&emsp;<a href='#/one-member-ui-empty'>(empty)</a>
+        &emsp;&emsp;&emsp;<a href='#/one-member-ui-related'>(related)</a>
+        &emsp;&emsp;&emsp;<a href='#/one-member-ui-admin'>(admin)</a>
       </span>
     </div>
 

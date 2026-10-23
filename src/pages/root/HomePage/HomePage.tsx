@@ -44,7 +44,7 @@ export function HomePage() {
       content: (
         <HomeUpcomingEvents
           events={homePageData?.upcomingEvents ?? []}
-          eventIdsByScope={homePageData?.eventIdsByScope ?? {
+          eventScopeIds={homePageData?.eventIdsByScope ?? {
             myInterests: {},
             attending: {},
             discover: {},

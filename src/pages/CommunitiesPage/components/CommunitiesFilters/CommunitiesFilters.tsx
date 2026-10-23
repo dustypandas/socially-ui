@@ -30,7 +30,7 @@ export function CommunitiesFilters({
         {COMMUNITY_SCOPE_OPTIONS.map(option => (
           <ButtonsGroup
             key={option.value}
-            selected={scope === option.value}
+            isSelected={scope === option.value}
             onClick={() => onScopeChange(option.value)}
           >
             {option.label}

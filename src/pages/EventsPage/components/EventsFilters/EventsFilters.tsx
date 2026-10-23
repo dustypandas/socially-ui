@@ -30,7 +30,7 @@ export function EventsFilters({
           {TIME_FILTER_OPTIONS.map(option => (
             <ButtonsGroup
               key={option.value}
-              selected={timeFilter === option.value}
+              isSelected={timeFilter === option.value}
               onClick={() => onTimeFilterChange(option.value)}
             >
               {option.label}
@@ -45,7 +45,7 @@ export function EventsFilters({
           {OPEN_TO_FILTER_OPTIONS.map(option => (
             <ButtonsGroup
               key={option.value}
-              selected={openToFilter === option.value}
+              isSelected={openToFilter === option.value}
               onClick={() => onOpenToFilterChange(option.value)}
             >
               {option.label}

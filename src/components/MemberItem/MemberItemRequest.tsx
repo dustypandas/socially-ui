@@ -18,7 +18,9 @@ export function MemberItemRequest({
     <MemberItemBase
       member={member}
       questionAnswers={member.questionAnswers}
-      actions={(
+      actions={member.status === 'member' || member.status === 'rejected' ? (
+        <span className="member-item__meta">{member.status === 'member' ? 'Yes' : 'No'}</span>
+      ) : (
         <div className="member-item__actions">
           <button
             type="button"

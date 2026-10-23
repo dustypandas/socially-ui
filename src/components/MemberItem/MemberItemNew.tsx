@@ -3,12 +3,14 @@ import { MemberItemBase } from './MemberItemBase';
 
 type MemberItemNewProps = {
   member: HomeFeedMember;
+  isHomeFeed?: boolean;
 };
 
-export function MemberItemNew({ member }: MemberItemNewProps) {
+export function MemberItemNew({ member, isHomeFeed }: MemberItemNewProps) {
   return (
     <MemberItemBase
       member={member}
+      isHomeFeed={isHomeFeed}
       questionAnswers={member.questionAnswers}
       headline={(
         <>

@@ -20,7 +20,7 @@ export function InterestModeSelect({ value, onChange }: InterestModeSelectProps)
         {MODE_OPTIONS.map(option => (
           <ButtonsGroup
             key={option.value}
-            selected={value === option.value}
+            isSelected={value === option.value}
             onClick={() => onChange(option.value)}
           >
             {option.label}

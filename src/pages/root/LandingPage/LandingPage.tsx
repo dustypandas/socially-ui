@@ -62,8 +62,8 @@ export function LandingPage() {
     >
       <div className={[
         'landing__entry-cover',
-        isHeroMediaLoaded && isEntryRevealed && 'landing-page--entry1-slide-cover',
-        isHeroMediaLoaded && isEntryContentShown && 'landing-page--entry3-hide-cover',
+        isHeroMediaLoaded && isEntryRevealed && 'landing-page--entry-revealed1',
+        isHeroMediaLoaded && isEntryContentShown && 'landing-page--entry-revealed3',
       ].filter(Boolean).join(' ')}>
         <div className="landing__entry-logo-image" />
       </div>
@@ -77,8 +77,8 @@ export function LandingPage() {
       <main className="layout__main">
         <section className={[
           'landing-page',
-          isHeroMediaLoaded && isEntryRevealed && 'landing-page--entry1-slide-cover',
-          isHeroMediaLoaded && isEntryContentShown && 'landing-page--entry2-show-content',
+          isHeroMediaLoaded && isEntryRevealed && 'landing-page--entry-revealed1',
+          isHeroMediaLoaded && isEntryContentShown && 'landing-page--entry-revealed2',
         ].filter(Boolean).join(' ')}>
           <LandingInterests popularInterests={landingPageData.popularInterests} />
           <LandingEvents upcomingEvents={landingPageData.upcomingEvents} />

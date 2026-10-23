@@ -11,15 +11,17 @@ const HOME_EVENT_SCOPE_OPTIONS = [
 
 type HomeUpcomingEventsProps = {
   events: EventBasic[];
-  eventIdsByScope: Record<HomeEventsScope, HomeEventIdsMap>;
+  eventScopeIds: Record<HomeEventsScope, HomeEventIdsMap>;
 };
 
-export function HomeUpcomingEvents({ events, eventIdsByScope }: HomeUpcomingEventsProps) {
-  const [eventScope, setEventScope] = useState<HomeEventsScope>('attending');
+export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEventsProps) {
+  const [eventScope, setEventScope] = useState<HomeEventsScope>(() => (
+    initialEventScope(eventScopeIds)
+  ));
 
   const filteredEvents = useMemo(
-    () => filterHomeEvents(events, eventScope, eventIdsByScope),
-    [events, eventScope, eventIdsByScope],
+    () => filterHomeEvents(events, eventScope, eventScopeIds),
+    [events, eventScope, eventScopeIds],
   );
 
   const isEmpty = filteredEvents.length === 0;
@@ -35,17 +37,17 @@ export function HomeUpcomingEvents({ events, eventIdsByScope }: HomeUpcomingEven
         {HOME_EVENT_SCOPE_OPTIONS.map(option => (
           <ButtonsGroup
             key={option.value}
-            selected={eventScope === option.value}
+            isSelected={eventScope === option.value}
             onClick={() => setEventScope(option.value)}
           >
-            {option.label} ({Object.keys(eventIdsByScope[option.value]).length})
+            {option.label} ({Object.keys(eventScopeIds[option.value]).length})
           </ButtonsGroup>
         ))}
       </div>
       {isEmpty ? (
         <div className="home-upcoming-events__empty">No upcoming events</div>
       ) : (
-        <EventTimeline events={filteredEvents} />
+        <EventTimeline events={filteredEvents} isHomeFeed />
       )}
       <div
         className="home-section__end"
@@ -58,8 +60,16 @@ export function HomeUpcomingEvents({ events, eventIdsByScope }: HomeUpcomingEven
 function filterHomeEvents(
   events: EventBasic[],
   scope: HomeEventsScope,
-  eventIdsByScope: Record<HomeEventsScope, HomeEventIdsMap>,
+  eventScopeIds: Record<HomeEventsScope, HomeEventIdsMap>,
 ): EventBasic[] {
-  const ids = eventIdsByScope[scope];
+  const ids = eventScopeIds[scope];
   return events.filter(event => event.id in ids);
+}
+
+function initialEventScope(
+  eventScopeIds: Record<HomeEventsScope, HomeEventIdsMap>,
+): HomeEventsScope {
+  if (Object.keys(eventScopeIds.attending).length > 0) return 'attending';
+  if (Object.keys(eventScopeIds.myInterests).length > 0) return 'myInterests';
+  return 'discover';
 }

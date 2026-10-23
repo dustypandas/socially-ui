@@ -4,9 +4,10 @@ import './communities-grid.css';
 
 type CommunitiesGridProps = {
   communities: CommunityBasic[];
+  isHomeFeed?: boolean;
 };
 
-export function CommunitiesGrid({ communities }: CommunitiesGridProps) {
+export function CommunitiesGrid({ communities, isHomeFeed }: CommunitiesGridProps) {
   if (communities.length === 0) {
     return (
       <div className="communities-grid__empty">No communities match your search</div>
@@ -16,7 +17,7 @@ export function CommunitiesGrid({ communities }: CommunitiesGridProps) {
   return (
     <div className="communities-grid">
       {communities.map(community => (
-        <CommunityCard key={community.id} community={community} />
+        <CommunityCard key={community.id} community={community} isHomeFeed={isHomeFeed} />
       ))}
     </div>
   );

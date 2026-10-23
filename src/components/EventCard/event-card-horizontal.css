@@ -3,7 +3,7 @@
 
 .event-card-horizontal {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   align-items: flex-start;
   width: 100%;
   @apply card-style;

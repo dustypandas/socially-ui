@@ -62,7 +62,7 @@ export function CommunityReviewFilters({
           {RATING_FILTERS.map(filter => (
             <ButtonsGroup
               key={filter.id}
-              selected={value === filter.id}
+              isSelected={value === filter.id}
               onClick={() => onChange(filter.id)}
               className={filter.id === 'all' ? undefined : 'community-review-filters__rating-btn'}
             >

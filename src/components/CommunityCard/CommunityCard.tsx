@@ -6,11 +6,18 @@ import './community-card.css';
 
 type CommunityCardProps = {
   community: CommunityBasic;
+  isHomeFeed?: boolean;
 };
 
-export function CommunityCard({ community }: CommunityCardProps) {
+export function CommunityCard({ community, isHomeFeed }: CommunityCardProps) {
   return (
-    <a href={COMMUNITY_PAGE_HREF} className="community-card" target="_blank">
+    <a
+      href={COMMUNITY_PAGE_HREF}
+      className="community-card"
+      target="_blank"
+      data-home-feed-type={isHomeFeed ? 'community' : undefined}
+      data-home-feed-subject={isHomeFeed ? community.id : undefined}
+    >
       <img className="community-card__image" src={community.imageUrl} alt="" />
       <div className="community-card__body">
         <h3 className="community-card__title">
@@ -27,9 +34,6 @@ export function CommunityCard({ community }: CommunityCardProps) {
           <span className="community-card__text">
             {community.ratingsCount ? community.ratingValue : 'NEW'} ({community.ratingsCount} ratings)
           </span>
-        </div>
-        <div className="community-card__description">
-          {community.descriptionText}
         </div>
       </div>
     </a>

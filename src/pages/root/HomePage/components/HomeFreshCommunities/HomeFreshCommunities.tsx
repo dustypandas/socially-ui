@@ -15,7 +15,7 @@ export function HomeFreshCommunities({ communities }: HomeFreshCommunitiesProps)
         moreHref="#/communities-ui"
         moreLabel="more communities →"
       />
-      <CommunitiesGrid communities={communities} />
+      <CommunitiesGrid communities={communities} isHomeFeed />
       <div
         className="home-section__end"
         data-section-id="fresh-communities"

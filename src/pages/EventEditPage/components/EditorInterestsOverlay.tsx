@@ -58,7 +58,7 @@ export function EventInterestsOverlay({
                 key={label}
                 label={label}
                 count={interests.find(interest => interest.label === label)?.followerIds?.length}
-                followed
+                isFollowed
                 onClick={() => removeInterest(label)}
               />
             ))}
@@ -98,11 +98,11 @@ export function EventInterestsOverlay({
 type InterestChoiceProps = {
   label: string;
   count?: number;
-  followed?: boolean;
+  isFollowed?: boolean;
   onClick: () => void;
 };
 
-function InterestChoice({ label, count, followed, onClick }: InterestChoiceProps) {
+function InterestChoice({ label, count, isFollowed, onClick }: InterestChoiceProps) {
   const text = count === undefined ? `#${label}` : `#${label} (${count})`;
 
   return (
@@ -111,7 +111,7 @@ function InterestChoice({ label, count, followed, onClick }: InterestChoiceProps
         type="button"
         className={[
           'editor-interests-overlay__choice',
-          followed && 'editor-interests-overlay__choice--selected',
+          isFollowed && 'editor-interests-overlay__choice--selected',
         ].filter(Boolean).join(' ')}
         onClick={onClick}
       >

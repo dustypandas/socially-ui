@@ -67,7 +67,7 @@ export function CommunityPanelReviews({
         <section className="community-panel-reviews">
           <SectionTitle
             title={getReviewsSectionTitle(visibleReviews.length, shouldUseExactValue)}
-            hideMore
+            shouldHideMore
           />
           {visibleReviews.length === 0 ? (
             <div className="community-panel-reviews__empty">
@@ -78,7 +78,7 @@ export function CommunityPanelReviews({
               <ul className="community-panel-reviews__list">
                 {visibleReviews.slice(0, visibleCount).map((review, index) => (
                   <li key={`${review.member.id}-${review.event.id}-${index}`}>
-                    <ReviewItem review={review} showEventName />
+                    <ReviewItem review={review} shouldShowEventName />
                   </li>
                 ))}
               </ul>

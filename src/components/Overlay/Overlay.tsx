@@ -8,7 +8,7 @@ type OverlayProps = {
   isOpen: boolean;
   onClose: () => void;
   title: React.ReactNode;
-  closeDisabled?: boolean;
+  isCloseDisabled?: boolean;
   children: React.ReactNode;
 };
 
@@ -16,7 +16,7 @@ export function Overlay({
   isOpen,
   onClose,
   title,
-  closeDisabled,
+  isCloseDisabled,
   children,
 }: OverlayProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -82,7 +82,7 @@ export function Overlay({
       <div className="overlay__card">
         <div className="overlay__header">
           <h2 className="overlay__title">{title}</h2>
-          <OverlayCloseButton onClick={onClose} disabled={closeDisabled} />
+          <OverlayCloseButton onClick={onClose} disabled={isCloseDisabled} />
         </div>
         {children}
       </div>

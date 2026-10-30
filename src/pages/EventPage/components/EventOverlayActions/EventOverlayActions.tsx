@@ -97,7 +97,7 @@ export function EventOverlayActions({
       isOpen={isOpen}
       onClose={onClose}
       title={isHost === true ? 'Event options' : 'Change RSVP'}
-      closeDisabled={isBusy}
+      isCloseDisabled={isBusy}
     >
       <div className="event-overlay-actions__options">
         {isHost === true ? (

@@ -34,7 +34,7 @@ type SectionTitleProps = {
   title: string;
   moreHref?: string;
   moreLabel?: string;
-  hideMore?: boolean;
+  shouldHideMore?: boolean;
   onMoreClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
@@ -42,13 +42,13 @@ export function SectionTitle({
   title,
   moreHref = '#',
   moreLabel,
-  hideMore = false,
+  shouldHideMore = false,
   onMoreClick,
 }: SectionTitleProps) {
   return (
     <div className="section-title">
       <h2 className="section-title__title">{title}</h2>
-      {!hideMore && (
+      {!shouldHideMore && (
         <SectionMoreLink
           href={moreHref}
           label={moreLabel}

@@ -5,10 +5,10 @@ import './review-item.css';
 
 type ReviewItemProps = {
   review: EventReview;
-  showEventName?: boolean;
+  shouldShowEventName?: boolean;
 };
 
-export function ReviewItem({ review, showEventName = false }: ReviewItemProps) {
+export function ReviewItem({ review, shouldShowEventName = false }: ReviewItemProps) {
   const { member, event, ratingValue, content, createdAt } = review;
 
   return (
@@ -18,7 +18,7 @@ export function ReviewItem({ review, showEventName = false }: ReviewItemProps) {
         <div className="review-item__name-row">
           <div className="review-item__name">
             {member.label}
-            {showEventName && (
+            {shouldShowEventName && (
               <span className="review-item__event-name">&nbsp;-&nbsp;{event.title}</span>
             )}
           </div>

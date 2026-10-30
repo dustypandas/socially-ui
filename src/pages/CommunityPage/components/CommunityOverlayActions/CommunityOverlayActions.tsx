@@ -62,7 +62,7 @@ export function CommunityOverlayActions({
       isOpen={isOpen}
       onClose={onClose}
       title={isOrganiser === true ? 'My Community' : 'My Membership'}
-      closeDisabled={isLeaving}
+      isCloseDisabled={isLeaving}
     >
       <div className="community-overlay-actions__options">
         {isOrganiser === true && (

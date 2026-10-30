@@ -23,7 +23,7 @@ export function CommunitySectionReviews({
     <section className="community-section-reviews">
       <SectionTitle
         title={getReviewsSectionTitle(reviews.length, shouldUseExactValue)}
-        hideMore={reviews.length <= MAX_DISPLAYED_REVIEWS}
+        shouldHideMore={reviews.length <= MAX_DISPLAYED_REVIEWS}
         moreHref="#reviews"
         moreLabel="more reviews →"
         onMoreClick={(event) => {
@@ -34,7 +34,7 @@ export function CommunitySectionReviews({
       <ul className="community-section-reviews__list">
         {displayedReviews.map((review, index) => (
           <li key={`${review.member.id}-${review.event.id}-${index}`}>
-            <ReviewItem review={review} showEventName />
+            <ReviewItem review={review} shouldShowEventName />
           </li>
         ))}
       </ul>

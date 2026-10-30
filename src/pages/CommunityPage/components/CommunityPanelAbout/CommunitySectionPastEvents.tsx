@@ -25,7 +25,7 @@ export function CommunitySectionPastEvents({
     <section className="community-section-past-events">
       <SectionTitle
         title={getPastEventsSectionTitle(count, shouldUseExactValue)}
-        hideMore={count <= MAX_DISPLAYED_PAST_EVENTS}
+        shouldHideMore={count <= MAX_DISPLAYED_PAST_EVENTS}
         moreHref="#"
         moreLabel="past events →"
         onMoreClick={(event) => {

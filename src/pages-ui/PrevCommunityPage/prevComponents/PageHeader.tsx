@@ -3,7 +3,7 @@ import './page-header.css';
 type PageHeaderProps = {
   isSubtle?: boolean;
   isSticky?: boolean;
-  hideExploreEvents?: boolean;
+  shouldHideExploreEvents?: boolean;
 };
 
 export function PageHeader(props: PageHeaderProps) {
@@ -14,7 +14,7 @@ export function PageHeader(props: PageHeaderProps) {
         <div className='header-logo'></div>
       </a>
       <div className='header-right'>
-        {!props.hideExploreEvents && (
+        {!props.shouldHideExploreEvents && (
           <a
             href='#'
             className='header__explore-events gm-link gm-animated header-link'

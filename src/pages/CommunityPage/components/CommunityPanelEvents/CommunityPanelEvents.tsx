@@ -72,7 +72,7 @@ export function CommunityPanelEvents({
       </ColumnsLayout.Aside>
       <ColumnsLayout.Main>
         <section className="community-panel-events">
-          <SectionTitle title={sectionTitle} hideMore />
+          <SectionTitle title={sectionTitle} shouldHideMore />
           {events.length === 0 ? (
             <div className="community-panel-events__empty">
               {eventFilter === 'upcoming' ? 'No upcoming events' : 'No past events'}

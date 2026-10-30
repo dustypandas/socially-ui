@@ -13,7 +13,7 @@ export function HomeNewMembers({ members }: HomeNewMembersProps) {
     <section id="new-members" className="home-new-members">
       <SectionTitle
         title="New Members"
-        hideMore={members.length <= MAX_MEMBERS_TO_SHOW}
+        shouldHideMore={members.length <= MAX_MEMBERS_TO_SHOW}
       />
       <div className="home-new-members__summary">
         {members.length} new members recently joined one of your communities.

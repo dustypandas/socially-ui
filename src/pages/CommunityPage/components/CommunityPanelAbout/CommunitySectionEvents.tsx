@@ -18,7 +18,7 @@ export function CommunitySectionEvents({ events, onMoreEventsClick }: CommunityS
     <section className="community-section-events">
       <SectionTitle
         title={getUpcomingEventsSectionTitle(events.length)}
-        hideMore={events.length <= MAX_DISPLAYED_EVENTS}
+        shouldHideMore={events.length <= MAX_DISPLAYED_EVENTS}
         moreHref="#events"
         moreLabel="more events →"
         onMoreClick={(event) => {

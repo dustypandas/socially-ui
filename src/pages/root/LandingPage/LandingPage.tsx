@@ -71,7 +71,7 @@ export function LandingPage() {
       <LandingHero
         ref={heroRef}
         // isCarouselEnabled={isEntryCarouselStarted}
-        // syncInitialDelayWithEntry={shouldPlayEntry}
+        // shouldSyncInitialDelayWithEntry={shouldPlayEntry}
         onMediaLoaded={handleHeroMediaLoaded}
       />
       <main className="layout__main">

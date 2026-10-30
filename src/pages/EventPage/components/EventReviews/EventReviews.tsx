@@ -18,7 +18,7 @@ export function EventReviews({ reviews, onMoreClick }: EventReviewsProps) {
     <section className="event-reviews">
       <SectionTitle
         title={getReviewsSectionTitle(reviews.length)}
-        hideMore={reviews.length <= MAX_DISPLAYED_REVIEWS}
+        shouldHideMore={reviews.length <= MAX_DISPLAYED_REVIEWS}
         moreLabel="more reviews →"
         onMoreClick={(event) => {
           event.preventDefault();

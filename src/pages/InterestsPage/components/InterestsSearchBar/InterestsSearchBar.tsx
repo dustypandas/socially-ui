@@ -3,7 +3,7 @@ import './interests-search-bar.css';
 type InterestsSearchBarProps = {
   value: string;
   onChange: (value: string) => void;
-  showAddButton: boolean;
+  shouldShowAddButton: boolean;
   isAddButtonDisabled?: boolean;
   onAdd: () => void;
 };
@@ -11,7 +11,7 @@ type InterestsSearchBarProps = {
 export function InterestsSearchBar({
   value,
   onChange,
-  showAddButton,
+  shouldShowAddButton,
   isAddButtonDisabled = false,
   onAdd,
 }: InterestsSearchBarProps) {
@@ -28,7 +28,7 @@ export function InterestsSearchBar({
         type="button"
         className={[
           'interests-search-bar__add-btn',
-          showAddButton && 'interests-search-bar__add-btn--visible',
+          shouldShowAddButton && 'interests-search-bar__add-btn--visible',
         ].filter(Boolean).join(' ')}
         disabled={isAddButtonDisabled}
         onClick={onAdd}

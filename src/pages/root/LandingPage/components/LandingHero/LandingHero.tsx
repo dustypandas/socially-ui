@@ -20,14 +20,14 @@ const HERO_WORDS = [
 
 type LandingHeroProps = {
   isCarouselEnabled?: boolean;
-  // syncInitialDelayWithEntry?: boolean;
+  // shouldSyncInitialDelayWithEntry?: boolean;
   onMediaLoaded?: () => void;
 };
 
 export const LandingHero = forwardRef<HTMLElement, LandingHeroProps>(function LandingHero(
   {
     isCarouselEnabled = false,
-    // syncInitialDelayWithEntry = false,
+    // shouldSyncInitialDelayWithEntry = false,
     onMediaLoaded,
   },
   forwardedRef,
@@ -58,7 +58,7 @@ export const LandingHero = forwardRef<HTMLElement, LandingHeroProps>(function La
   const { word, index, outgoingIndex, outgoingWord } = useWordCarousel(HERO_WORDS, {
     intervalMs,
     exitMs,
-    // initialDelayMs: syncInitialDelayWithEntry ? exitMs : intervalMs,
+    // initialDelayMs: shouldSyncInitialDelayWithEntry ? exitMs : intervalMs,
     isEnabled: isCarouselEnabled,
   });
 

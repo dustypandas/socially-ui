@@ -27,7 +27,7 @@ export function InterestsPageClient() {
 
   const trimmedQuery = searchQuery.trim();
   const hasExactMatch = hasExactInterestMatch(filteredInterests, trimmedQuery);
-  const showAddButton = trimmedQuery.length >= 3 && !hasExactMatch;
+  const shouldShowAddButton = trimmedQuery.length >= 3 && !hasExactMatch;
 
   const onAddInterest = async () => {
     const added = await handleAddInterest(trimmedQuery);
@@ -48,7 +48,7 @@ export function InterestsPageClient() {
               <InterestsSearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
-                showAddButton={interestMode === 'follow' && showAddButton}
+                shouldShowAddButton={interestMode === 'follow' && shouldShowAddButton}
                 isAddButtonDisabled={!canFollowMore}
                 onAdd={onAddInterest}
               />

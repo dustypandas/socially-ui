@@ -82,7 +82,7 @@ export function EventOverlayAddReview({
       isOpen={isOpen}
       onClose={onClose}
       title="Add review:"
-      closeDisabled={isSubmitting}
+      isCloseDisabled={isSubmitting}
     >
       <form
         className="event-overlay-add-review__form"

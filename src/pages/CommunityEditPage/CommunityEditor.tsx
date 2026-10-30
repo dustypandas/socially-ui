@@ -206,7 +206,7 @@ export function CommunityEditor({
             <ColumnsLayout.Main>
               <div className="community-panel-about">
                 <section className="community-section-about">
-                  <SectionTitle title="Who We Are" hideMore />
+                  <SectionTitle title="Who We Are" shouldHideMore />
                   <HtmlEditor
                     id={fieldId('description')}
                     value={values.description}

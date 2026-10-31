@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
 import { ButtonsGroup, EventTimeline, SectionTitle } from '@src/components';
-import type { EventBasic, HomeEventIdsMap, HomeEventsScope } from '@src/common-libs/types';
+import type { EventBasic, HomeEventsScope } from '@src/common-libs/types';
 import './home-upcoming-events.css';
 
-const HOME_EVENT_SCOPE_OPTIONS = [
-  { value: 'myInterests', label: 'My interests' },
-  { value: 'attending', label: 'Attending' },
-  { value: 'discover', label: 'Discover' },
+const HOME_PROFILE_EVENT_SCOPE_OPTIONS = [
+  { value: 'eventIdsForMe', label: 'For me' },
+  { value: 'eventIdsAttending', label: 'Attending' },
+  { value: 'eventIdsDiscover', label: 'Discover' },
 ] as const satisfies { value: HomeEventsScope; label: string }[];
 
 type HomeUpcomingEventsProps = {
   events: EventBasic[];
-  eventScopeIds: Record<HomeEventsScope, HomeEventIdsMap>;
+  eventScopeIds: Record<HomeEventsScope, string[]>;
 };
 
 export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEventsProps) {
@@ -20,11 +20,9 @@ export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEvents
   ));
 
   const filteredEvents = useMemo(
-    () => filterHomeEvents(events, eventScope, eventScopeIds),
+    () => events.filter(event => eventScopeIds[eventScope].includes(event.id)),
     [events, eventScope, eventScopeIds],
   );
-
-  const isEmpty = filteredEvents.length === 0;
 
   return (
     <section id="upcoming-events" className="home-upcoming-events">
@@ -34,42 +32,33 @@ export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEvents
         moreLabel="more events →"
       />
       <div className="home-upcoming-events__filters">
-        {HOME_EVENT_SCOPE_OPTIONS.map(option => (
-          <ButtonsGroup
-            key={option.value}
-            isSelected={eventScope === option.value}
-            onClick={() => setEventScope(option.value)}
-          >
-            {option.label} ({Object.keys(eventScopeIds[option.value]).length})
-          </ButtonsGroup>
-        ))}
+        {HOME_PROFILE_EVENT_SCOPE_OPTIONS.map(option => {
+          const count = eventScopeIds[option.value].length;
+
+          return (
+            <ButtonsGroup
+              key={option.value}
+              isSelected={eventScope === option.value}
+              onClick={() => setEventScope(option.value)}
+            >
+              {option.label}{count > 0 && ` (${count})`}
+            </ButtonsGroup>
+          );
+        })}
       </div>
-      {isEmpty ? (
+      {filteredEvents.length === 0 ? (
         <div className="home-upcoming-events__empty">No upcoming events</div>
       ) : (
         <EventTimeline events={filteredEvents} isHomeFeed />
       )}
-      <div
-        className="home-section__end"
-        data-section-id="upcoming-events"
-      />
     </section>
   );
 }
 
-function filterHomeEvents(
-  events: EventBasic[],
-  scope: HomeEventsScope,
-  eventScopeIds: Record<HomeEventsScope, HomeEventIdsMap>,
-): EventBasic[] {
-  const ids = eventScopeIds[scope];
-  return events.filter(event => event.id in ids);
-}
-
 function initialEventScope(
-  eventScopeIds: Record<HomeEventsScope, HomeEventIdsMap>,
+  eventScopeIds: Record<HomeEventsScope, string[]>,
 ): HomeEventsScope {
-  if (Object.keys(eventScopeIds.attending).length > 0) return 'attending';
-  if (Object.keys(eventScopeIds.myInterests).length > 0) return 'myInterests';
-  return 'discover';
+  if (eventScopeIds.eventIdsForMe.length > 0) return 'eventIdsForMe';
+
+  return 'eventIdsDiscover';
 }

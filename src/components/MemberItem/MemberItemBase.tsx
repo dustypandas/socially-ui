@@ -28,6 +28,29 @@ export function MemberItemBase({
   footer,
   isHomeFeed,
 }: MemberItemBaseProps) {
+  const content = (
+    <div className="member-item__content">
+      <div className="member-item__headline">
+        {headline ?? (
+          <span className="member-item__name">{member.label}</span>
+        )}
+      </div>
+      {questionAnswers && questionAnswers.length > 0 && (
+        <div className="member-item__details">
+          {questionAnswers.map(detail => (
+            <MemberItemDetailResponse
+              key={detail.question}
+              detail={detail}
+            />
+          ))}
+        </div>
+      )}
+      {engagementDetails && (
+        <MemberItemEngagement details={engagementDetails} />
+      )}
+    </div>
+  );
+
   return (
     <li
       className="member-item"
@@ -35,33 +58,31 @@ export function MemberItemBase({
       data-home-feed-subject={isHomeFeed ? member.id : undefined}
     >
       <div className="member-item__main">
-        <a href={MEMBER_PAGE_HREF} className="member-item__avatar-link" target="_blank">
-          <img
-            className="member-item__avatar"
-            src={member.imageUrl}
-            alt=""
-          />
-          <div className="member-item__content">
-            <div className="member-item__headline">
-              {headline ?? (
-                <span className="member-item__name">{member.label}</span>
-              )}
-            </div>
-            {questionAnswers && questionAnswers.length > 0 && (
-              <div className="member-item__details">
-                {questionAnswers.map(detail => (
-                  <MemberItemDetailResponse
-                    key={detail.question}
-                    detail={detail}
-                  />
-                ))}
-              </div>
-            )}
-            {engagementDetails && (
-              <MemberItemEngagement details={engagementDetails} />
-            )}
+        {isHomeFeed ? (
+          <div className="member-item__profile">
+            <a
+              href={MEMBER_PAGE_HREF}
+              className="member-item__avatar-link member-item__avatar-link--image"
+              target="_blank"
+            >
+              <img
+                className="member-item__avatar"
+                src={member.imageUrl}
+                alt=""
+              />
+            </a>
+            {content}
           </div>
-        </a>
+        ) : (
+          <a href={MEMBER_PAGE_HREF} className="member-item__avatar-link" target="_blank">
+            <img
+              className="member-item__avatar"
+              src={member.imageUrl}
+              alt=""
+            />
+            {content}
+          </a>
+        )}
         {actions}
       </div>
       {footer}

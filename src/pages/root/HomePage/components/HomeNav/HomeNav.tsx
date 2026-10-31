@@ -22,7 +22,7 @@ export function HomeNav({
   return (
     <nav className="home-nav">
       <p className="home-nav__welcome">
-        Welcome back, {firstName}
+        Welcome, {firstName}
       </p>
       <ul className="home-nav__list">
         {items.map(item => (

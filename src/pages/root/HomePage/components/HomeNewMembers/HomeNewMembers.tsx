@@ -23,10 +23,6 @@ export function HomeNewMembers({ members }: HomeNewMembersProps) {
           <MemberItemNew key={member.id} member={member} isHomeFeed />
         ))}
       </ul>
-      <div
-        className="home-section__end"
-        data-section-id="new-members"
-      />
     </section>
   );
 }

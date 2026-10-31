@@ -16,10 +16,6 @@ export function HomeFreshCommunities({ communities }: HomeFreshCommunitiesProps)
         moreLabel="more communities →"
       />
       <CommunitiesGrid communities={communities} isHomeFeed />
-      <div
-        className="home-section__end"
-        data-section-id="fresh-communities"
-      />
     </section>
   );
 }

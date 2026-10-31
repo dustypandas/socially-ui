@@ -10,9 +10,7 @@ export type HomeSectionId =
   | 'new-members'
   | 'popular-interests';
 
-export type HomeEventsScope = 'myInterests' | 'attending' | 'discover';
-
-export type HomeEventIdsMap = Record<string, true>;
+export type HomeEventsScope = 'eventIdsForMe' | 'eventIdsAttending' | 'eventIdsDiscover';
 
 export type LandingPageData = {
   popularInterests: InterestBasic[];
@@ -21,11 +19,23 @@ export type LandingPageData = {
 
 export type HomePageData = {
   firstName: string;
-  upcomingEvents: EventBasic[];
-  eventIdsByScope: Record<HomeEventsScope, HomeEventIdsMap>;
-  freshCommunities: CommunityBasic[];
-  newMembers: HomeFeedMember[];
-  popularInterests: HomeFeedInterest[];
+  events: {
+    items: EventBasic[];
+    keysByScope: Record<HomeEventsScope, string[]>;
+    seenKeys: string[];
+  };
+  communities: {
+    items: CommunityBasic[];
+    seenKeys: string[];
+  };
+  members: {
+    items: HomeFeedMember[];
+    seenKeys: string[];
+  };
+  interests: {
+    items: HomeFeedInterest[];
+    seenKeys: string[];
+  };
 };
 
 export type InterestsPageData = {

@@ -20,9 +20,14 @@ export function HomePopularInterests({ interests }: HomePopularInterestsProps) {
       />
       <ul className="home-popular-interests__list">
         {visibleInterests.map(interest => (
-          <li key={interest.label} className="home-popular-interests__item">
+          <li
+            key={interest.label}
+            className="home-popular-interests__item"
+            data-home-feed-type="interest"
+            data-home-feed-subject={interest.label}
+          >
             <a href="#/one-interest-ui" className="home-popular-interests__link">
-              #{interest.label} ({interest.followersCount})
+              #{interest.label} ({interest.followersCount ?? 0})
             </a>
             {interest.newFollowersCount != null && interest.newFollowersCount > 0 && (
               <div className="home-popular-interests__new-followers">
@@ -32,10 +37,6 @@ export function HomePopularInterests({ interests }: HomePopularInterestsProps) {
           </li>
         ))}
       </ul>
-      <div
-        className="home-section__end"
-        data-section-id="popular-interests"
-      />
     </section>
   );
 }

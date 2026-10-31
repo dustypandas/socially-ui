@@ -10,6 +10,11 @@ type CommunityCardProps = {
 };
 
 export function CommunityCard({ community, isHomeFeed }: CommunityCardProps) {
+  const MIN_COUNT_TO_SHOW_RATING = 10;
+  const ratingsLabel = community.ratingValue && community.ratingsCount >= MIN_COUNT_TO_SHOW_RATING
+    ? `${community.ratingValue} (${community.ratingsCount} ratings)`
+    : 'NEW';
+
   return (
     <a
       href={COMMUNITY_PAGE_HREF}
@@ -32,7 +37,7 @@ export function CommunityCard({ community, isHomeFeed }: CommunityCardProps) {
         <div className="community-card__row">
           <IconStar className="community-card__icon community-card__icon--rating" />
           <span className="community-card__text">
-            {community.ratingsCount ? community.ratingValue : 'NEW'} ({community.ratingsCount} ratings)
+            {ratingsLabel}
           </span>
         </div>
       </div>

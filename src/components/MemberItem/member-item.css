@@ -25,6 +25,22 @@
   @apply clickable-text;
 }
 
+.member-item__profile {
+  display: flex;
+  flex: 1;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.member-item__avatar-link--image {
+  flex: none;
+  transform-origin: center;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+}
+
 .member-item__avatar {
   display: block;
   margin-top: 0.25rem;

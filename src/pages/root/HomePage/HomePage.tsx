@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   ColumnsLayout,
   PageLayout,
@@ -12,7 +12,8 @@ import {
   HomeNewMembers,
   HomeUpcomingEvents,
 } from './components';
-import { useHomeResolveSections } from './hooks/useHomeResolveSections';
+import { useHomeSectionNav } from './hooks/useHomeSectionNav';
+import { useHomeSeenFeed } from './hooks/useHomeSeenFeed';
 import { getHomePageData, SESSION_SEEDS } from '@src/data';
 import { useSessionSeed } from '@src/providers/SessionProvider';
 import './home-page.css';
@@ -20,7 +21,6 @@ import './home-page.css';
 type HomeVisibleSection = {
   id: HomeSectionId;
   label: string;
-  count?: number;
   content: ReactNode;
 };
 
@@ -32,90 +32,110 @@ export function HomePage() {
     getHomePageData().then(setHomePageData);
   }, []);
 
-  const communities = homePageData?.freshCommunities ?? [];
-  const popularInterests = homePageData?.popularInterests ?? [];
-  const newMembers = homePageData?.newMembers ?? [];
+  return (
+    <PageLayout>
+      {homePageData && <HomeFeed initialData={homePageData} />}
+    </PageLayout>
+  );
+}
+
+function HomeFeed({ initialData }: { initialData: HomePageData }) {
+  const feedEvents = initialData.events.items;
+  const feedCommunities = initialData.communities.items;
+  const feedMembers = initialData.members.items;
+  const feedInterests = initialData.interests.items;
+
+  const sectionIds = useMemo(() => {
+    const ids: HomeSectionId[] = ['upcoming-events'];
+    if (feedCommunities.length > 0) ids.push('fresh-communities');
+    if (feedMembers.length > 0) ids.push('new-members');
+    if (feedInterests.length > 0) ids.push('popular-interests');
+    return ids;
+  }, [feedCommunities.length, feedMembers.length, feedInterests.length]);
+
+  const { activeSectionId, navigateToSection } = useHomeSectionNav(sectionIds);
+  const { itemIsSeen } = useHomeSeenFeed(sectionIds, {
+    seenEventKeys: initialData.events.seenKeys,
+    seenCommunityKeys: initialData.communities.seenKeys,
+    seenMemberKeys: initialData.members.seenKeys,
+    seenInterestKeys: initialData.interests.seenKeys,
+  }, activeSectionId);
 
   const visibleSections: HomeVisibleSection[] = [
     {
-      id: 'upcoming-events' as const,
+      id: 'upcoming-events',
       label: 'Upcoming events',
-      visible: true,
       content: (
         <HomeUpcomingEvents
-          events={homePageData?.upcomingEvents ?? []}
-          eventScopeIds={homePageData?.eventIdsByScope ?? {
-            myInterests: {},
-            attending: {},
-            discover: {},
-          }}
+          events={feedEvents}
+          eventScopeIds={initialData.events.keysByScope}
         />
       ),
     },
-    {
+    ...(feedCommunities.length > 0 ? [{
       id: 'fresh-communities' as const,
       label: 'Fresh communities',
-      visible: communities.length > 0,
-      count: communities.length,
-      content: <HomeFreshCommunities communities={communities} />,
-    },
-    {
+      content: <HomeFreshCommunities communities={feedCommunities} />,
+    }] : []),
+    ...(feedMembers.length > 0 ? [{
       id: 'new-members' as const,
       label: 'New members',
-      visible: newMembers.length > 0,
-      count: newMembers.length,
-      content: <HomeNewMembers members={newMembers} />,
-    },
-    {
+      content: <HomeNewMembers members={feedMembers} />,
+    }] : []),
+    ...(feedInterests.length > 0 ? [{
       id: 'popular-interests' as const,
       label: 'Popular interests',
-      visible: popularInterests.length > 0,
-      count: popularInterests.length,
-      content: <HomePopularInterests interests={popularInterests} />,
-    },
-  ]
-    .filter(section => section.visible)
-    .map(({ visible, ...section }) => {
-      void visible;
-      return section;
+      content: <HomePopularInterests interests={feedInterests} />,
+    }] : []),
+  ];
+
+  const navItems: HomeNavItem[] = visibleSections
+    .map(section => {
+      if (section.id === 'upcoming-events') {
+        const { eventIdsForMe } = initialData.events.keysByScope;
+        const forMeEvents = feedEvents.filter(event => eventIdsForMe.includes(event.id));
+        const seenCount = forMeEvents.filter(event => itemIsSeen('event', event.id)).length;
+        return { id: section.id, label: section.label, count: getUnseenCount(forMeEvents.length, seenCount) };
+      }
+      if (section.id === 'fresh-communities') {
+        const seenCount = feedCommunities.filter(community => itemIsSeen('community', community.id)).length;
+        return { id: section.id, label: section.label, count: getUnseenCount(feedCommunities.length, seenCount) };
+      }
+      if (section.id === 'new-members') {
+        const seenCount = feedMembers.filter(member => itemIsSeen('member', member.id)).length;
+        return { id: section.id, label: section.label, count: getUnseenCount(feedMembers.length, seenCount) };
+      }
+      const seenCount = feedInterests.filter(interest => itemIsSeen('interest', interest.label)).length;
+      return { id: section.id, label: section.label, count: getUnseenCount(feedInterests.length, seenCount) };
     });
 
-  const sectionIds = visibleSections.map(section => section.id);
-
-  const { activeSectionId, navigateToSection, isResolved } = useHomeResolveSections(sectionIds);
-
-  const navItemsWithCounts: HomeNavItem[] = visibleSections.map(section => ({
-    id: section.id,
-    label: section.label,
-    count: section.count !== undefined && !isResolved(section.id)
-      ? section.count
-      : undefined,
-  }));
-
   return (
-    <PageLayout>
-      <section className="home-page">
-        <div id="home-top" />
-        <div className="width-container">
-          <ColumnsLayout>
-            <ColumnsLayout.Aside sticky  asideWidth="max(250px, 25%)">
-              <HomeNav
-                firstName={homePageData?.firstName ?? ''}
-                items={navItemsWithCounts}
-                activeSectionId={activeSectionId}
-                onNavigate={navigateToSection}
-              />
-            </ColumnsLayout.Aside>
-            <ColumnsLayout.Main>
-              <div className="home-page__main">
-                {visibleSections.map(section => (
-                  <Fragment key={section.id}>{section.content}</Fragment>
-                ))}
-              </div>
-            </ColumnsLayout.Main>
-          </ColumnsLayout>
-        </div>
-      </section>
-    </PageLayout>
+    <section className="home-page">
+      <div id="home-top" />
+      <div className="width-container">
+        <ColumnsLayout>
+          <ColumnsLayout.Aside sticky asideWidth="max(230px, 23%)">
+            <HomeNav
+              firstName={initialData.firstName}
+              items={navItems}
+              activeSectionId={activeSectionId}
+              onNavigate={navigateToSection}
+            />
+          </ColumnsLayout.Aside>
+          <ColumnsLayout.Main>
+            <div className="home-page__main">
+              {visibleSections.map(section => (
+                <Fragment key={section.id}>{section.content}</Fragment>
+              ))}
+            </div>
+          </ColumnsLayout.Main>
+        </ColumnsLayout>
+      </div>
+    </section>
   );
+
+  function getUnseenCount(count: number, seenCount: number) {
+    const remainingCount = count - seenCount;
+    return remainingCount > 0 ? remainingCount : undefined;
+  }
 }

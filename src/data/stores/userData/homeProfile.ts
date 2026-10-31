@@ -1,27 +1,25 @@
 import { communities, members, toMemberAvatar } from '../dummyData.ts';
-import type { CommunityBasic, HomeEventIdsMap, HomeFeedMember, HomeSectionId } from '@src/common-libs/types';
+import type { CommunityBasic, HomeFeedMember } from '@src/common-libs/types';
 
-export const tempResolvedHomeSections: HomeSectionId[] = [];
+export const homeEventIdsForMe: string[] = [
+  'lightning-talks',
+  'open-mic-storytelling',
+  'urban-sketching',
+  'open-air-lindy-hop-class',
+  'wine-tasting-event',
+];
 
-export const homeMyInterestsEventIdsMap: HomeEventIdsMap = {
-  'lightning-talks': true,
-  'open-mic-storytelling': true,
-  'urban-sketching': true,
-  'open-air-lindy-hop-class': true,
-  'wine-tasting-event': true,
-};
+export const homeEventIdsAttending: string[] = [
+  'lightning-talks',
+  'open-mic-storytelling',
+];
 
-export const homeAttendingEventIdsMap: HomeEventIdsMap = {
-  'lightning-talks': true,
-  'open-mic-storytelling': true,
-};
-
-export const homeDiscoverEventIdsMap: HomeEventIdsMap = {
-  'psychedelic-sharing-circle': true,
-  'urban-sketching': true,
-  'open-air-lindy-hop-class': true,
-  'wine-tasting-event': true,
-};
+export const homeEventIdsDiscover: string[] = [
+  'psychedelic-sharing-circle',
+  'urban-sketching',
+  'open-air-lindy-hop-class',
+  'wine-tasting-event',
+];
 
 export const homeFreshCommunities: CommunityBasic[] = [
   'community-new-1',

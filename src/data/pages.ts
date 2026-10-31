@@ -2,9 +2,9 @@ import { ORGANISERS } from './stores/dummyData.ts'; // pages shouldn't import an
 import type { CommunitiesPageData, CommunityPageData, EventPageData, EventsPageData, HomePageData, InterestPageData, InterestsPageData, LandingPageData, MemberPageData } from '@src/common-libs/types';
 import type { CommunityScope } from '@src/common-libs/helpers';
 import {
-  homeAttendingEventIdsMap,
-  homeDiscoverEventIdsMap,
-  homeMyInterestsEventIdsMap,
+  homeEventIdsAttending,
+  homeEventIdsDiscover,
+  homeEventIdsForMe,
   sessionUser,
   tempEventReviewedMap,
 } from './stores/userData/index.ts';
@@ -37,6 +37,7 @@ import {
   getMaxFollowedInterests,
   getOneInterest,
 } from './queries/interests.ts';
+import { getHomeSeenKeys } from './queries/home.ts';
 import { getAttendeesForOneEvent, getHomeNewMembers, getPageDataForOneMember } from './queries/members.ts';
 import { getReviewsForOneEvent } from './queries/reviews.ts';
 
@@ -57,17 +58,31 @@ export async function getHomePageData(): Promise<HomePageData> {
     getHomeProfilePopularInterests(),
   ]);
 
+  const seenKeys = getHomeSeenKeys();
+
   return {
     firstName: sessionUser.firstName,
-    upcomingEvents,
-    eventIdsByScope: {
-      myInterests: homeMyInterestsEventIdsMap,
-      attending: homeAttendingEventIdsMap,
-      discover: homeDiscoverEventIdsMap,
+    events: {
+      items: upcomingEvents,
+      keysByScope: {
+        eventIdsForMe: homeEventIdsForMe,
+        eventIdsAttending: homeEventIdsAttending,
+        eventIdsDiscover: homeEventIdsDiscover,
+      },
+      seenKeys: seenKeys.seenEventKeys,
     },
-    freshCommunities,
-    newMembers,
-    popularInterests,
+    communities: {
+      items: freshCommunities,
+      seenKeys: seenKeys.seenCommunityKeys,
+    },
+    members: {
+      items: newMembers,
+      seenKeys: seenKeys.seenMemberKeys,
+    },
+    interests: {
+      items: popularInterests,
+      seenKeys: seenKeys.seenInterestKeys,
+    },
   };
 }
 

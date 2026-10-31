@@ -1,7 +1,7 @@
 import { events, eventsForOneInterest, futureEventsForOneCommunity, ORGANISERS, pastEventsForOneCommunity, reviewsForOneEvent } from '../../stores/dummyData.ts';
 import { sessionState, tempEventStatusesMap } from '../../stores/userData/index.ts';
 import type { EventBasic, EventComplete, EventViewerStatus } from '@src/common-libs/types';
-import { type EventsFilterParams, shuffleArray } from '@src/common-libs/helpers';
+import type { EventsFilterParams } from '@src/common-libs/helpers';
 import { getSessionCommunityStatus } from '../communities.ts';
 import { filterEvents } from './filters.ts';
 
@@ -17,10 +17,9 @@ export async function getFilteredEvents(params: EventsFilterParams): Promise<Eve
 export async function getHomeUpcomingEvents(): Promise<EventBasic[]> {
   const MAX_HOME_UPCOMING_EVENTS = 8;
 
-  return shuffleArray([...events]
+  return [...events]
     .sort((a, b) => a.startTime.valueOf() - b.startTime.valueOf())
-    .slice(0, MAX_HOME_UPCOMING_EVENTS),
-  );
+    .slice(0, MAX_HOME_UPCOMING_EVENTS);
 }
 
 export async function getEventsForOneInterest(): Promise<EventBasic[]> {

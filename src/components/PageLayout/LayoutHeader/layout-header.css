@@ -57,11 +57,14 @@
   @apply clickable-text--muted;
 }
 
+.layout-header__nav-link--mobile-only {
+  display: none;
+}
+
 .layout-header__nav-link--button {
   border: none;
   background: transparent;
   cursor: pointer;
-  padding: 0;
 }
 
 .layout-header__join-link {
@@ -74,18 +77,81 @@
   }
 }
 
-.layout-header__profile {
-  display: flex;
-  align-items: center;
+.layout-header__account {
+  position: relative;
   flex-shrink: 0;
-  text-decoration: none;
 }
 
-.layout-header__profile-icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--global-purple);
-  padding-bottom: 0.125rem;
+.layout-header__account-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transform-origin: center;
+  transform: scale(1);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.03);
+  }
+}
+
+.layout-header__account-link-mobile-only {
+  display: none;
+}
+
+.layout-header__account-photo,
+.layout-header__account-initials {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 100%;
+}
+
+.layout-header__account-photo {
+  display: block;
+  object-fit: cover;
+  background-color: var(--global-text-bg);
+}
+
+.layout-header__account-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--light-shadow);
+  color: var(--global-text-muted);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.layout-header__account-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: theme(--z-index-page-layout-header-nav);
+  display: flex;
+  flex-direction: column;
+  min-width: 9rem;
+  border-bottom: 1px solid var(--light-shadow);
+  @apply texture-bg;
+  @apply header-shadow;
+}
+
+.layout-header__account-item {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  white-space: nowrap;
+  @apply courier-inline;
+  @apply clickable-text--muted;
 }
 
 .layout-header__menu-toggle {
@@ -145,6 +211,19 @@
 }
 
 @media (max-width: theme(--breakpoint-md)) {
+  .layout-header__account {
+    order: -1;
+  }
+
+  .layout-header__account-link-mobile-only {
+    display: flex;
+  }
+
+  .layout-header__account-menu-button,
+  .layout-header__account-menu {
+    display: none;
+  }
+
   .layout-header__menu-toggle {
     display: flex;
   }
@@ -174,6 +253,10 @@
     padding: 0.5rem 1rem;
     @apply courier-inline-extra-padding;
     text-align: center;
+  }
+
+  .layout-header__nav-link--mobile-only {
+    display: block;
   }
 
   .layout-header__join-btn {

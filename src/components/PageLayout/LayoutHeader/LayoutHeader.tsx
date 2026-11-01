@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import IconUser from '@src/assets/icon-user-outline.svg?react';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
 import { useSession } from '@src/providers/SessionProvider';
 import './layout-header.css';
@@ -31,25 +30,27 @@ export function LayoutHeader({
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { logout, sessionUser } = useSession();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const isLoggedOut = variant === 'loggedOut';
-  const isLoggedIn = variant === 'loggedIn';
+  const isLoggedIn = variant === 'loggedIn' && sessionUser != null;
   const profileHref = sessionUser ? `#/members/${sessionUser.slug}` : '#/one-member-ui';
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX}px)`);
 
-    const handleViewportChange = () => {
+    function handleViewportChange() {
       if (!mediaQuery.matches) {
-        setIsMenuOpen(false);
+        setIsMobileMenuOpen(false);
       }
-    };
+    }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
+    function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setIsMenuOpen(false);
+        setIsMobileMenuOpen(false);
+        setIsAccountMenuOpen(false);
       }
-    };
+    }
 
     mediaQuery.addEventListener('change', handleViewportChange);
     window.addEventListener('keydown', handleKeyDown);
@@ -60,27 +61,10 @@ export function LayoutHeader({
     };
   }, []);
 
-  const closeMenu = () => setIsMenuOpen(false);
-
-  const handleLogout = async () => {
-    closeMenu();
-    await logout();
-    if (pathname === '/home-ui') {
-      navigate('/landing-ui');
-    }
-  };
-
-  const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isHomePage) {
-      event.preventDefault();
-      smoothScrollToSection('home-top');
-    }
-  };
-
   return (
     <header className={[
       'layout-header',
-      isMenuOpen && 'layout-header--menu-open',
+      isMobileMenuOpen && 'layout-header--menu-open',
     ].filter(Boolean).join(' ')}>
       <div className="layout-header__container width-container">
         <a
@@ -98,7 +82,7 @@ export function LayoutHeader({
           <button
             type="button"
             className="layout-header__menu-toggle"
-            onClick={() => setIsMenuOpen(open => !open)}
+            onClick={toggleMobileMenu}
           >
             <span className="layout-header__menu-icon" />
           </button>
@@ -108,7 +92,7 @@ export function LayoutHeader({
                 key={link.label}
                 href={link.href}
                 className="layout-header__nav-link"
-                onClick={closeMenu}
+                onClick={closeMobileMenu}
               >
                 {link.label}
               </a>
@@ -117,7 +101,7 @@ export function LayoutHeader({
               <a
                 href="#/signup-ui"
                 className="layout-header__join-link"
-                onClick={closeMenu}
+                onClick={closeMobileMenu}
               >
                 Join us
               </a>
@@ -125,20 +109,111 @@ export function LayoutHeader({
             {isLoggedIn && (
               <button
                 type="button"
-                className="layout-header__nav-link layout-header__nav-link--button"
+                className="layout-header__nav-link layout-header__nav-link--mobile-only layout-header__nav-link--button"
                 onClick={handleLogout}
               >
                 Log out
               </button>
             )}
           </nav>
-          {isLoggedIn && (
-            <a href={profileHref} className="layout-header__profile" onClick={closeMenu}>
-              <IconUser className="layout-header__profile-icon" />
-            </a>
+          {isLoggedIn && sessionUser && (
+            <div className="layout-header__account">
+              <a
+                href={profileHref}
+                className="layout-header__account-button layout-header__account-link-mobile-only"
+                onClick={closeMobileMenu}
+              >
+                {accountAvatar()}
+              </a>
+              <button
+                type="button"
+                className="layout-header__account-button layout-header__account-menu-button"
+                onClick={toggleAccountMenu}
+              >
+                {accountAvatar()}
+              </button>
+              {isAccountMenuOpen && (
+                <div className="layout-header__account-menu">
+                  <a
+                    href={profileHref}
+                    className="layout-header__account-item"
+                    onClick={closeAccountMenu}
+                  >
+                    My profile
+                  </a>
+                  <button
+                    type="button"
+                    className="layout-header__account-item"
+                    onClick={handleLogout}
+                  >
+                    Log out
+                  </button>
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>
     </header>
   );
+
+  function accountAvatar() {
+    if (!sessionUser) return null;
+    if (sessionUser.imageUrl) {
+      return (
+        <img
+          className="layout-header__account-photo"
+          src={sessionUser.imageUrl}
+          alt={sessionUser.label}
+        />
+      );
+    }
+
+    return (
+      <span className="layout-header__account-initials">
+        {getNameInitials(sessionUser.label)}
+      </span>
+    );
+  }
+
+  function toggleAccountMenu() {
+    setIsAccountMenuOpen(isOpen => !isOpen);
+    setIsMobileMenuOpen(false);
+  }
+
+  function toggleMobileMenu() {
+    setIsMobileMenuOpen(isOpen => !isOpen);
+    setIsAccountMenuOpen(false);
+  }
+
+  function closeAccountMenu() {
+    setIsAccountMenuOpen(false);
+  }
+
+  function closeMobileMenu() {
+    setIsMobileMenuOpen(false);
+  }
+
+  function handleLogoClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (isHomePage) {
+      event.preventDefault();
+      smoothScrollToSection('home-top');
+    }
+  }
+
+  async function handleLogout() {
+    closeAccountMenu();
+    closeMobileMenu();
+    await logout();
+    if (pathname === '/home-ui') {
+      navigate('/landing-ui');
+    }
+  }
+}
+
+function getNameInitials(label: string) {
+  const parts = label.trim().split(/\s+/).filter(Boolean);
+  const first = parts[0]?.charAt(0) ?? '';
+  const last = parts.length > 1 ? parts[parts.length - 1]?.charAt(0) ?? '' : '';
+  return `${first}${last}`.toUpperCase();
 }

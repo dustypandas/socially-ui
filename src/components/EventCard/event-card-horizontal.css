@@ -18,14 +18,6 @@
   padding: 0.875rem 1rem;
 }
 
-.event-card-horizontal__time {
-  margin: 0;
-  color: var(--global-text-muted);
-  font-family: 'Courier Prime', monospace;
-  font-size: var(--font-size-sm);
-  line-height: 1.5;
-}
-
 .event-card-horizontal__title {
   flex: 1;
   margin: 0;
@@ -116,7 +108,7 @@
 }
 
 .event-card-horizontal__image {
-  width: 11rem;
+  width: 10.4375rem;
   height: 10.4375rem;
   flex-shrink: 0;
   object-fit: cover;

@@ -9,10 +9,12 @@ export const homeEventIdsForMe: string[] = [
   'wine-tasting-event',
 ];
 
-export const homeEventIdsAttending: string[] = [
-  'lightning-talks',
-  'open-mic-storytelling',
-];
+export const homeAttendingEventStatuses: Record<string, 'attending' | 'late'> = {
+  'lightning-talks': 'attending',
+  'open-mic-storytelling': 'late',
+};
+
+export const homeEventIdsAttending: string[] = Object.keys(homeAttendingEventStatuses);
 
 export const homeEventIdsDiscover: string[] = [
   'psychedelic-sharing-circle',

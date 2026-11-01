@@ -1,4 +1,4 @@
-import type { EventAttendeesSummary } from '@src/common-libs/types';
+import type { EventAttendeeStatus, EventAttendeesSummary } from '@src/common-libs/types';
 
 export function getAttendeesLabel(attendees: EventAttendeesSummary): string {
   const { attendeesCount: count, visibleAttendees: avatars } = attendees;
@@ -24,6 +24,27 @@ export function getAttendeesLabel(attendees: EventAttendeesSummary): string {
   if (hiddenCount === 1) return '+1 other going';
   return `+${hiddenCount} others going`;
 }
+
+const RATING_COUNT_THRESHOLDS = [1000, 700, 500, 400, 300, 200, 100, 70, 50, 30, 10];
+
+export function getRatingCountsLabel(ratingsCount: number): string {
+  const threshold = RATING_COUNT_THRESHOLDS.find(bucket => ratingsCount >= bucket);
+
+  if (threshold == null) {
+    return `${ratingsCount} ratings`;
+  }
+
+  return `${threshold}+ ratings`;
+}
+
+export function getEventStatusLabel(
+  status: EventAttendeeStatus | null | undefined,
+): string | null {
+  if (status === 'waitlisted') return 'waitlisted';
+  if (status === 'attending') return 'going';
+  if (status === 'late') return 'arriving late';
+  return null;
+}
   
 export function getEventTimelineLabel(startTime: Date) {
   const weekdayLabel = startTime.toLocaleDateString('en-US', {
@@ -43,6 +64,10 @@ export function getEventTimelineLabel(startTime: Date) {
     primaryLabel: `${weekdayLabel} ${day} ${monthLabel}`,
     yearLabel,
   };
+}
+
+export function getEventTimelineDayKey(startTime: Date) {
+  return `${startTime.getFullYear()}-${startTime.getMonth()}-${startTime.getDate()}`;
 }
 
 export function getEventTimeLabel(startTime: Date) {

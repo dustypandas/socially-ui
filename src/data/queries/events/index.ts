@@ -17,21 +17,38 @@ export async function getFilteredEvents(params: EventsFilterParams): Promise<Eve
 export async function getHomeUpcomingEvents(): Promise<EventBasic[]> {
   const MAX_HOME_UPCOMING_EVENTS = 8;
 
-  return [...events]
-    .sort((a, b) => a.startTime.valueOf() - b.startTime.valueOf())
-    .slice(0, MAX_HOME_UPCOMING_EVENTS);
+  return withAttendeeStatus(
+    [...events]
+      .sort((a, b) => a.startTime.valueOf() - b.startTime.valueOf())
+      .slice(0, MAX_HOME_UPCOMING_EVENTS),
+    tempEventStatusesMap,
+  );
 }
 
 export async function getEventsForOneInterest(): Promise<EventBasic[]> {
-  return eventsForOneInterest;
+  return withAttendeeStatus(eventsForOneInterest, tempEventStatusesMap);
 }
 
 export async function getFutureEventsForOneCommunity(): Promise<EventBasic[]> {
-  return futureEventsForOneCommunity;
+  return withAttendeeStatus(futureEventsForOneCommunity, tempEventStatusesMap);
 }
 
 export async function getPastEventsForOneCommunity(): Promise<EventBasic[]> {
-  return pastEventsForOneCommunity;
+  return withAttendeeStatus(pastEventsForOneCommunity, tempEventStatusesMap);
+}
+
+export function withAttendeeStatus(
+  events: EventBasic[],
+  statusByEventId: { [eventId: string]: EventViewerStatus | undefined },
+): EventBasic[] {
+  return events.map(event => {
+    const status = statusByEventId[event.id];
+    if (status !== 'attending' && status !== 'late' && status !== 'waitlisted') {
+      return event;
+    }
+
+    return { ...event, attendeeStatus: status };
+  });
 }
 
 export async function getOneEvent(): Promise<EventComplete> {

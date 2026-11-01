@@ -5,7 +5,7 @@ import './home-upcoming-events.css';
 
 const HOME_PROFILE_EVENT_SCOPE_OPTIONS = [
   { value: 'eventIdsForMe', label: 'For me' },
-  { value: 'eventIdsAttending', label: 'Attending' },
+  { value: 'eventIdsAttending', label: 'Going' },
   { value: 'eventIdsDiscover', label: 'Discover' },
 ] as const satisfies { value: HomeEventsScope; label: string }[];
 

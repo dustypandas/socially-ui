@@ -2,6 +2,7 @@ import { ORGANISERS } from './stores/dummyData.ts'; // pages shouldn't import an
 import type { CommunitiesPageData, CommunityPageData, EventPageData, EventsPageData, HomePageData, InterestPageData, InterestsPageData, LandingPageData, MemberPageData } from '@src/common-libs/types';
 import type { CommunityScope } from '@src/common-libs/helpers';
 import {
+  homeAttendingEventStatuses,
   homeEventIdsAttending,
   homeEventIdsDiscover,
   homeEventIdsForMe,
@@ -26,6 +27,7 @@ import {
   getOneEvent,
   getPastEventsForOneCommunity,
   getSessionEventStatus,
+  withAttendeeStatus,
 } from './queries/events/index.ts';
 import {
   getFilteredInterests,
@@ -63,7 +65,7 @@ export async function getHomePageData(): Promise<HomePageData> {
   return {
     firstName: sessionUser.firstName,
     events: {
-      items: upcomingEvents,
+      items: withAttendeeStatus(upcomingEvents, homeAttendingEventStatuses),
       keysByScope: {
         eventIdsForMe: homeEventIdsForMe,
         eventIdsAttending: homeEventIdsAttending,

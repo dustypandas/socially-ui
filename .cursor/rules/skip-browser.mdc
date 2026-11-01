@@ -1,0 +1,10 @@
+---
+description: Do not open a browser to verify changes in this project
+alwaysApply: true
+---
+
+# Skip the browser
+
+Do not open a browser, start a dev server, or drive the app to verify a change.
+
+Lint and typecheck are the checks after an implementation. Open the app only when the user asks.

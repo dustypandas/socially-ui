@@ -2,6 +2,7 @@ import IconGroup from '@src/assets/icon-group-outline.svg?react';
 import IconStar from '@src/assets/icon-star.svg?react';
 import { COMMUNITY_PAGE_HREF } from '@src/common-libs/helpers';
 import type { CommunityBasic } from '@src/common-libs/types';
+import { getRatingCountsLabel } from '@src/helpers/labelHelpers';
 import './community-card.css';
 
 type CommunityCardProps = {
@@ -12,7 +13,7 @@ type CommunityCardProps = {
 export function CommunityCard({ community, isHomeFeed }: CommunityCardProps) {
   const MIN_COUNT_TO_SHOW_RATING = 10;
   const ratingsLabel = community.ratingValue && community.ratingsCount >= MIN_COUNT_TO_SHOW_RATING
-    ? `${community.ratingValue} (${community.ratingsCount} ratings)`
+    ? `${community.ratingValue} (${getRatingCountsLabel(community.ratingsCount)})`
     : 'NEW';
 
   return (

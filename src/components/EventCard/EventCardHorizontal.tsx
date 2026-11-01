@@ -1,7 +1,8 @@
+import IconTime from '@src/assets/icon-time-outline.svg?react';
 import IconMapMarker from '@src/assets/icon-map-marker-outline.svg?react';
 import IconStar from '@src/assets/icon-star.svg?react';
 import type { EventBasic, MemberAvatar } from '@src/common-libs/types';
-import { getAttendeesLabel } from '@src/helpers/labelHelpers.js';
+import { getAttendeesLabel, getDateAndTimeLabels, getEventStatusLabel, getRatingCountsLabel } from '@src/helpers/labelHelpers.js';
 import './event-card-horizontal.css';
 
 type EventCardHorizontalProps = {
@@ -9,25 +10,38 @@ type EventCardHorizontalProps = {
 };
 
 export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
-  const ratingLabel = `${event.ratingValue} (${event.ratingsCount} ratings)`;
+  const { timeLabel } = getDateAndTimeLabels(event.startTime);
+  const statusLabel = getEventStatusLabel(event.attendeeStatus);
+  const ratingLabel = `${event.ratingValue} (${getRatingCountsLabel(event.ratingsCount)})`;
   const attendeesLabel = getAttendeesLabel(event.attendeesSummary);
 
   return (
     <a href="#/one-event-ui" className="event-card-horizontal" target="_blank">
       <div className="event-card-horizontal__body">
-        <h3 className="event-card-horizontal__title">
-          {event.title}
-        </h3>
+        <div className="event-card-horizontal__row">
+          <h3 className="event-card-horizontal__title">
+            {event.title}
+          </h3>
+          {statusLabel && (
+            <span className={`event-card-horizontal__text-right event-card-horizontal__status event-card-horizontal__status--${event.attendeeStatus}`}>
+              {statusLabel}
+            </span>
+          )}
+        </div>
+        <div className="event-card-horizontal__row">
+          <IconTime className="event-card-horizontal__icon" />
+          <span className="event-card-horizontal__text">
+            {timeLabel}
+          </span>
+          <span className="event-card-horizontal__text-right">
+            <IconStar className="event-card-horizontal__icon event-card-horizontal__icon--rating" />
+            {ratingLabel}
+          </span>
+        </div>
         <div className="event-card-horizontal__row">
           <IconMapMarker className="event-card-horizontal__icon event-card-horizontal__icon--location" />
           <span className="event-card-horizontal__text">
             {event.mapLocation.label}
-          </span>
-        </div>
-        <div className="event-card-horizontal__row">
-          <IconStar className="event-card-horizontal__icon event-card-horizontal__icon--rating" />
-          <span className="event-card-horizontal__text">
-            {ratingLabel}
           </span>
         </div>
         {event.attendeesSummary.visibleAttendees.length > 0 && (
@@ -46,6 +60,11 @@ export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
             <div className="event-card-horizontal__attendees-label">
               {attendeesLabel}
             </div>
+          </div>
+        )}
+        {event.descriptionText && (
+          <div className="event-card-horizontal__description">
+            {event.descriptionText}
           </div>
         )}
       </div>

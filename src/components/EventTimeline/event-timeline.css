@@ -5,26 +5,30 @@
   padding: 0.25rem 0 0;
 }
 
+.event-timeline__one-day {
+  position: relative;
+}
+
+.event-timeline__day-line {
+  position: absolute;
+  top: 1rem;
+  left: 0.25rem;
+  bottom: 0;
+  border-left: 0.125rem dashed var(--light-shadow);
+}
+
 .event-timeline__item {
   position: relative;
   padding-left: 1.5rem;
   padding-bottom: 1.5rem;
-
-  &:last-child {
-    padding-bottom: 0.5rem;
-  }
 
   .event-card-horizontal {
     margin-left: 0.25rem;
   }
 }
 
-.event-timeline__item-line {
-  position: absolute;
-  top: 1rem;
-  left: 0.25rem;
-  bottom: 0;
-  border-left: 0.125rem dashed var(--light-shadow);
+.event-timeline__one-day:last-child .event-timeline__item:last-child {
+  padding-bottom: 0.5rem;
 }
 
 .event-timeline__item-header {

@@ -1,5 +1,5 @@
 import type { MemberAvatar } from './member.ts';
-import type { EventVisibilityOption, MapLocation, Venue } from './primitives.ts';
+import type { EventAttendeeStatus, EventVisibilityOption, MapLocation, Venue } from './primitives.ts';
 
 export type EventLink = {
   id: string;
@@ -24,6 +24,7 @@ export type EventBasic =
   attendeesSummary: EventAttendeesSummary;
   ratingValue: number;
   ratingsCount: number;
+  attendeeStatus?: Extract<EventAttendeeStatus, 'attending' | 'late' | 'waitlisted'>;
 };
 
 export type EventComplete = EventBasic & {

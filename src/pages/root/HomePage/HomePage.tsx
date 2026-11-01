@@ -95,18 +95,18 @@ function HomeFeed({ initialData }: { initialData: HomePageData }) {
         const { eventIdsForMe } = initialData.events.keysByScope;
         const forMeEvents = feedEvents.filter(event => eventIdsForMe.includes(event.id));
         const seenCount = forMeEvents.filter(event => itemIsSeen('event', event.id)).length;
-        return { id: section.id, label: section.label, count: getUnseenCount(forMeEvents.length, seenCount) };
+        return { id: section.id, label: section.label, unseenCount: getUnseenCount(forMeEvents.length, seenCount) };
       }
       if (section.id === 'fresh-communities') {
         const seenCount = feedCommunities.filter(community => itemIsSeen('community', community.id)).length;
-        return { id: section.id, label: section.label, count: getUnseenCount(feedCommunities.length, seenCount) };
+        return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedCommunities.length, seenCount) };
       }
       if (section.id === 'new-members') {
         const seenCount = feedMembers.filter(member => itemIsSeen('member', member.id)).length;
-        return { id: section.id, label: section.label, count: getUnseenCount(feedMembers.length, seenCount) };
+        return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedMembers.length, seenCount) };
       }
       const seenCount = feedInterests.filter(interest => itemIsSeen('interest', interest.label)).length;
-      return { id: section.id, label: section.label, count: getUnseenCount(feedInterests.length, seenCount) };
+      return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedInterests.length, seenCount) };
     });
 
   return (
@@ -117,7 +117,7 @@ function HomeFeed({ initialData }: { initialData: HomePageData }) {
           <ColumnsLayout.Aside sticky asideWidth="max(230px, 23%)">
             <HomeNav
               firstName={initialData.firstName}
-              items={navItems}
+              navItems={navItems}
               activeSectionId={activeSectionId}
               onNavigate={navigateToSection}
             />

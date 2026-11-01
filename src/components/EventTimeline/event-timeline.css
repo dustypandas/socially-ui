@@ -14,7 +14,10 @@
   top: 1rem;
   left: 0.25rem;
   bottom: 0;
-  border-left: 0.125rem dashed var(--light-shadow);
+  @apply marker-line;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
 }
 
 .event-timeline__item {
@@ -61,8 +64,5 @@
 }
 
 .event-timeline__item-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  background-color: var(--global-text-light);
-  border-radius: 100%;
+  @apply marker-dot;
 }

@@ -3,19 +3,19 @@ import './home-nav.css';
 export type HomeNavItem = {
   id: string;
   label: string;
-  count?: number;
+  unseenCount?: number;
 };
 
 type HomeNavProps = {
   firstName: string;
-  items: HomeNavItem[];
+  navItems: HomeNavItem[];
   activeSectionId: string;
   onNavigate: (sectionId: string) => void;
 };
 
 export function HomeNav({
   firstName,
-  items,
+  navItems,
   activeSectionId,
   onNavigate,
 }: HomeNavProps) {
@@ -25,13 +25,14 @@ export function HomeNav({
         Welcome, {firstName}
       </p>
       <ul className="home-nav__list">
-        {items.map(item => (
+        {navItems.map(item => (
           <li key={item.id} className="home-nav__item">
             <a
               href={`#${item.id}`}
               className={[
                 'home-nav__link',
                 activeSectionId === item.id && 'home-nav__link--active',
+                !!item.unseenCount && 'home-nav__link--unseen',
               ].filter(Boolean).join(' ')}
               onClick={(event) => {
                 event.preventDefault();
@@ -39,8 +40,8 @@ export function HomeNav({
               }}
             >
               <span className="home-nav__link-label">{item.label}</span>
-              {item.count !== undefined && item.count > 0 && (
-                <span className="badge-num">{item.count}</span>
+              {!!item.unseenCount && (
+                <span className="badge-num">{item.unseenCount}</span>
               )}
             </a>
           </li>

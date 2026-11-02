@@ -68,7 +68,7 @@
 }
 
 .home-nav__link--unseen::before {
-  background-color: var(--global-purple);
+  background-color: var(--global-btn-purple);
 }
 
 .home-nav__link--active {

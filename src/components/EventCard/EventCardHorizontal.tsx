@@ -1,8 +1,9 @@
+// import IconCheckOutline from '@src/assets/icon-check-outline.svg?react';
 import IconTime from '@src/assets/icon-time-outline.svg?react';
 import IconMapMarker from '@src/assets/icon-map-marker-outline.svg?react';
 import IconStar from '@src/assets/icon-star.svg?react';
-import type { EventBasic, MemberAvatar } from '@src/common-libs/types';
-import { getAttendeesLabel, getDateAndTimeLabels, getEventStatusLabel, getRatingCountsLabel } from '@src/helpers/labelHelpers.js';
+import type { EventAttendeeStatus, EventBasic, MemberAvatar } from '@src/common-libs/types';
+import { getAttendeesLabel, getDateAndTimeLabels, getRatingCountsLabel } from '@src/helpers/labelHelpers.js';
 import './event-card-horizontal.css';
 
 type EventCardHorizontalProps = {
@@ -68,7 +69,34 @@ export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
           </div>
         )}
       </div>
-      <img className="event-card-horizontal__image" src={event.imageUrl} alt="" />
+      <div className="event-card-horizontal__image-wrapper">
+        <img className="event-card-horizontal__image" src={event.imageUrl} alt="" />
+      </div>
     </a>
   );
+}
+
+function getEventStatusLabel(
+  status: EventAttendeeStatus | null | undefined,
+) {
+  if (status !== 'waitlisted' && status !== 'attending' && status !== 'late') {
+    return null;
+  }
+
+  const label = status === 'attending'
+    ? 'I\'m going'
+    : status === 'late'
+      ? 'arriving late'
+      : 'waitlisted';
+  // const shouldShowStatusIcon = status === 'attending' || status === 'late';
+
+  // return (
+  //   <>
+  //     {shouldShowStatusIcon && (
+  //       <IconCheckOutline className="event-card-horizontal__icon event-card-horizontal__icon--status" />
+  //     )}
+  //     {label}
+  //   </>
+  // );
+  return label;
 }

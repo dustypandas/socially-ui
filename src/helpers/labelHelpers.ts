@@ -1,4 +1,4 @@
-import type { EventAttendeeStatus, EventAttendeesSummary } from '@src/common-libs/types';
+import type { EventAttendeesSummary } from '@src/common-libs/types';
 
 export function getAttendeesLabel(attendees: EventAttendeesSummary): string {
   const { attendeesCount: count, visibleAttendees: avatars } = attendees;
@@ -37,15 +37,6 @@ export function getRatingCountsLabel(ratingsCount: number): string {
   return `${threshold}+ ratings`;
 }
 
-export function getEventStatusLabel(
-  status: EventAttendeeStatus | null | undefined,
-): string | null {
-  if (status === 'waitlisted') return 'waitlisted';
-  if (status === 'attending') return 'going';
-  if (status === 'late') return 'arriving late';
-  return null;
-}
-  
 export function getEventTimelineLabel(startTime: Date) {
   const weekdayLabel = startTime.toLocaleDateString('en-US', {
     weekday: 'long',

@@ -26,7 +26,8 @@ html, body {
   height: 100%;
   font-family: Roboto, Segoe UI, Helvetica Neue, Arial, sans-serif;
   color: var(--primary-color-rgb);
-  overscroll-behavior-y: none;
+  overscroll-behavior: none;
+  /* overscroll-behavior-y: none; */
 }
 
 /* legacy styles begin */

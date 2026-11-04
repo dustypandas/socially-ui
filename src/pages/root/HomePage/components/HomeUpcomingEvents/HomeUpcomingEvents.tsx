@@ -34,11 +34,13 @@ export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEvents
       <div className="home-upcoming-events__filters">
         {HOME_PROFILE_EVENT_SCOPE_OPTIONS.map(option => {
           const count = eventScopeIds[option.value].length;
+          const isDisabled = option.value !== 'eventIdsForMe' && count === 0;
 
           return (
             <ButtonsGroup
               key={option.value}
               isSelected={eventScope === option.value}
+              isDisabled={isDisabled}
               onClick={() => setEventScope(option.value)}
             >
               {option.label}{count > 0 && ` (${count})`}
@@ -59,6 +61,7 @@ function initialEventScope(
   eventScopeIds: Record<HomeEventsScope, string[]>,
 ): HomeEventsScope {
   if (eventScopeIds.eventIdsForMe.length > 0) return 'eventIdsForMe';
+  if (eventScopeIds.eventIdsDiscover.length > 0) return 'eventIdsDiscover';
 
-  return 'eventIdsDiscover';
+  return 'eventIdsForMe';
 }

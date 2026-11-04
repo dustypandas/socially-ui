@@ -4,6 +4,8 @@
 .layout-footer {
   position: relative;
   z-index: theme(--z-index-page-layout-footer);
+  margin-top: auto;
+  flex-shrink: 0;
   padding-top: 4rem;
 }
 

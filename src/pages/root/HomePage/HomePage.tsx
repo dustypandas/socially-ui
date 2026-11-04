@@ -18,19 +18,25 @@ import { getHomePageData, SESSION_SEEDS } from '@src/data';
 import { useSessionSeed } from '@src/providers/SessionProvider';
 import './home-page.css';
 
+type HomePageProps = {
+  variant?: 'empty';
+};
+
 type HomeVisibleSection = {
   id: HomeSectionId;
   label: string;
   content: ReactNode;
 };
 
-export function HomePage() {
+export function HomePage({ variant }: HomePageProps) {
   useSessionSeed(SESSION_SEEDS.loggedIn);
   const [homePageData, setHomePageData] = useState<HomePageData | null>(null);
 
   useEffect(() => {
-    getHomePageData().then(setHomePageData);
-  }, []);
+    getHomePageData().then(data => {
+      setHomePageData(variant === 'empty' ? getEmptyHomePageData(data) : data);
+    });
+  }, [variant]);
 
   return (
     <PageLayout>
@@ -138,4 +144,31 @@ function HomeFeed({ initialData }: { initialData: HomePageData }) {
     const remainingCount = count - seenCount;
     return remainingCount > 0 ? remainingCount : undefined;
   }
+}
+
+function getEmptyHomePageData(data: HomePageData): HomePageData {
+  return {
+    firstName: data.firstName,
+    events: {
+      items: [],
+      keysByScope: {
+        eventIdsForMe: [],
+        eventIdsAttending: [],
+        eventIdsDiscover: [],
+      },
+      seenKeys: [],
+    },
+    communities: {
+      items: [],
+      seenKeys: [],
+    },
+    members: {
+      items: [],
+      seenKeys: [],
+    },
+    interests: {
+      items: [],
+      seenKeys: [],
+    },
+  };
 }

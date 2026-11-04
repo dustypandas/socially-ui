@@ -15,7 +15,7 @@ export async function getFilteredEvents(params: EventsFilterParams): Promise<Eve
 }
 
 export async function getHomeUpcomingEvents(): Promise<EventBasic[]> {
-  const MAX_HOME_UPCOMING_EVENTS = 8;
+  const MAX_HOME_UPCOMING_EVENTS = 20;
 
   return withAttendeeStatus(
     [...events]

@@ -5,6 +5,8 @@
   --layout-sticky-top: calc(var(--global-header-height, 3.75rem) + 1rem);
 
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   @apply texture-bg;
   /* color: var(--global-text); */
 }

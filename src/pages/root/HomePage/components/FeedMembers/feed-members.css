@@ -1,19 +1,19 @@
 @import 'tailwindcss';
 @import '../../../../../globals.css';
 
-.home-new-members {
+.feed-members {
   display: flex;
   flex-direction: column;
 }
 
-.home-new-members__summary {
+.feed-members__summary {
   margin: 0 0 1.5rem;
   color: var(--global-text-muted);
   font-size: var(--font-size-sm);
   line-height: 1.5;
 }
 
-.home-new-members__list {
+.feed-members__list {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;

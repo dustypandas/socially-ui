@@ -1,5 +1,5 @@
+export { FeedCommunities } from './FeedCommunities/FeedCommunities';
+export { FeedEvents } from './FeedEvents/FeedEvents';
+export { FeedInterests } from './FeedInterests/FeedInterests';
+export { FeedMembers } from './FeedMembers/FeedMembers';
 export { HomeNav, type HomeNavItem } from './HomeNav/HomeNav';
-export { HomeFreshCommunities } from './HomeFreshCommunities/HomeFreshCommunities';
-export { HomePopularInterests } from './HomePopularInterests/HomePopularInterests';
-export { HomeNewMembers } from './HomeNewMembers/HomeNewMembers';
-export { HomeUpcomingEvents } from './HomeUpcomingEvents/HomeUpcomingEvents';

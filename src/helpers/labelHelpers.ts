@@ -25,16 +25,29 @@ export function getAttendeesLabel(attendees: EventAttendeesSummary): string {
   return `+${hiddenCount} others going`;
 }
 
-const RATING_COUNT_THRESHOLDS = [1000, 700, 500, 400, 300, 200, 100, 70, 50, 30, 10];
+export const MIN_COUNT_TO_SHOW_RATING = 5;
 
 export function getRatingCountsLabel(ratingsCount: number): string {
-  const threshold = RATING_COUNT_THRESHOLDS.find(bucket => ratingsCount >= bucket);
-
-  if (threshold == null) {
-    return `${ratingsCount} ratings`;
+  if (ratingsCount < 10) {
+    return `${ratingsCount}`;
   }
 
-  return `${threshold}+ ratings`;
+  if (ratingsCount > 1000) {
+    const thousands = Math.floor(ratingsCount / 100) / 10;
+    return `${thousands.toFixed(1)}k+`;
+  }
+
+  if (ratingsCount >= 100) {
+    return `${Math.floor(ratingsCount / 100) * 100}+`;
+  }
+
+  return `${Math.floor(ratingsCount / 10) * 10}+`;
+}
+
+export function getRatingsLabel(ratingValue: number, ratingsCount: number): string {
+  return ratingValue && ratingsCount >= MIN_COUNT_TO_SHOW_RATING
+    ? `${ratingValue} (${getRatingCountsLabel(ratingsCount)})`
+    : 'NEW';
 }
 
 export function getEventTimelineLabel(startTime: Date) {

@@ -117,8 +117,8 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
         eventsSummary: {
           futureEventsCount: 0,
           pastEventsCount: 0,
-          visibleFutureEvents: [],
-          visiblePastEvents: [],
+          futureEvents: [],
+          pastEvents: [],
         },
         recentLocations: [],
         membersCount: 1,
@@ -130,19 +130,19 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
     return pageData;
   }, [variant, rawCommunityPageData, hasLeftMembership]);
 
-  const visibleMembers = variant === 'empty' ? communityMembers.slice(0, 1) : communityMembers;
-  const visibleRequests = communityPageData?.isOrganiser === true && variant !== 'empty'
+  const displayedMembers = variant === 'empty' ? communityMembers.slice(0, 1) : communityMembers;
+  const displayedRequests = communityPageData?.isOrganiser === true && variant !== 'empty'
     ? communityMemberRequests
     : [];
-  const visibleReviews = variant === 'empty' ? [] : reviews;
+  const displayedReviews = variant === 'empty' ? [] : reviews;
 
   const viewerStatus: CommunityViewerStatus | undefined = communityPageData?.viewerStatus;
 
   return {
     communityPageData,
-    communityMembers: visibleMembers,
-    communityMemberRequests: visibleRequests,
-    reviews: visibleReviews,
+    communityMembers: displayedMembers,
+    communityMemberRequests: displayedRequests,
+    reviews: displayedReviews,
     joinConditions,
     viewerStatus,
     hasResolvedMemberRequests,

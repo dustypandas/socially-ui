@@ -54,8 +54,8 @@ export function MemberItemBase({
   return (
     <li
       className="member-item"
-      data-home-feed-type={isHomeFeed ? 'member' : undefined}
-      data-home-feed-subject={isHomeFeed ? member.id : undefined}
+      data-feed-type={isHomeFeed ? 'member' : undefined}
+      data-feed-subject={isHomeFeed ? member.id : undefined}
     >
       <div className="member-item__main">
         {isHomeFeed ? (

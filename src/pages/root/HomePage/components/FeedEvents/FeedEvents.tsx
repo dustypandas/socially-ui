@@ -1,21 +1,21 @@
 import { useMemo, useState } from 'react';
 import { ButtonsGroup, EventTimeline, SectionTitle } from '@src/components';
-import type { EventBasic, HomeEventsScope } from '@src/common-libs/types';
-import './home-upcoming-events.css';
+import type { EventBasic, FeedEventsScope } from '@src/common-libs/types';
+import './feed-events.css';
 
-const HOME_PROFILE_EVENT_SCOPE_OPTIONS = [
+const FEED_EVENT_SCOPE_OPTIONS = [
   { value: 'eventIdsForMe', label: 'For me' },
   { value: 'eventIdsAttending', label: 'Attending' },
   { value: 'eventIdsDiscover', label: 'Discover' },
-] as const satisfies { value: HomeEventsScope; label: string }[];
+] as const satisfies { value: FeedEventsScope; label: string }[];
 
-type HomeUpcomingEventsProps = {
+type FeedEventsProps = {
   events: EventBasic[];
-  eventScopeIds: Record<HomeEventsScope, string[]>;
+  eventScopeIds: Record<FeedEventsScope, string[]>;
 };
 
-export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEventsProps) {
-  const [eventScope, setEventScope] = useState<HomeEventsScope>(() => (
+export function FeedEvents({ events, eventScopeIds }: FeedEventsProps) {
+  const [eventScope, setEventScope] = useState<FeedEventsScope>(() => (
     initialEventScope(eventScopeIds)
   ));
 
@@ -25,14 +25,14 @@ export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEvents
   );
 
   return (
-    <section id="upcoming-events" className="home-upcoming-events">
+    <section id="feed-events" className="feed-events">
       <SectionTitle
         title="Upcoming Events"
         moreHref="#/events-ui"
         moreLabel="more events →"
       />
-      <div className="home-upcoming-events__filters">
-        {HOME_PROFILE_EVENT_SCOPE_OPTIONS.map(option => {
+      <div className="feed-events__filters">
+        {FEED_EVENT_SCOPE_OPTIONS.map(option => {
           const count = eventScopeIds[option.value].length;
           const isDisabled = option.value !== 'eventIdsForMe' && count === 0;
 
@@ -49,7 +49,7 @@ export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEvents
         })}
       </div>
       {filteredEvents.length === 0 ? (
-        <div className="home-upcoming-events__empty">No upcoming events</div>
+        <div className="feed-events__empty">No upcoming events</div>
       ) : (
         <EventTimeline events={filteredEvents} isHomeFeed />
       )}
@@ -58,8 +58,8 @@ export function HomeUpcomingEvents({ events, eventScopeIds }: HomeUpcomingEvents
 }
 
 function initialEventScope(
-  eventScopeIds: Record<HomeEventsScope, string[]>,
-): HomeEventsScope {
+  eventScopeIds: Record<FeedEventsScope, string[]>,
+): FeedEventsScope {
   if (eventScopeIds.eventIdsForMe.length > 0) return 'eventIdsForMe';
   if (eventScopeIds.eventIdsDiscover.length > 0) return 'eventIdsDiscover';
 

@@ -3,7 +3,7 @@ import { EventTimeline, SectionTitle, SectionMoreLink } from '@src/components';
 import { getUpcomingEventsSectionTitle } from '@src/helpers/labelHelpers';
 import './community-section-events.css';
 
-const MAX_DISPLAYED_EVENTS = 3;
+const MAX_DISPLAYED_COMMUNITY_EVENTS = 3;
 
 type CommunitySectionEventsProps = {
   events: EventBasic[];
@@ -12,13 +12,14 @@ type CommunitySectionEventsProps = {
 
 export function CommunitySectionEvents({ events, onMoreEventsClick }: CommunitySectionEventsProps) {
   const isEmpty = events.length === 0;
-  const displayedEvents = events.slice(0, MAX_DISPLAYED_EVENTS);
+  const displayedEvents = events.slice(0, MAX_DISPLAYED_COMMUNITY_EVENTS);
+  const shouldHideMore = events.length <= MAX_DISPLAYED_COMMUNITY_EVENTS;
 
   return (
     <section className="community-section-events">
       <SectionTitle
         title={getUpcomingEventsSectionTitle(events.length)}
-        shouldHideMore={events.length <= MAX_DISPLAYED_EVENTS}
+        shouldHideMore={shouldHideMore}
         moreHref="#events"
         moreLabel="more events →"
         onMoreClick={(event) => {

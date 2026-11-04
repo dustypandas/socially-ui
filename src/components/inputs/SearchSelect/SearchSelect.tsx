@@ -10,7 +10,7 @@ type SearchSelectProps = {
   onChange: (value: string) => void;
 };
 
-const MAX_VISIBLE_OPTIONS = 50;
+const MAX_DISPLAYED_OPTIONS = 50;
 
 export function SearchSelect({
   id,
@@ -39,7 +39,7 @@ export function SearchSelect({
   const filteredOptions = normalisedSearchText.length === 0
     ? options
     : options.filter(option => option.toLowerCase().includes(normalisedSearchText));
-  const visibleOptions = filteredOptions.slice(0, MAX_VISIBLE_OPTIONS);
+  const displayedOptions = filteredOptions.slice(0, MAX_DISPLAYED_OPTIONS);
 
   const openDropdown = () => {
     if (blurTimeoutRef.current !== null) {
@@ -109,9 +109,9 @@ export function SearchSelect({
           ].filter(Boolean).join(' ')}
         />
       </button>
-      {isOpen && visibleOptions.length > 0 && (
+      {isOpen && displayedOptions.length > 0 && (
         <ul className="search-select__list">
-          {visibleOptions.map(option => (
+          {displayedOptions.map(option => (
             <li key={option} className="search-select__item">
               <button
                 type="button"

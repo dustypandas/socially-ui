@@ -1,15 +1,15 @@
 import { SectionTitle } from '@src/components';
 import type { CommunityBasic } from '@src/common-libs/types';
 import { CommunitiesGrid } from '@src/pages/CommunitiesPage/components/CommunitiesGrid/CommunitiesGrid';
-import './home-fresh-communities.css';
+import './feed-communities.css';
 
-type HomeFreshCommunitiesProps = {
+type FeedCommunitiesProps = {
   communities: CommunityBasic[];
 };
 
-export function HomeFreshCommunities({ communities }: HomeFreshCommunitiesProps) {
+export function FeedCommunities({ communities }: FeedCommunitiesProps) {
   return (
-    <section id="fresh-communities" className="home-fresh-communities">
+    <section id="feed-communities" className="feed-communities">
       <SectionTitle
         title="Fresh Communities"
         moreHref="#/communities-ui"

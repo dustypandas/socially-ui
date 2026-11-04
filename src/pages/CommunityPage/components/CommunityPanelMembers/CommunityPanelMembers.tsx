@@ -35,7 +35,7 @@ export function CommunityPanelMembers({
     requestBadgeCount > 0 ? 'requests' : 'all',
   );
   const [searchQuery, setSearchQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [displayedCount, setDisplayedCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
     if (requestBadgeCount > 0) {
@@ -45,7 +45,7 @@ export function CommunityPanelMembers({
 
   const handleFilterChange = (filter: CommunityMemberFilterId) => {
     setMemberFilter(filter);
-    setVisibleCount(PAGE_SIZE);
+    setDisplayedCount(PAGE_SIZE);
     onScrollToTop?.();
     if (filter === 'requests') {
       onRequestsViewed?.();
@@ -53,15 +53,15 @@ export function CommunityPanelMembers({
   };
   const handleQueryChange = (value: string) => {
     setSearchQuery(value);
-    setVisibleCount(PAGE_SIZE);
+    setDisplayedCount(PAGE_SIZE);
     onScrollToTop?.();
   };
   const activeFilter = memberFilter === 'requests' && !isOrganiser ? 'all' : memberFilter;
   const isRequests = activeFilter === 'requests';
-  const visibleMembers = getFilteredMembers(members, activeFilter, searchQuery);
-  const visibleRequests = getFilteredRequests(memberRequests, searchQuery);
-  const visibleItems = isRequests ? visibleRequests : visibleMembers;
-  const hasMoreItems = visibleItems.length > visibleCount;
+  const displayedMembers = getFilteredMembers(members, activeFilter, searchQuery);
+  const displayedRequests = getFilteredRequests(memberRequests, searchQuery);
+  const displayedItems = isRequests ? displayedRequests : displayedMembers;
+  const hasMoreItems = displayedItems.length > displayedCount;
 
   return (
     <ColumnsLayout mainPosition="right">
@@ -84,7 +84,7 @@ export function CommunityPanelMembers({
       <ColumnsLayout.Main>
         <section className="community-panel-members">
           <SectionTitle title={getMembersSectionTitle(members, memberRequests, activeFilter)} shouldHideMore />
-          {visibleItems.length === 0 ? (
+          {displayedItems.length === 0 ? (
             <div className="community-panel-members__empty">
               {isRequests ? 'No requests' : 'No members'}
             </div>
@@ -92,10 +92,10 @@ export function CommunityPanelMembers({
             <>
               <ul className="community-panel-members__list">
                 {isRequests
-                  ? visibleRequests.slice(0, visibleCount).map(request => (
+                  ? displayedRequests.slice(0, displayedCount).map(request => (
                     <MemberItemRequest key={request.id} member={request} />
                   ))
-                  : visibleMembers.slice(0, visibleCount).map(member => (
+                  : displayedMembers.slice(0, displayedCount).map(member => (
                     <MemberItemBasic key={member.id} member={member} />
                   ))}
               </ul>
@@ -108,7 +108,7 @@ export function CommunityPanelMembers({
                     if (!canShowMore) {
                       return;
                     }
-                    const showMore = () => setVisibleCount(current => current + PAGE_SIZE);
+                    const showMore = () => setDisplayedCount(current => current + PAGE_SIZE);
                     if (requireMemberAccess) {
                       requireMemberAccess(showMore);
                       return;

@@ -1,7 +1,7 @@
 import { communities, members, toMemberAvatar } from '../dummyData.ts';
-import type { CommunityBasic, HomeFeedMember } from '@src/common-libs/types';
+import type { CommunityBasic, FeedMember } from '@src/common-libs/types';
 
-export const homeEventIdsForMe: string[] = [
+export const feedEventIdsForMe: string[] = [
   'lightning-talks',
   'open-mic-storytelling',
   'urban-sketching',
@@ -9,28 +9,27 @@ export const homeEventIdsForMe: string[] = [
   'wine-tasting-event',
 ];
 
-export const homeAttendingEventStatuses: Record<string, 'attending' | 'late'> = {
+export const feedAttendingEventStatuses: Record<string, 'attending' | 'late'> = {
   'lightning-talks': 'attending',
   'open-mic-storytelling': 'late',
 };
+export const feedEventIdsAttending: string[] = Object.keys(feedAttendingEventStatuses);
 
-export const homeEventIdsAttending: string[] = Object.keys(homeAttendingEventStatuses);
-
-export const homeEventIdsDiscover: string[] = [
+export const feedEventIdsDiscover: string[] = [
   'psychedelic-sharing-circle',
   'urban-sketching',
   'open-air-lindy-hop-class',
   'wine-tasting-event',
 ];
 
-export const homeFreshCommunities: CommunityBasic[] = [
+export const feedCommunities: CommunityBasic[] = [
   'community-new-1',
   'community-new-2',
 ].map(
   id => communities.find(community => community.id === id)!,
 );
 
-export const homeNewMembers: HomeFeedMember[] = [
+export const feedMembers: FeedMember[] = [
   {
     ...toMemberAvatar(members[1]),
     communityName: communities[1].name,

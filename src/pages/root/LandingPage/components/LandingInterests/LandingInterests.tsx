@@ -4,15 +4,15 @@ import { InterestsGrid } from './InterestsGrid/InterestsGrid';
 import './landing-interests.css';
 
 type LandingInterestsProps = {
-  popularInterests: InterestBasic[];
+  interests: InterestBasic[];
 };
 
-export function LandingInterests({ popularInterests }: LandingInterestsProps) {
+export function LandingInterests({ interests }: LandingInterestsProps) {
   return (
     <section className="landing-interests" id="landing-interests">
       <div className="width-container">
         <SectionTitle title="Popular Interests" moreHref="#/interests-ui" />
-        <InterestsGrid popularInterests={popularInterests} />
+        <InterestsGrid interests={interests} />
         <SectionMoreLink href="#/interests-ui" variant="footer" />
       </div>
     </section>

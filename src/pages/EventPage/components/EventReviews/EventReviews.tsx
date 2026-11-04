@@ -4,7 +4,7 @@ import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
 import { getReviewsSectionTitle } from '@src/helpers/labelHelpers';
 import './event-reviews.css';
 
-const MAX_DISPLAYED_REVIEWS = 3;
+const MAX_DISPLAYED_EVENT_REVIEWS = 3;
 
 type EventReviewsProps = {
   reviews: EventReview[];
@@ -12,13 +12,13 @@ type EventReviewsProps = {
 };
 
 export function EventReviews({ reviews, onMoreClick }: EventReviewsProps) {
-  const displayedReviews = reviews.slice(0, MAX_DISPLAYED_REVIEWS);
+  const displayedReviews = reviews.slice(0, MAX_DISPLAYED_EVENT_REVIEWS);
 
   return (
     <section className="event-reviews">
       <SectionTitle
         title={getReviewsSectionTitle(reviews.length)}
-        shouldHideMore={reviews.length <= MAX_DISPLAYED_REVIEWS}
+        shouldHideMore={reviews.length <= MAX_DISPLAYED_EVENT_REVIEWS}
         moreLabel="more reviews →"
         onMoreClick={(event) => {
           event.preventDefault();

@@ -3,14 +3,14 @@ import {
   ColumnsLayout,
   PageLayout,
 } from '@src/components';
-import type { EventBasic, HomePageData, HomeSectionId } from '@src/common-libs/types';
+import type { EventBasic, FeedSectionId, HomePageData } from '@src/common-libs/types';
 import {
   HomeNav,
   type HomeNavItem,
-  HomeFreshCommunities,
-  HomePopularInterests,
-  HomeNewMembers,
-  HomeUpcomingEvents,
+  FeedCommunities,
+  FeedEvents,
+  FeedInterests,
+  FeedMembers,
 } from './components';
 import { useHomeSectionNav } from './hooks/useHomeSectionNav';
 import { useHomeSeenFeed } from './hooks/useHomeSeenFeed';
@@ -22,8 +22,8 @@ type HomePageProps = {
   variant?: 'empty' | 'full';
 };
 
-type HomeVisibleSection = {
-  id: HomeSectionId;
+type FeedVisibleSection = {
+  id: FeedSectionId;
   label: string;
   content: ReactNode;
 };
@@ -60,10 +60,10 @@ function HomeFeed({ initialData }: { initialData: HomePageData }) {
   const feedInterests = initialData.interests.items;
 
   const sectionIds = useMemo(() => {
-    const ids: HomeSectionId[] = ['upcoming-events'];
-    if (feedCommunities.length > 0) ids.push('fresh-communities');
-    if (feedMembers.length > 0) ids.push('new-members');
-    if (feedInterests.length > 0) ids.push('popular-interests');
+    const ids: FeedSectionId[] = ['feed-events'];
+    if (feedCommunities.length > 0) ids.push('feed-communities');
+    if (feedMembers.length > 0) ids.push('feed-members');
+    if (feedInterests.length > 0) ids.push('feed-interests');
     return ids;
   }, [feedCommunities.length, feedMembers.length, feedInterests.length]);
 
@@ -75,52 +75,56 @@ function HomeFeed({ initialData }: { initialData: HomePageData }) {
     seenInterestKeys: initialData.interests.seenKeys,
   }, activeSectionId);
 
-  const visibleSections: HomeVisibleSection[] = [
+  const visibleSections: FeedVisibleSection[] = [
     {
-      id: 'upcoming-events',
+      id: 'feed-events',
       label: 'Upcoming events',
       content: (
-        <HomeUpcomingEvents
+        <FeedEvents
           events={feedEvents}
           eventScopeIds={initialData.events.keysByScope}
         />
       ),
     },
     ...(feedCommunities.length > 0 ? [{
-      id: 'fresh-communities' as const,
+      id: 'feed-communities' as const,
       label: 'Fresh communities',
-      content: <HomeFreshCommunities communities={feedCommunities} />,
+      content: <FeedCommunities communities={feedCommunities} />,
     }] : []),
     ...(feedMembers.length > 0 ? [{
-      id: 'new-members' as const,
+      id: 'feed-members' as const,
       label: 'New members',
-      content: <HomeNewMembers members={feedMembers} />,
+      content: <FeedMembers members={feedMembers} />,
     }] : []),
     ...(feedInterests.length > 0 ? [{
-      id: 'popular-interests' as const,
-      label: 'Popular interests',
-      content: <HomePopularInterests interests={feedInterests} />,
+      id: 'feed-interests' as const,
+      label: 'Growing interests',
+      content: <FeedInterests interests={feedInterests} />,
     }] : []),
   ];
 
   const navItems: HomeNavItem[] = visibleSections
     .map(section => {
-      if (section.id === 'upcoming-events') {
-        const { eventIdsForMe } = initialData.events.keysByScope;
-        const forMeEvents = feedEvents.filter(event => eventIdsForMe.includes(event.id));
-        const seenCount = forMeEvents.filter(event => itemIsSeen('event', event.id)).length;
-        return { id: section.id, label: section.label, unseenCount: getUnseenCount(forMeEvents.length, seenCount) };
+      switch(section.id) {
+        case 'feed-events': {
+          const { eventIdsForMe } = initialData.events.keysByScope;
+          const forMeEvents = feedEvents.filter(event => eventIdsForMe.includes(event.id));
+          const seenCount = forMeEvents.filter(event => itemIsSeen('event', event.id)).length;
+          return { id: section.id, label: section.label, unseenCount: getUnseenCount(forMeEvents.length, seenCount) };
+        }
+        case 'feed-communities': {
+          const seenCount = feedCommunities.filter(community => itemIsSeen('community', community.id)).length;
+          return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedCommunities.length, seenCount) };
+        }
+        case 'feed-members': {
+          const seenCount = feedMembers.filter(member => itemIsSeen('member', member.id)).length;
+          return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedMembers.length, seenCount) };
+        }
+        case 'feed-interests': {
+          const seenCount = feedInterests.filter(interest => itemIsSeen('interest', interest.label)).length;
+          return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedInterests.length, seenCount) };
+        }
       }
-      if (section.id === 'fresh-communities') {
-        const seenCount = feedCommunities.filter(community => itemIsSeen('community', community.id)).length;
-        return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedCommunities.length, seenCount) };
-      }
-      if (section.id === 'new-members') {
-        const seenCount = feedMembers.filter(member => itemIsSeen('member', member.id)).length;
-        return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedMembers.length, seenCount) };
-      }
-      const seenCount = feedInterests.filter(interest => itemIsSeen('interest', interest.label)).length;
-      return { id: section.id, label: section.label, unseenCount: getUnseenCount(feedInterests.length, seenCount) };
     });
 
   return (

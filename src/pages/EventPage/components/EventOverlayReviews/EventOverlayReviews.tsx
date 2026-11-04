@@ -17,10 +17,10 @@ export function EventOverlayReviews({
   onClose,
   reviews,
 }: EventOverlayReviewsProps) {
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [displayedCount, setDisplayedCount] = useState(PAGE_SIZE);
 
-  const visibleReviews = reviews.slice(0, visibleCount);
-  const hasMoreReviews = reviews.length > visibleCount;
+  const displayedReviews = reviews.slice(0, displayedCount);
+  const hasMoreReviews = reviews.length > displayedCount;
 
   useEffect(() => {
     if (isOpen) {
@@ -28,7 +28,7 @@ export function EventOverlayReviews({
     }
 
     const timer = window.setTimeout(() => {
-      setVisibleCount(PAGE_SIZE);
+      setDisplayedCount(PAGE_SIZE);
     }, 0);
 
     return () => window.clearTimeout(timer);
@@ -41,7 +41,7 @@ export function EventOverlayReviews({
       title={getReviewsSectionTitle(reviews.length, true)}
     >
       <div className="event-overlay-reviews__list">
-        {visibleReviews.map((review, index) => (
+        {displayedReviews.map((review, index) => (
           <div
             key={`${review.member.id}-${review.event.id}-${index}`}
             className="event-overlay-reviews__item"
@@ -53,7 +53,7 @@ export function EventOverlayReviews({
           <button
             type="button"
             className="event-overlay-reviews__show-more"
-            onClick={() => setVisibleCount(current => current + PAGE_SIZE)}
+            onClick={() => setDisplayedCount(current => current + PAGE_SIZE)}
           >
             Show more
           </button>

@@ -39,10 +39,10 @@ export function CommunityPanelEvents({
   canShowMore = true,
 }: CommunityPanelEventsProps) {
   const pageSize = eventFilter === 'upcoming' ? UPCOMING_PAGE_SIZE : PAST_PAGE_SIZE;
-  const [visibleCount, setVisibleCount] = useState(pageSize);
+  const [displayedCount, setDisplayedCount] = useState(pageSize);
 
   const events = eventFilter === 'upcoming' ? futureEvents : pastEvents;
-  const hasMoreItems = events.length > visibleCount;
+  const hasMoreItems = events.length > displayedCount;
   const sectionTitle = eventFilter === 'upcoming'
     ? getUpcomingEventsSectionTitle(events.length)
     : getPastEventsSectionTitle(events.length, shouldUseExactValue);
@@ -80,9 +80,9 @@ export function CommunityPanelEvents({
           ) : (
             <>
               {eventFilter === 'upcoming' ? (
-                <EventTimeline events={events.slice(0, visibleCount)} />
+                <EventTimeline events={events.slice(0, displayedCount)} />
               ) : (
-                <EventsGrid events={events.slice(0, visibleCount)} />
+                <EventsGrid events={events.slice(0, displayedCount)} />
               )}
               {hasMoreItems && (
                 <button
@@ -93,7 +93,7 @@ export function CommunityPanelEvents({
                     if (!canShowMore) {
                       return;
                     }
-                    const showMore = () => setVisibleCount(current => current + pageSize);
+                    const showMore = () => setDisplayedCount(current => current + pageSize);
                     if (requireMemberAccess) {
                       requireMemberAccess(showMore);
                       return;

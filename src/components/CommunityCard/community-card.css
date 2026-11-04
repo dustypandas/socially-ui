@@ -53,3 +53,13 @@
 .community-card__icon--rating {
   color: var(--color-yellow-500);
 }
+
+.community-card__description {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--global-text);
+  line-height: 1.5;
+  @apply text-ellipsis;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+}

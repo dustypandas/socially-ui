@@ -4,7 +4,7 @@ import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
 import { getPastEventsSectionTitle } from '@src/helpers/labelHelpers';
 import './community-section-past-events.css';
 
-const MAX_DISPLAYED_PAST_EVENTS = 3;
+const MAX_DISPLAYED_COMMUNITY_PAST_EVENTS = 3;
 
 type CommunitySectionPastEventsProps = {
   count: number;
@@ -19,13 +19,13 @@ export function CommunitySectionPastEvents({
   shouldUseExactValue,
   onPastEventsClick,
 }: CommunitySectionPastEventsProps) {
-  const displayedEvents = events.slice(0, MAX_DISPLAYED_PAST_EVENTS);
+  const displayedEvents = events.slice(0, MAX_DISPLAYED_COMMUNITY_PAST_EVENTS);
 
   return (
     <section className="community-section-past-events">
       <SectionTitle
         title={getPastEventsSectionTitle(count, shouldUseExactValue)}
-        shouldHideMore={count <= MAX_DISPLAYED_PAST_EVENTS}
+        shouldHideMore={count <= MAX_DISPLAYED_COMMUNITY_PAST_EVENTS}
         moreHref="#"
         moreLabel="past events →"
         onMoreClick={(event) => {

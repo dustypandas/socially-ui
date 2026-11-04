@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { HomeSectionId } from '@src/common-libs/types';
-import { markHomeFeedItemSeen, type HomeFeedItemType } from '@src/data';
+import type { FeedSectionId } from '@src/common-libs/types';
+import { markFeedItemSeen, type FeedItemType } from '@src/data';
 
 type HomeInitialSeenKeys = {
   seenEventKeys: string[];
@@ -10,7 +10,7 @@ type HomeInitialSeenKeys = {
 };
 
 export function useHomeSeenFeed(
-  sectionIds: HomeSectionId[],
+  sectionIds: FeedSectionId[],
   initialSeenKeys: HomeInitialSeenKeys,
   activeSectionId: string,
 ) {
@@ -59,13 +59,13 @@ export function useHomeSeenFeed(
       const section = document.getElementById(activeSectionIdRef.current);
       if (!section) return;
       mutations.observe(section, { childList: true, subtree: true });
-      section.querySelectorAll('[data-home-feed-type]').forEach(node => observer.observe(node));
+      section.querySelectorAll('[data-feed-type]').forEach(node => observer.observe(node));
     }
 
     function markFeedNode(node: Element) {
       if (node.closest('section')?.id !== activeSectionIdRef.current) return;
-      const type = node.getAttribute('data-home-feed-type');
-      const subject = node.getAttribute('data-home-feed-subject');
+      const type = node.getAttribute('data-feed-type');
+      const subject = node.getAttribute('data-feed-subject');
       if (!type || !subject) return;
       if (type !== 'community' && type !== 'event' && type !== 'member' && type !== 'interest') return;
       seeItem(type, subject);
@@ -84,7 +84,7 @@ export function useHomeSeenFeed(
 
   return { itemIsSeen };
 
-  function itemIsSeen(type: HomeFeedItemType, subject: string) {
+  function itemIsSeen(type: FeedItemType, subject: string) {
     return seenKeys.has(getSeenKey(type, subject));
   }
 
@@ -93,20 +93,20 @@ export function useHomeSeenFeed(
     setSeenKeys(new Set(seenKeysRef.current));
   }
 
-  function seeItem(type: HomeFeedItemType, subject: string) {
+  function seeItem(type: FeedItemType, subject: string) {
     const key = getSeenKey(type, subject);
     if (seenKeysRef.current.has(key)) return;
 
     seenKeysRef.current.add(key);
     setSeenKeys(new Set(seenKeysRef.current));
 
-    void markHomeFeedItemSeen(type, subject).catch(() => {
+    void markFeedItemSeen(type, subject).catch(() => {
       revertSeen(key);
     });
   }
 }
 
-function getSeenKey(type: HomeFeedItemType, key: string): string {
+function getSeenKey(type: FeedItemType, key: string): string {
   return `${type}:${key}`;
 }
 

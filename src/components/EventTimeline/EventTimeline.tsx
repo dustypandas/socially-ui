@@ -25,8 +25,8 @@ export function EventTimeline({ events, className, isHomeFeed }: EventTimelinePr
               <div
                 key={event.id}
                 className="event-timeline__item"
-                data-home-feed-type={isHomeFeed ? 'event' : undefined}
-                data-home-feed-subject={isHomeFeed ? event.id : undefined}
+                data-feed-type={isHomeFeed ? 'event' : undefined}
+                data-feed-subject={isHomeFeed ? event.id : undefined}
               >
                 {index === 0 && (
                   <div className="event-timeline__item-header">

@@ -25,12 +25,12 @@ export function EventOverlayAttendees({
   onAttendeesLoaded,
 }: EventOverlayAttendeesProps) {
   const [fetchState, setFetchState] = useState<FetchState>('idle');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [displayedCount, setDisplayedCount] = useState(PAGE_SIZE);
 
   const isOverlayVisible = isOpen && fetchState === 'complete';
   const attendeeList = attendees ?? [];
-  const visibleAttendees = attendeeList.slice(0, visibleCount);
-  const hasMoreAttendees = attendeeList.length > visibleCount;
+  const displayedAttendees = attendeeList.slice(0, displayedCount);
+  const hasMoreAttendees = attendeeList.length > displayedCount;
 
   useEffect(() => {
     if (isOpen) {
@@ -38,7 +38,7 @@ export function EventOverlayAttendees({
     }
 
     const timer = window.setTimeout(() => {
-      setVisibleCount(PAGE_SIZE);
+      setDisplayedCount(PAGE_SIZE);
     }, 0);
 
     return () => window.clearTimeout(timer);
@@ -90,14 +90,14 @@ export function EventOverlayAttendees({
       title={`${attendeeCount} attendees`}
     >
       <div className="event-overlay-attendees__list">
-        {visibleAttendees.map(attendee => (
+        {displayedAttendees.map(attendee => (
           <AttendeeItem key={attendee.id} attendee={attendee} />
         ))}
         {hasMoreAttendees && (
           <button
             type="button"
             className="event-overlay-attendees__show-more"
-            onClick={() => setVisibleCount(current => current + PAGE_SIZE)}
+            onClick={() => setDisplayedCount(current => current + PAGE_SIZE)}
           >
             Show more
           </button>

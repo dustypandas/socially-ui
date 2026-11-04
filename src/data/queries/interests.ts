@@ -2,7 +2,7 @@ import {
   interests,
   members,
 } from '../stores/dummyData.ts';
-import type { HomeFeedInterest, InterestBasic, InterestComplete, Link, MemberFollower } from '@src/common-libs/types';
+import type { FeedInterest, InterestBasic, InterestComplete, Link, MemberFollower } from '@src/common-libs/types';
 import {
   tempFollowedInterests,
   tempInterestExternalLinks,
@@ -11,19 +11,19 @@ import {
 } from '../stores/userData/index.ts';
 import { shuffleArray } from '@src/common-libs/helpers';
 
-const MAX_HOME_POPULAR_INTERESTS = 12;
-const MAX_HOME_PROFILE_POPULAR_INTERESTS = 12;
+const MAX_LANDING_INTERESTS = 12;
+const MAX_FEED_INTERESTS = 12;
 
-export async function getHomePopularInterests(): Promise<InterestBasic[]> {
+export async function getLandingInterests(): Promise<InterestBasic[]> {
   return shuffleArray(
     interests
       .sort((a, b) => b.followersCount - a.followersCount)
-      .slice(0, MAX_HOME_POPULAR_INTERESTS),
+      .slice(0, MAX_LANDING_INTERESTS),
   );
 }
 
-export async function getHomeProfilePopularInterests(): Promise<HomeFeedInterest[]> {
-  return tempInterests.slice(0, MAX_HOME_PROFILE_POPULAR_INTERESTS).map(interest => ({
+export async function getFeedInterests(): Promise<FeedInterest[]> {
+  return tempInterests.slice(0, MAX_FEED_INTERESTS).map(interest => ({
     ...interest,
     newFollowersCount: Math.floor(Math.random() * 5) + 1,
   }));

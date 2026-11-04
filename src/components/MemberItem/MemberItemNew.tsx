@@ -1,8 +1,8 @@
-import type { HomeFeedMember } from '@src/common-libs/types';
+import type { FeedMember } from '@src/common-libs/types';
 import { MemberItemBase } from './MemberItemBase';
 
 type MemberItemNewProps = {
-  member: HomeFeedMember;
+  member: FeedMember;
   isHomeFeed?: boolean;
 };
 

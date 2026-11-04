@@ -6,7 +6,7 @@ import {
   recentLocationsForOneCommunity,
 } from '../stores/dummyData.ts';
 import {
-  homeFreshCommunities,
+  feedCommunities,
   sessionState,
   tempMemberCommunitiesMap,
   tempResolvedCommunityMemberRequests,
@@ -57,8 +57,8 @@ export async function getFilteredCommunities(
   }
 }
 
-export async function getHomeFreshCommunities(): Promise<CommunityBasic[]> {
-  return [...homeFreshCommunities];
+export async function getFeedCommunities(): Promise<CommunityBasic[]> {
+  return [...feedCommunities];
 }
 
 export async function getCommunitiesForOneInterest(): Promise<CommunityBasic[]> {

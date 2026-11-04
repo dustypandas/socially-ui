@@ -2,10 +2,10 @@ import { ORGANISERS } from './stores/dummyData.ts'; // pages shouldn't import an
 import type { CommunitiesPageData, CommunityPageData, EventPageData, EventsPageData, HomePageData, InterestPageData, InterestsPageData, LandingPageData, MemberPageData } from '@src/common-libs/types';
 import type { CommunityScope } from '@src/common-libs/helpers';
 import {
-  homeAttendingEventStatuses,
-  homeEventIdsAttending,
-  homeEventIdsDiscover,
-  homeEventIdsForMe,
+  feedAttendingEventStatuses,
+  feedEventIdsAttending,
+  feedEventIdsDiscover,
+  feedEventIdsForMe,
   sessionUser,
   tempEventReviewedMap,
 } from './stores/userData/index.ts';
@@ -13,51 +13,52 @@ import {
   getCommunitiesForOneInterest,
   getCommunityForOneEvent,
   getEntryConditionsForOneCommunity,
+  getFeedCommunities,
   getFilteredCommunities,
-  getHomeFreshCommunities,
   getOneCommunity,
   getRecentLocationsForOneCommunity,
   getSessionCommunityStatus,
 } from './queries/communities.ts';
 import {
   getEventsForOneInterest,
+  getFeedEvents,
   getFilteredEvents,
   getFutureEventsForOneCommunity,
-  getHomeUpcomingEvents,
+  getLandingEvents,
   getOneEvent,
   getPastEventsForOneCommunity,
   getSessionEventStatus,
   withAttendeeStatus,
 } from './queries/events/index.ts';
 import {
+  getFeedInterests,
   getFilteredInterests,
   getFollowedInterests,
-  getHomePopularInterests,
-  getHomeProfilePopularInterests,
   getInterestExternalLinks,
   getInterestsMemberFollowers,
+  getLandingInterests,
   getMaxFollowedInterests,
   getOneInterest,
 } from './queries/interests.ts';
 import { getHomeSeenKeys } from './queries/home.ts';
-import { getAttendeesForOneEvent, getHomeNewMembers, getPageDataForOneMember } from './queries/members.ts';
+import { getAttendeesForOneEvent, getFeedMembers, getPageDataForOneMember } from './queries/members.ts';
 import { getReviewsForOneEvent } from './queries/reviews.ts';
 
 export async function getLandingPageData(): Promise<LandingPageData> {
-  const [popularInterests, upcomingEvents] = await Promise.all([
-    getHomePopularInterests(),
-    getHomeUpcomingEvents(),
+  const [landingInterests, landingEvents] = await Promise.all([
+    getLandingInterests(),
+    getLandingEvents(),
   ]);
 
-  return { popularInterests, upcomingEvents };
+  return { landingInterests, landingEvents };
 }
 
 export async function getHomePageData(): Promise<HomePageData> {
-  const [upcomingEvents, freshCommunities, newMembers, popularInterests] = await Promise.all([
-    getHomeUpcomingEvents(),
-    getHomeFreshCommunities(),
-    getHomeNewMembers(),
-    getHomeProfilePopularInterests(),
+  const [feedEvents, feedCommunities, feedMembers, feedInterests] = await Promise.all([
+    getFeedEvents(),
+    getFeedCommunities(),
+    getFeedMembers(),
+    getFeedInterests(),
   ]);
 
   const seenKeys = getHomeSeenKeys();
@@ -65,24 +66,24 @@ export async function getHomePageData(): Promise<HomePageData> {
   return {
     firstName: sessionUser.firstName,
     events: {
-      items: withAttendeeStatus(upcomingEvents, homeAttendingEventStatuses),
+      items: withAttendeeStatus(feedEvents, feedAttendingEventStatuses),
       keysByScope: {
-        eventIdsForMe: homeEventIdsForMe,
-        eventIdsAttending: homeEventIdsAttending,
-        eventIdsDiscover: homeEventIdsDiscover,
+        eventIdsForMe: feedEventIdsForMe,
+        eventIdsAttending: feedEventIdsAttending,
+        eventIdsDiscover: feedEventIdsDiscover,
       },
       seenKeys: seenKeys.seenEventKeys,
     },
     communities: {
-      items: freshCommunities,
+      items: feedCommunities,
       seenKeys: seenKeys.seenCommunityKeys,
     },
     members: {
-      items: newMembers,
+      items: feedMembers,
       seenKeys: seenKeys.seenMemberKeys,
     },
     interests: {
-      items: popularInterests,
+      items: feedInterests,
       seenKeys: seenKeys.seenInterestKeys,
     },
   };
@@ -202,9 +203,9 @@ export async function getCommunityPageData(): Promise<CommunityPageData> {
     organisers: [ORGANISERS.achi, ORGANISERS.peter, ORGANISERS.maria],
     eventsSummary: {
       futureEventsCount: futureEvents.length,
-      visibleFutureEvents: futureEvents,
+      futureEvents,
       pastEventsCount: pastEvents.length,
-      visiblePastEvents: pastEvents,
+      pastEvents,
     },
     recentLocations,
     viewerStatus: communityViewerStatus,

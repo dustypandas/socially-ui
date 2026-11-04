@@ -23,9 +23,9 @@ export type CommunityBasic =
 
 export type CommunityEventsSummary = {
   futureEventsCount: number;
-  visibleFutureEvents: EventBasic[];
+  futureEvents: EventBasic[];
   pastEventsCount: number;
-  visiblePastEvents: EventBasic[];
+  pastEvents: EventBasic[];
 };
 
 export type CommunityQuestion =

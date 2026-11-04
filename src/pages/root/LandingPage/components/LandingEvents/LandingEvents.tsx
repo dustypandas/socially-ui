@@ -3,17 +3,17 @@ import { EventCard, SectionTitle, SectionMoreLink } from '@src/components';
 import './landing-events.css';
 
 type LandingEventsProps = {
-  upcomingEvents: EventBasic[];
+  events: EventBasic[];
 };
 
-export function LandingEvents({ upcomingEvents }: LandingEventsProps) {
+export function LandingEvents({ events }: LandingEventsProps) {
   return (
     <section className="landing-events" id="landing-events">
       <div className="width-container">
         <div className="landing-page__divider"></div>
         <SectionTitle title="Upcoming Events" moreHref="#/events-ui" />
         <div className="landing-events__grid">
-          {upcomingEvents.map(event => {
+          {events.map(event => {
             return (
               <EventCard
                 key={event.id}

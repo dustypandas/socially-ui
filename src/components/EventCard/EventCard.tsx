@@ -4,7 +4,7 @@ import IconCalendar from '@src/assets/icon-calendar-outline.svg?react';
 import IconMapMarker from '@src/assets/icon-map-marker-outline.svg?react';
 import IconGroup from '@src/assets/icon-group-outline.svg?react';
 import IconStar from '@src/assets/icon-star.svg?react';
-import { getDateAndTimeLabels, getRatingCountsLabel } from '@src/helpers/labelHelpers';
+import { getDateAndTimeLabels, getRatingsLabel } from '@src/helpers/labelHelpers';
 import './event-card.css';
 
 type EventCardProps = {
@@ -42,7 +42,7 @@ export function EventCard({ event }: EventCardProps) {
         <div className="event-card__row">
           <IconStar className="event-card__icon event-card__icon--rating" />
           <span className="event-card__text">
-            {event.ratingValue} ({getRatingCountsLabel(event.ratingsCount)})
+            {getRatingsLabel(event.ratingValue, event.ratingsCount)}
           </span>
         </div>
       </div>

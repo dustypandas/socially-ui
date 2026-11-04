@@ -156,8 +156,8 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
           {activePanel === 'about' && (
             <CommunityPanelAbout
               descriptionHtml={communityPageData.description}
-              futureEvents={communityPageData.eventsSummary.visibleFutureEvents}
-              pastEvents={communityPageData.eventsSummary.visiblePastEvents}
+              futureEvents={communityPageData.eventsSummary.futureEvents}
+              pastEvents={communityPageData.eventsSummary.pastEvents}
               pastEventsTotalCount={communityPageData.eventsSummary.pastEventsCount}
               reviews={reviews}
               organisers={communityPageData.organisers}
@@ -177,8 +177,8 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
           {activePanel === 'events' && canRenderLoginGatedPanel(viewerStatus) && (
             <CommunityPanelEvents
               key={eventFilter}
-              futureEvents={communityPageData.eventsSummary.visibleFutureEvents}
-              pastEvents={communityPageData.eventsSummary.visiblePastEvents}
+              futureEvents={communityPageData.eventsSummary.futureEvents}
+              pastEvents={communityPageData.eventsSummary.pastEvents}
               eventFilter={eventFilter}
               onEventFilterChange={setEventFilter}
               onScrollToTop={scrollToTop}

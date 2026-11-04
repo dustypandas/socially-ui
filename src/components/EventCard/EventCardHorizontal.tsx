@@ -1,9 +1,8 @@
-// import IconCheckOutline from '@src/assets/icon-check-outline.svg?react';
 import IconTime from '@src/assets/icon-time-outline.svg?react';
 import IconMapMarker from '@src/assets/icon-map-marker-outline.svg?react';
 import IconStar from '@src/assets/icon-star.svg?react';
 import type { EventAttendeeStatus, EventBasic, MemberAvatar } from '@src/common-libs/types';
-import { getAttendeesLabel, getDateAndTimeLabels, getRatingCountsLabel } from '@src/helpers/labelHelpers.js';
+import { getAttendeesLabel, getDateAndTimeLabels, getRatingsLabel } from '@src/helpers/labelHelpers.js';
 import './event-card-horizontal.css';
 
 type EventCardHorizontalProps = {
@@ -13,7 +12,6 @@ type EventCardHorizontalProps = {
 export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
   const { timeLabel } = getDateAndTimeLabels(event.startTime);
   const statusLabel = getEventStatusLabel(event.attendeeStatus);
-  const ratingLabel = `${event.ratingValue} (${getRatingCountsLabel(event.ratingsCount)})`;
   const attendeesLabel = getAttendeesLabel(event.attendeesSummary);
 
   return (
@@ -36,7 +34,7 @@ export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
           </span>
           <span className="event-card-horizontal__text-right">
             <IconStar className="event-card-horizontal__icon event-card-horizontal__icon--rating" />
-            {ratingLabel}
+            {getRatingsLabel(event.ratingValue, event.ratingsCount)}
           </span>
         </div>
         <div className="event-card-horizontal__row">

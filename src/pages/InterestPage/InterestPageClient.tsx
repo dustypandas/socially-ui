@@ -38,7 +38,7 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                     type="button"
                     className="interest-page__suggest-btn"
                   >
-                    {events.length > 0 ? 'Suggest Another Activity?' : 'Suggest An Activity?'}
+                    Suggest An Activity?
                   </button>
                 </div>
               </div>

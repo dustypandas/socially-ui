@@ -1,4 +1,4 @@
-export type HomeFeedItemType = 'community' | 'event' | 'interest' | 'member';
+export type FeedItemType = 'community' | 'event' | 'interest' | 'member';
 
 const seenEventKeys: string[] = [];
 const seenCommunityKeys: string[] = [];
@@ -14,8 +14,8 @@ export function getHomeSeenKeys() {
   };
 }
 
-export async function markHomeFeedItemSeen(
-  type: HomeFeedItemType,
+export async function markFeedItemSeen(
+  type: FeedItemType,
   subject: string,
 ): Promise<void> {
   const keys = seenKeysFor(type);
@@ -23,7 +23,7 @@ export async function markHomeFeedItemSeen(
   keys.push(subject);
 }
 
-function seenKeysFor(type: HomeFeedItemType): string[] {
+function seenKeysFor(type: FeedItemType): string[] {
   if (type === 'event') return seenEventKeys;
   if (type === 'community') return seenCommunityKeys;
   if (type === 'member') return seenMemberKeys;

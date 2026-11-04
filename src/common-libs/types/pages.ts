@@ -1,27 +1,27 @@
 import type { CommunityAvatar, CommunityBasic, CommunityEventsSummary } from './community.ts';
 import type { EventAttendeesSummary, EventBasic, EventComplete } from './event.ts';
-import type { HomeFeedInterest, InterestBasic, InterestFollowerRole } from './interest.ts';
-import type { CommunityMemberWithCommunityAvatar, HomeFeedMember, MemberAvatar, MemberFollower, MemberProfile, MemberQuestionAnswer } from './member.ts';
+import type { FeedInterest, InterestBasic, InterestFollowerRole } from './interest.ts';
+import type { CommunityMemberWithCommunityAvatar, FeedMember, MemberAvatar, MemberFollower, MemberProfile, MemberQuestionAnswer } from './member.ts';
 import type { CommunityViewerStatus, EventViewerStatus, Link, MapLocation } from './primitives.ts';
 
-export type HomeSectionId =
-  | 'upcoming-events'
-  | 'fresh-communities'
-  | 'new-members'
-  | 'popular-interests';
+export type FeedSectionId =
+  | 'feed-events'
+  | 'feed-communities'
+  | 'feed-members'
+  | 'feed-interests';
 
-export type HomeEventsScope = 'eventIdsForMe' | 'eventIdsAttending' | 'eventIdsDiscover';
+export type FeedEventsScope = 'eventIdsForMe' | 'eventIdsAttending' | 'eventIdsDiscover';
 
 export type LandingPageData = {
-  popularInterests: InterestBasic[];
-  upcomingEvents: EventBasic[];
+  landingInterests: InterestBasic[];
+  landingEvents: EventBasic[];
 };
 
 export type HomePageData = {
   firstName: string;
   events: {
     items: EventBasic[];
-    keysByScope: Record<HomeEventsScope, string[]>;
+    keysByScope: Record<FeedEventsScope, string[]>;
     seenKeys: string[];
   };
   communities: {
@@ -29,11 +29,11 @@ export type HomePageData = {
     seenKeys: string[];
   };
   members: {
-    items: HomeFeedMember[];
+    items: FeedMember[];
     seenKeys: string[];
   };
   interests: {
-    items: HomeFeedInterest[];
+    items: FeedInterest[];
     seenKeys: string[];
   };
 };

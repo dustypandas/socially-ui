@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import type { HomeSectionId } from '@src/common-libs/types';
+import type { FeedSectionId } from '@src/common-libs/types';
 
-export function useHomeSectionNav(sectionIds: HomeSectionId[]) {
+export function useHomeSectionNav(sectionIds: FeedSectionId[]) {
   const [activeSectionId, setActiveSectionId] = useState<string>(sectionIds[0] ?? '');
   const isProgrammaticScrollRef = useRef(false);
   const cancelScrollEndWaitRef = useRef<(() => void) | null>(null);
@@ -49,7 +49,7 @@ export function useHomeSectionNav(sectionIds: HomeSectionId[]) {
   }, [sectionKey, sectionIds]);
 
   return {
-    activeSectionId: sectionIds.includes(activeSectionId as HomeSectionId)
+    activeSectionId: sectionIds.includes(activeSectionId as FeedSectionId)
       ? activeSectionId
       : (sectionIds[0] ?? ''),
     navigateToSection,

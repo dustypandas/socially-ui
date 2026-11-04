@@ -26,6 +26,6 @@ export type InterestFollowerRole =
 & InterestLabel
 & Omit<Engagement, 'createdAt'>;
 
-export type HomeFeedInterest = InterestBasic & {
+export type FeedInterest = InterestBasic & {
   newFollowersCount?: number;
 };

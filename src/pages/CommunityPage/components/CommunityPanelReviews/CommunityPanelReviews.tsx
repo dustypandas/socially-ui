@@ -29,21 +29,21 @@ export function CommunityPanelReviews({
 }: CommunityPanelReviewsProps) {
   const [reviewFilter, setReviewFilter] = useState<CommunityReviewFilterId>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [displayedCount, setDisplayedCount] = useState(PAGE_SIZE);
 
   const handleFilterChange = (filter: CommunityReviewFilterId) => {
     setReviewFilter(filter);
-    setVisibleCount(PAGE_SIZE);
+    setDisplayedCount(PAGE_SIZE);
     onScrollToTop?.();
   };
   const handleQueryChange = (value: string) => {
     setSearchQuery(value);
-    setVisibleCount(PAGE_SIZE);
+    setDisplayedCount(PAGE_SIZE);
     onScrollToTop?.();
   };
 
-  const visibleReviews = getFilteredReviews(reviews, reviewFilter, searchQuery);
-  const hasMoreItems = visibleReviews.length > visibleCount;
+  const communityReviews = getFilteredReviews(reviews, reviewFilter, searchQuery);
+  const hasMoreItems = communityReviews.length > displayedCount;
   const ratingCountsMap = buildRatingCountsMap(reviews);
 
   return (
@@ -66,17 +66,17 @@ export function CommunityPanelReviews({
       <ColumnsLayout.Main>
         <section className="community-panel-reviews">
           <SectionTitle
-            title={getReviewsSectionTitle(visibleReviews.length, shouldUseExactValue)}
+            title={getReviewsSectionTitle(communityReviews.length, shouldUseExactValue)}
             shouldHideMore
           />
-          {visibleReviews.length === 0 ? (
+          {communityReviews.length === 0 ? (
             <div className="community-panel-reviews__empty">
               No reviews
             </div>
           ) : (
             <>
               <ul className="community-panel-reviews__list">
-                {visibleReviews.slice(0, visibleCount).map((review, index) => (
+                {communityReviews.slice(0, displayedCount).map((review, index) => (
                   <li key={`${review.member.id}-${review.event.id}-${index}`}>
                     <ReviewItem review={review} shouldShowEventName />
                   </li>
@@ -91,7 +91,7 @@ export function CommunityPanelReviews({
                     if (!canShowMore) {
                       return;
                     }
-                    const showMore = () => setVisibleCount(current => current + PAGE_SIZE);
+                    const showMore = () => setDisplayedCount(current => current + PAGE_SIZE);
                     if (requireMemberAccess) {
                       requireMemberAccess(showMore);
                       return;

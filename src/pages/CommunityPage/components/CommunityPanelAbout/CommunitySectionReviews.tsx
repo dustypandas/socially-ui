@@ -4,7 +4,7 @@ import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
 import { getReviewsSectionTitle } from '@src/helpers/labelHelpers';
 import './community-section-reviews.css';
 
-const MAX_DISPLAYED_REVIEWS = 3;
+const MAX_DISPLAYED_COMMUNITY_REVIEWS = 3;
 
 type CommunitySectionReviewsProps = {
   reviews: EventReview[];
@@ -17,13 +17,13 @@ export function CommunitySectionReviews({
   shouldUseExactValue,
   onMoreReviewsClick,
 }: CommunitySectionReviewsProps) {
-  const displayedReviews = reviews.slice(0, MAX_DISPLAYED_REVIEWS);
+  const displayedReviews = reviews.slice(0, MAX_DISPLAYED_COMMUNITY_REVIEWS);
 
   return (
     <section className="community-section-reviews">
       <SectionTitle
         title={getReviewsSectionTitle(reviews.length, shouldUseExactValue)}
-        shouldHideMore={reviews.length <= MAX_DISPLAYED_REVIEWS}
+        shouldHideMore={reviews.length <= MAX_DISPLAYED_COMMUNITY_REVIEWS}
         moreHref="#reviews"
         moreLabel="more reviews →"
         onMoreClick={(event) => {

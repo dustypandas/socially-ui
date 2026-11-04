@@ -80,8 +80,8 @@ export function LandingPage() {
           isHeroMediaLoaded && isEntryRevealed && 'landing-page--entry-revealed1',
           isHeroMediaLoaded && isEntryContentShown && 'landing-page--entry-revealed2',
         ].filter(Boolean).join(' ')}>
-          <LandingInterests popularInterests={landingPageData.popularInterests} />
-          <LandingEvents upcomingEvents={landingPageData.upcomingEvents} />
+          <LandingInterests interests={landingPageData.landingInterests} />
+          <LandingEvents events={landingPageData.landingEvents} />
           <LandingWhySocially />
           {/* <HomeAbout /> */}
         </section>

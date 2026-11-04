@@ -14,16 +14,17 @@ export async function getFilteredEvents(params: EventsFilterParams): Promise<Eve
   );
 }
 
-export async function getHomeUpcomingEvents(): Promise<EventBasic[]> {
-  const MAX_HOME_UPCOMING_EVENTS = 12;
+export async function getFeedEvents(): Promise<EventBasic[]> {
+  const MAX_FEED_EVENTS = 12;
 
   return withAttendeeStatus(
     [...events]
       .sort((a, b) => a.startTime.valueOf() - b.startTime.valueOf())
-      .slice(0, MAX_HOME_UPCOMING_EVENTS),
+      .slice(0, MAX_FEED_EVENTS),
     tempEventStatusesMap,
   );
 }
+export const getLandingEvents = getFeedEvents; // different in theory
 
 export async function getEventsForOneInterest(): Promise<EventBasic[]> {
   return withAttendeeStatus(eventsForOneInterest, tempEventStatusesMap);

@@ -44,7 +44,7 @@ export type MemberQuestionAnswer =
   answer: string;
 };
 
-export type HomeFeedMember = MemberAvatar & {
+export type FeedMember = MemberAvatar & {
   communityName: string;
   questionAnswers: Pick<MemberQuestionAnswer, 'question' | 'answer'>[];
 };

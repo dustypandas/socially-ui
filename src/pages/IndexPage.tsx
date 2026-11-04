@@ -5,6 +5,7 @@ export function IndexPage() {
       <span>
         &emsp;<a href='#/home-ui'>Home</a>
         &emsp;&emsp;&emsp;<a href='#/home-ui-empty'>(empty)</a>
+        &emsp;&emsp;&emsp;<a href='#/home-ui-full'>(full)</a>
       </span>
     </div>
 

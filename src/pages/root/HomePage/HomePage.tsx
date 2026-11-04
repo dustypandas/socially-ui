@@ -3,7 +3,7 @@ import {
   ColumnsLayout,
   PageLayout,
 } from '@src/components';
-import type { HomePageData, HomeSectionId } from '@src/common-libs/types';
+import type { EventBasic, HomePageData, HomeSectionId } from '@src/common-libs/types';
 import {
   HomeNav,
   type HomeNavItem,
@@ -19,7 +19,7 @@ import { useSessionSeed } from '@src/providers/SessionProvider';
 import './home-page.css';
 
 type HomePageProps = {
-  variant?: 'empty';
+  variant?: 'empty' | 'full';
 };
 
 type HomeVisibleSection = {
@@ -34,7 +34,15 @@ export function HomePage({ variant }: HomePageProps) {
 
   useEffect(() => {
     getHomePageData().then(data => {
-      setHomePageData(variant === 'empty' ? getEmptyHomePageData(data) : data);
+      if (variant === 'empty') {
+        setHomePageData(getEmptyHomePageData(data));
+        return;
+      }
+      if (variant === 'full') {
+        setHomePageData(getFullHomePageData(data));
+        return;
+      }
+      setHomePageData(data);
     });
   }, [variant]);
 
@@ -171,4 +179,89 @@ function getEmptyHomePageData(data: HomePageData): HomePageData {
       seenKeys: [],
     },
   };
+}
+
+function getFullHomePageData(data: HomePageData): HomePageData {
+  const FULL_EVENT_SLOTS: { title: string; startTime: Date }[] = [
+    { title: 'Morning coffee chat @ Café Comercial', startTime: getTimestampDaysFromNow(1, 10, 0) },
+    { title: 'Lightning Talks @ Maria Pandora', startTime: getTimestampDaysFromNow(2, 13, 30) },
+    { title: 'Museum sketching @ Prado', startTime: getTimestampDaysFromNow(3, 16, 0) },
+    { title: 'Salsa social @ Monkeys Bar', startTime: getTimestampDaysFromNow(4, 18, 0) },
+    { title: 'Wine tasting @ La Venencia', startTime: getTimestampDaysFromNow(4, 18, 30) },
+    { title: 'Open mic storytelling @ Tropicana', startTime: getTimestampDaysFromNow(4, 19, 0) },
+    { title: 'Jazz jam @ Café Barbieri', startTime: getTimestampDaysFromNow(4, 19, 30) },
+    { title: 'Urban sketching @ CentroCentro', startTime: getTimestampDaysFromNow(5, 11, 0) },
+    { title: 'Language exchange picnic @ Retiro', startTime: getTimestampDaysFromNow(6, 12, 30) },
+    { title: 'Board games @ Malasaña', startTime: getTimestampDaysFromNow(7, 18, 0) },
+    { title: 'Psychedelic sharing circle', startTime: getTimestampDaysFromNow(8, 17, 0) },
+    { title: 'Open air lindy hop @ Retiro', startTime: getTimestampDaysFromNow(9, 13, 0) },
+    { title: 'Poetry night @ Lavapiés', startTime: getTimestampDaysFromNow(11, 19, 30) },
+    { title: 'Tapas crawl @ La Latina', startTime: getTimestampDaysFromNow(13, 20, 0) },
+    { title: 'Photography walk @ Sol', startTime: getTimestampDaysFromNow(15, 17, 30) },
+    { title: 'Chess in the park @ Retiro', startTime: getTimestampDaysFromNow(17, 11, 30) },
+    { title: 'Film club @ Cine Doré', startTime: getTimestampDaysFromNow(19, 19, 0) },
+    { title: 'Ceramics workshop @ Embajadores', startTime: getTimestampDaysFromNow(22, 18, 0) },
+    { title: 'Running club @ Madrid Río', startTime: getTimestampDaysFromNow(25, 8, 0) },
+    { title: 'Book swap @ Café Comercial', startTime: getTimestampDaysFromNow(28, 18, 30) },
+    { title: 'Flamenco tablao @ Huertas', startTime: getTimestampDaysFromNow(31, 20, 0) },
+    { title: 'Sunday market stroll @ El Rastro', startTime: getTimestampDaysFromNow(34, 11, 0) },
+    { title: 'Rooftop drinks @ Palacio', startTime: getTimestampDaysFromNow(38, 19, 0) },
+    { title: 'Hiking day trip @ La Pedriza', startTime: getTimestampDaysFromNow(45, 9, 0) },
+  ];
+
+  const events = buildFullEvents(data.events.items);
+
+  return {
+    ...data,
+    events: {
+      items: events,
+      keysByScope: {
+        eventIdsForMe: events.map(event => event.id),
+        eventIdsAttending: events.slice(0, 4).map(event => event.id),
+        eventIdsDiscover: events.slice(8, 16).map(event => event.id),
+      },
+      seenKeys: [],
+    },
+  };
+
+  function buildFullEvents(templates: EventBasic[]): EventBasic[] {
+    if (templates.length === 0) return [];
+
+    return FULL_EVENT_SLOTS
+      .map((slot, index) => {
+        const template = templates[index % templates.length];
+        const slug = toFullEventSlug(slot.title);
+
+        return {
+          id: slug,
+          slug,
+          title: slot.title,
+          imageUrl: template.imageUrl,
+          startTime: slot.startTime,
+          mapLocation: template.mapLocation,
+          attendeesSummary: template.attendeesSummary,
+          ratingValue: template.ratingValue,
+          ratingsCount: template.ratingsCount,
+          descriptionText: template.descriptionText,
+          visibility: template.visibility,
+        };
+      })
+      .sort((a, b) => a.startTime.valueOf() - b.startTime.valueOf());
+  }
+
+  function toFullEventSlug(title: string): string {
+    return title
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
+  function getTimestampDaysFromNow(daysFromNow: number, hours: number, minutes: number): Date {
+    const date = new Date();
+    date.setDate(date.getDate() + daysFromNow);
+    date.setHours(hours, minutes, 0, 0);
+    return date;
+  }
 }

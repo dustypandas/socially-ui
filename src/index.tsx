@@ -37,6 +37,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/landing-ui' element={<LandingPage />} />
         <Route path='/home-ui' element={<HomePage />} />
         <Route path='/home-ui-empty' element={<HomePage variant="empty" />} />
+        <Route path='/home-ui-full' element={<HomePage variant="full" />} />
         <Route path='/interests-ui' element={<InterestsPageClient />} />
         <Route path='/one-interest-ui' element={<InterestPageClient />} />
         <Route path='/one-interest-ui-empty' element={<InterestPageClient variant="empty" />} />

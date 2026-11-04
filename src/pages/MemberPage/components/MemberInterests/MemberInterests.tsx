@@ -19,9 +19,11 @@ export function MemberInterests({ interests }: MemberInterestsProps) {
               <a href="#/one-interest-ui" className="member-interests__link">
                 #{interest.label}
               </a>
-              <span className="member-interests__count">
-                {getAttendedLabel(interest.attendedCount)}
-              </span>
+              {interest.attendedCount && (
+                <span className="member-interests__count">
+                  {getAttendedLabel(interest.attendedCount)}
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -31,6 +33,10 @@ export function MemberInterests({ interests }: MemberInterestsProps) {
 }
 
 function getAttendedLabel(attendedCount: number): string {
+  if (!attendedCount) {
+    return '';
+  }
+
   if (attendedCount <= 4) {
     return `${attendedCount} attended`;
   }

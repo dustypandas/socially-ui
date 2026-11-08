@@ -13,7 +13,7 @@ export function FeedMembers({ members }: FeedMembersProps) {
     <section id="feed-members" className="feed-members">
       <SectionTitle
         title="New Members"
-        shouldHideMore={members.length <= MAX_FEED_MEMBERS}
+        exploreLink={members.length <= MAX_FEED_MEMBERS ? undefined : { href: '#' }}
       />
       <div className="feed-members__summary">
         {members.length} new members recently joined one of your communities.

@@ -9,7 +9,7 @@ type MemberInterestsProps = {
 export function MemberInterests({ interests }: MemberInterestsProps) {
   return (
     <section className="member-interests">
-      <SectionTitle title="Top interests" moreHref="#/interests-ui" />
+      <SectionTitle title="Top interests" />
       {interests.length === 0 ? (
         <div className="member-interests__empty">no followed interests</div>
       ) : (

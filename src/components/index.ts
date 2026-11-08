@@ -20,4 +20,4 @@ export { Overlay } from './Overlay/Overlay';
 export { PageLayout } from './PageLayout/PageLayout';
 export { PageTitle } from './PageTitle/PageTitle';
 export { ReviewItem } from './ReviewItem/ReviewItem';
-export { SectionTitle, SectionMoreLink } from './SectionTitle/SectionTitle';
+export { SectionExploreLink, SectionTitle } from './SectionTitle/SectionTitle';

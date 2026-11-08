@@ -1,60 +1,51 @@
 import type { MouseEvent } from 'react';
 import './section-title.css';
 
-type SectionMoreLinkProps = {
-  href: string;
-  label?: string;
-  variant?: 'inline' | 'footer';
-  className?: string;
+type ExploreLinkProps = {
+  labelHtml?: string;
+  href?: string;
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
-export function SectionMoreLink({
-  href,
-  label = 'more&thinsp;→',
+type SectionExploreLinkProps = ExploreLinkProps & {
+  variant?: 'inline' | 'footer';
+};
+
+export function SectionExploreLink({
+  href = '#',
+  labelHtml = 'more&thinsp;→',
   variant = 'inline',
-  className,
   onClick,
-}: SectionMoreLinkProps) {
+}: SectionExploreLinkProps) {
   return (
     <a
       href={href}
       className={[
-        'section-title__more',
-        `section-title__more--${variant}`,
-        className,
-      ].filter(Boolean).join(' ')}
+        'section-title__explore-link',
+        `section-title__explore-link--${variant}`,
+      ].join(' ')}
       onClick={onClick}
-      dangerouslySetInnerHTML={{ __html: label }}
+      dangerouslySetInnerHTML={{ __html: labelHtml }}
     />
   );
 }
 
 type SectionTitleProps = {
   title: string;
-  moreHref?: string;
-  moreLabel?: string;
-  shouldHideMore?: boolean;
-  onMoreClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
+  exploreLink?: ExploreLinkProps;
 };
 
 export function SectionTitle({
   title,
-  moreHref = '#',
-  moreLabel,
-  shouldHideMore = false,
-  onMoreClick,
+  exploreLink,
 }: SectionTitleProps) {
+  const shouldShowExploreLink = !!exploreLink?.href || !!exploreLink?.onClick;
+
   return (
     <div className="section-title">
       <h2 className="section-title__title">{title}</h2>
-      {!shouldHideMore && (
-        <SectionMoreLink
-          href={moreHref}
-          label={moreLabel}
-          variant="inline"
-          onClick={onMoreClick}
-        />
+      {shouldShowExploreLink && (
+        <SectionExploreLink {...exploreLink} />
       )}
     </div>
   );

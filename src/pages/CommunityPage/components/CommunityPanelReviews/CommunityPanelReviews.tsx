@@ -67,7 +67,6 @@ export function CommunityPanelReviews({
         <section className="community-panel-reviews">
           <SectionTitle
             title={getReviewsSectionTitle(communityReviews.length, shouldUseExactValue)}
-            shouldHideMore
           />
           {communityReviews.length === 0 ? (
             <div className="community-panel-reviews__empty">

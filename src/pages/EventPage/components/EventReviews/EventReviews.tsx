@@ -18,11 +18,12 @@ export function EventReviews({ reviews, onMoreClick }: EventReviewsProps) {
     <section className="event-reviews">
       <SectionTitle
         title={getReviewsSectionTitle(reviews.length)}
-        shouldHideMore={reviews.length <= MAX_DISPLAYED_EVENT_REVIEWS}
-        moreLabel="more reviews →"
-        onMoreClick={(event) => {
-          event.preventDefault();
-          onMoreClick?.();
+        exploreLink={reviews.length <= MAX_DISPLAYED_EVENT_REVIEWS ? undefined : {
+          labelHtml: 'more reviews →',
+          onClick: (event) => {
+            event.preventDefault();
+            onMoreClick?.();
+          },
         }}
       />
       {reviews.length === 0 ? (

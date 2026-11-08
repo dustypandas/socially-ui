@@ -12,8 +12,7 @@ export function FeedCommunities({ communities }: FeedCommunitiesProps) {
     <section id="feed-communities" className="feed-communities">
       <SectionTitle
         title="Fresh Communities"
-        moreHref="#/communities-ui"
-        moreLabel="more communities →"
+        exploreLink={{ href: '#/communities-ui', labelHtml: 'more communities →' }}
       />
       <CommunitiesGrid communities={communities} isHomeFeed />
     </section>

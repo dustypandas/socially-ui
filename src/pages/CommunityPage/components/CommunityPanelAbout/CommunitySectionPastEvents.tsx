@@ -25,12 +25,13 @@ export function CommunitySectionPastEvents({
     <section className="community-section-past-events">
       <SectionTitle
         title={getPastEventsSectionTitle(count, shouldUseExactValue)}
-        shouldHideMore={count <= MAX_DISPLAYED_COMMUNITY_PAST_EVENTS}
-        moreHref="#"
-        moreLabel="past events →"
-        onMoreClick={(event) => {
-          event.preventDefault();
-          onPastEventsClick?.();
+        exploreLink={count <= MAX_DISPLAYED_COMMUNITY_PAST_EVENTS ? undefined : {
+          href: '#',
+          labelHtml: 'past events →',
+          onClick: (event) => {
+            event.preventDefault();
+            onPastEventsClick?.();
+          },
         }}
       />
       <EventsGrid events={displayedEvents} />

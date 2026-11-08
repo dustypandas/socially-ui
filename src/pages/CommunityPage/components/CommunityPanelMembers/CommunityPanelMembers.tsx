@@ -83,7 +83,7 @@ export function CommunityPanelMembers({
       </ColumnsLayout.Aside>
       <ColumnsLayout.Main>
         <section className="community-panel-members">
-          <SectionTitle title={getMembersSectionTitle(members, memberRequests, activeFilter)} shouldHideMore />
+          <SectionTitle title={getMembersSectionTitle(members, memberRequests, activeFilter)} />
           {displayedItems.length === 0 ? (
             <div className="community-panel-members__empty">
               {isRequests ? 'No requests' : 'No members'}

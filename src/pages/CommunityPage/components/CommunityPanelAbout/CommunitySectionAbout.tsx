@@ -8,7 +8,7 @@ type CommunitySectionAboutProps = {
 export function CommunitySectionAbout({ detailsHtml }: CommunitySectionAboutProps) {
   return (
     <section className="community-section-about">
-      <SectionTitle title="Who We Are" shouldHideMore />
+      <SectionTitle title="Who We Are" />
       <div
         className="community-section-about__content"
         dangerouslySetInnerHTML={{ __html: detailsHtml }}

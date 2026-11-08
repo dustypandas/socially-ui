@@ -28,8 +28,7 @@ export function FeedEvents({ events, eventScopeIds }: FeedEventsProps) {
     <section id="feed-events" className="feed-events">
       <SectionTitle
         title="Upcoming Events"
-        moreHref="#/events-ui"
-        moreLabel="more events →"
+        exploreLink={{ href: '#/events-ui', labelHtml: 'more events →' }}
       />
       <div className="feed-events__filters">
         {FEED_EVENT_SCOPE_OPTIONS.map(option => {

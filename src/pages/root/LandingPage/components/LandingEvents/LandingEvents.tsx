@@ -1,5 +1,5 @@
 import type { EventBasic } from '@src/common-libs/types';
-import { EventCard, SectionTitle, SectionMoreLink } from '@src/components';
+import { EventCard, SectionExploreLink, SectionTitle } from '@src/components';
 import './landing-events.css';
 
 type LandingEventsProps = {
@@ -11,7 +11,7 @@ export function LandingEvents({ events }: LandingEventsProps) {
     <section className="landing-events" id="landing-events">
       <div className="width-container">
         <div className="landing-page__divider"></div>
-        <SectionTitle title="Upcoming Events" moreHref="#/events-ui" />
+        <SectionTitle title="Upcoming Events" exploreLink={{ href: '#/events-ui' }} />
         <div className="landing-events__grid">
           {events.map(event => {
             return (
@@ -22,7 +22,7 @@ export function LandingEvents({ events }: LandingEventsProps) {
             );
           })}
         </div>
-        <SectionMoreLink href="#/events-ui" variant="footer" />
+        <SectionExploreLink href="#/events-ui" variant="footer" />
       </div>
     </section>
   );

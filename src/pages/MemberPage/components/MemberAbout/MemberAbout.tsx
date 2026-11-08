@@ -13,7 +13,7 @@ export function MemberAbout({ questionAnswers }: MemberAboutProps) {
 
   return (
     <section className="member-about">
-      <SectionTitle title="About" moreHref="#" />
+      <SectionTitle title="About" />
       <dl className="member-about__list">
         {questionAnswers.map(item => (
           <div key={item.question} className="member-about__item">

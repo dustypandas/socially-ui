@@ -15,8 +15,7 @@ export function FeedInterests({ interests }: FeedInterestsProps) {
     <section id="feed-interests" className="feed-interests">
       <SectionTitle
         title="Growing Interests"
-        moreHref="#/interests-ui"
-        moreLabel="more interests →"
+        exploreLink={{ href: '#/interests-ui', labelHtml: 'more interests →' }}
       />
       <ul className="feed-interests__list">
         {displayedInterests.map(interest => (
@@ -26,7 +25,7 @@ export function FeedInterests({ interests }: FeedInterestsProps) {
             data-feed-type="interest"
             data-feed-subject={interest.label}
           >
-            <a href="#/one-interest-ui" className="feed-interests__link">
+            <a href="#/one-interest-ui" className="feed-interests__link" target="_blank">
               #{interest.label} ({interest.followersCount ?? 0})
             </a>
             {interest.newFollowersCount != null && interest.newFollowersCount > 0 && (

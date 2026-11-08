@@ -8,7 +8,7 @@ type EventDescriptionProps = {
 export function EventDescription({ htmlContent }: EventDescriptionProps) {
   return (
     <section id="event-description" className="event-description">
-      <SectionTitle title="Event Description" shouldHideMore />
+      <SectionTitle title="Event Description" />
 
       <div
         className="event-description__content"

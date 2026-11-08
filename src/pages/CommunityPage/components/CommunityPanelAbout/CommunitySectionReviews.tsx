@@ -23,12 +23,13 @@ export function CommunitySectionReviews({
     <section className="community-section-reviews">
       <SectionTitle
         title={getReviewsSectionTitle(reviews.length, shouldUseExactValue)}
-        shouldHideMore={reviews.length <= MAX_DISPLAYED_COMMUNITY_REVIEWS}
-        moreHref="#reviews"
-        moreLabel="more reviews →"
-        onMoreClick={(event) => {
-          event.preventDefault();
-          onMoreReviewsClick?.();
+        exploreLink={reviews.length <= MAX_DISPLAYED_COMMUNITY_REVIEWS ? undefined : {
+          href: '#reviews',
+          labelHtml: 'more reviews →',
+          onClick: (event) => {
+            event.preventDefault();
+            onMoreReviewsClick?.();
+          },
         }}
       />
       <ul className="community-section-reviews__list">

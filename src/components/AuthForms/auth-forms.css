@@ -122,7 +122,7 @@
 
 @keyframes authPageSlideIn {
   from {
-    transform: translateY(15%);
+    transform: translateY(1.5rem);
     opacity: 0;
   }
 

@@ -72,10 +72,10 @@ export function IndexPage() {
       </span>
     </div>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <a href='#/signup-ui'>Signup ui</a>
+      <a href='#/join-ui'>Join ui</a>
       <span>
-        &emsp;<a href='#/signup-verify-ui'>Signup verify</a>
-        &emsp;&emsp;&emsp;<a href='#/signup-final-ui'>Signup final step</a>
+        &emsp;<a href='#/join-verify-ui'>Join verify</a>
+        &emsp;&emsp;&emsp;<a href='#/join-final-ui'>Join final step</a>
       </span>
     </div>
 

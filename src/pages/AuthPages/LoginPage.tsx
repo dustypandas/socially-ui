@@ -15,7 +15,7 @@ export function LoginPage() {
   const { refreshSession } = useSession();
   const fromPath = getSafeRedirectPath(searchParams.get('from') ?? undefined);
   const intent = searchParams.get('intent') ?? undefined;
-  const signupHref = getPathWithQuery('/signup-ui', {
+  const joinHref = getPathWithQuery('/join-ui', {
     from: fromPath || undefined,
     intent,
   });
@@ -41,7 +41,7 @@ export function LoginPage() {
             )}
           </div>
           <AuthLogin
-            signupHref={signupHref}
+            joinHref={joinHref}
             resetHref={resetHref}
             onComplete={handleComplete}
           />

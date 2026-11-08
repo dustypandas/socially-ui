@@ -13,7 +13,7 @@ export function ReviewItem({ review, shouldShowEventName = false }: ReviewItemPr
 
   return (
     <article className="review-item">
-      <img className="review-item__avatar" src={member.imageUrl} alt="" />
+      <img className="review-item__avatar" src={member.imageUrl} />
       <div className="review-item__details">
         <div className="review-item__name-row">
           <div className="review-item__name">

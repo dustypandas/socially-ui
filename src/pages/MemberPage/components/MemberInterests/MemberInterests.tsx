@@ -1,5 +1,5 @@
 import type { InterestFollowerRole } from '@src/common-libs/types';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { SectionTitle } from '@src/components';
 import './member-interests.css';
 
 type MemberInterestsProps = {
@@ -9,7 +9,7 @@ type MemberInterestsProps = {
 export function MemberInterests({ interests }: MemberInterestsProps) {
   return (
     <section className="member-interests">
-      <SectionTitle title="Top interests" />
+      <SectionTitle title="Top Interests" />
       {interests.length === 0 ? (
         <div className="member-interests__empty">no followed interests</div>
       ) : (

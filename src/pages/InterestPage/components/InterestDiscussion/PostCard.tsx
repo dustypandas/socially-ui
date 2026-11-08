@@ -51,7 +51,6 @@
 //         <img
 //           className="discussion-post__avatar"
 //           src={avatarUrl}
-//           alt=""
 //         />
 //         <div className="discussion-post__meta">
 //           <span className="discussion-post__author">

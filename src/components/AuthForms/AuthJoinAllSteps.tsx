@@ -1,47 +1,47 @@
 import { useState, type ReactNode } from 'react';
-import { AuthSignupFinal } from './AuthSignupFinal';
-import { AuthSignupInitial } from './AuthSignupInitial';
-import { AuthSignupVerify } from './AuthSignupVerify';
+import { AuthJoinFinal } from './AuthJoinFinal';
+import { AuthJoinInitial } from './AuthJoinInitial';
+import { AuthJoinVerify } from './AuthJoinVerify';
 import './auth-forms.css';
 
 const SWITCH_ANIMATION_MS = 600;
 
-export type SignupStep = 'initial' | 'verify' | 'final';
+export type JoinStep = 'initial' | 'verify' | 'final';
 
-type AuthSignupAllStepsProps = {
+type AuthJoinAllStepsProps = {
   loginHref: string;
   authContextSubtitle: string;
   initialEmail?: string;
-  initialStep?: SignupStep;
+  initialStep?: JoinStep;
   onComplete: () => void | Promise<void>;
 };
 
-export function AuthSignupAllSteps({
+export function AuthJoinAllSteps({
   loginHref,
   authContextSubtitle,
   initialEmail = '',
   initialStep,
   onComplete,
-}: AuthSignupAllStepsProps) {
-  const [signupStep, setSignupStep] = useState<SignupStep>(
+}: AuthJoinAllStepsProps) {
+  const [joinStep, setJoinStep] = useState<JoinStep>(
     initialStep ?? (initialEmail ? 'verify' : 'initial'),
   );
   const [email, setEmail] = useState(initialEmail);
   const [isSwitching, setIsSwitching] = useState(false);
 
-  const goToStep = (nextStep: SignupStep) => {
-    if (isSwitching || nextStep === signupStep) return;
+  const goToStep = (nextStep: JoinStep) => {
+    if (isSwitching || nextStep === joinStep) return;
 
     setIsSwitching(true);
-    setSignupStep(nextStep);
+    setJoinStep(nextStep);
     window.setTimeout(() => setIsSwitching(false), SWITCH_ANIMATION_MS);
   };
 
   let stepPanel: ReactNode;
-  switch (signupStep) {
+  switch (joinStep) {
     case 'initial':
       stepPanel = (
-        <AuthSignupInitial
+        <AuthJoinInitial
           loginHref={loginHref}
           onSuccess={async (submittedEmail) => {
             setEmail(submittedEmail);
@@ -52,7 +52,7 @@ export function AuthSignupAllSteps({
       break;
     case 'verify':
       stepPanel = (
-        <AuthSignupVerify
+        <AuthJoinVerify
           email={email}
           onBack={() => goToStep('initial')}
           onSuccess={() => goToStep('final')}
@@ -61,12 +61,12 @@ export function AuthSignupAllSteps({
       break;
     case 'final':
       stepPanel = (
-        <AuthSignupFinal onSuccess={onComplete} />
+        <AuthJoinFinal onSuccess={onComplete} />
       );
       break;
   }
 
-  const title = signupStep === 'final'
+  const title = joinStep === 'final'
     ? <>Bienvenidx <span className="text--full-color">🙂</span> Last Step!</>
     : 'Bienvenidx, let\'s get started!';
 

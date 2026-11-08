@@ -23,9 +23,9 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
   );
   const { isLoggedIn } = useSession();
   const [rawCommunityPageData, setRawCommunityPageData] = useState<CommunityPageData | null>(null);
-  const [communityMembers, setCommunityMembers] = useState<CommunityMemberWithMemberAvatar[]>([]);
-  const [communityMemberRequests, setCommunityMemberRequests] = useState<CommunityMemberRequest[]>([]);
-  const [reviews, setReviews] = useState<EventReview[]>([]);
+  const [communityMembers, setCommunityMembers] = useState<CommunityMemberWithMemberAvatar[] | null>(null);
+  const [communityMemberRequests, setCommunityMemberRequests] = useState<CommunityMemberRequest[] | null>(null);
+  const [reviews, setReviews] = useState<EventReview[] | null>(null);
   const [joinConditions, setJoinConditions] = useState<CommunityJoinConditions | undefined>();
   const [hasLeftMembership, setHasLeftMembership] = useState(false);
   const [resolvedMemberRequestIds, setResolvedMemberRequestIds] = useState<string[]>([]);
@@ -130,11 +130,15 @@ export function useCommunityPageStates({ variant }: CommunityPageClientProps) {
     return pageData;
   }, [variant, rawCommunityPageData, hasLeftMembership]);
 
-  const displayedMembers = variant === 'empty' ? communityMembers.slice(0, 1) : communityMembers;
+  const displayedMembers = communityMembers == null
+    ? null
+    : variant === 'empty' ? communityMembers.slice(0, 1) : communityMembers;
   const displayedRequests = communityPageData?.isOrganiser === true && variant !== 'empty'
     ? communityMemberRequests
     : [];
-  const displayedReviews = variant === 'empty' ? [] : reviews;
+  const displayedReviews = reviews == null
+    ? null
+    : variant === 'empty' ? [] : reviews;
 
   const viewerStatus: CommunityViewerStatus | undefined = communityPageData?.viewerStatus;
 

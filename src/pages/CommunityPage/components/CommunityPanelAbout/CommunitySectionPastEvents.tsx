@@ -1,6 +1,6 @@
 import type { EventBasic } from '@src/common-libs/types';
 import { EventsGrid } from '@src/pages/EventsPage/components/EventsGrid/EventsGrid';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { SectionTitle } from '@src/components';
 import { getPastEventsSectionTitle } from '@src/helpers/labelHelpers';
 import './community-section-past-events.css';
 
@@ -26,7 +26,6 @@ export function CommunitySectionPastEvents({
       <SectionTitle
         title={getPastEventsSectionTitle(count, shouldUseExactValue)}
         exploreLink={count <= MAX_DISPLAYED_COMMUNITY_PAST_EVENTS ? undefined : {
-          href: '#',
           labelHtml: 'past events →',
           onClick: (event) => {
             event.preventDefault();

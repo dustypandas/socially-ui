@@ -1,0 +1,17 @@
+---
+description: Prefer div over p where possible
+alwaysApply: true
+---
+
+# Prefer div over p
+
+Use a `div` instead of a `p` when either tag can hold the content.
+
+```tsx
+<div className="event-reviews__empty">No reviews yet</div>
+<div className="overlay__subtitle">{subtitle}</div>
+```
+
+Keep a `p` only when the markup already uses one and you are not changing that element, or when a paragraph tag is required.
+
+Leave existing `p` tags alone unless you are already changing that markup.

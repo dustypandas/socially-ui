@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { EventBasic } from '@src/common-libs/types';
-import { ColumnsLayout, CommunityLocations, EventTimeline } from '@src/components';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { ColumnsLayout, CommunityLocations, EventTimeline, SectionTitle } from '@src/components';
 import {
   getPastEventsSectionTitle,
   getUpcomingEventsSectionTitle,

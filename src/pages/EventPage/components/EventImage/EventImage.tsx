@@ -2,17 +2,16 @@ import './event-image.css';
 
 type EventImageProps = {
   src: string;
-  alt?: string;
 };
 
-export function EventImage({ src, alt = '' }: EventImageProps) {
+export function EventImage({ src }: EventImageProps) {
   return (
     <div className="event-image">
       <div className="event-image__glow">
-        <img className="event-image__img" src={src} alt="" />
+        <img className="event-image__img" src={src} />
       </div>
       <div className="event-image__wrapper">
-        <img className="event-image__img" src={src} alt={alt} />
+        <img className="event-image__img" src={src} />
       </div>
     </div>
   );

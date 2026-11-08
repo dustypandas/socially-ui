@@ -1,6 +1,6 @@
 import { signupVerifyCode } from '@src/data';
 import { useEffect, useRef, useState } from 'react';
-import './auth-signup-verify.css';
+import './auth-join-verify.css';
 
 const CODE_LENGTH = 6;
 
@@ -10,17 +10,17 @@ function createEmptyDigits() {
 
 type VerifyStatus = 'idle' | 'loading';
 
-type AuthSignupVerifyProps = {
+type AuthJoinVerifyProps = {
   email: string;
   onSuccess: () => void | Promise<void>;
   onBack: () => void;
 };
 
-export function AuthSignupVerify({
+export function AuthJoinVerify({
   email,
   onSuccess,
   onBack,
-}: AuthSignupVerifyProps) {
+}: AuthJoinVerifyProps) {
   const [digits, setDigits] = useState(createEmptyDigits);
   const [status, setStatus] = useState<VerifyStatus>('idle');
   const [error, setError] = useState('');
@@ -126,11 +126,11 @@ export function AuthSignupVerify({
       <form
         className={[
           'auth-form__form',
-          isLoading && 'auth-signup-verify__form--loading',
+          isLoading && 'auth-join-verify__form--loading',
         ].filter(Boolean).join(' ')}
         onSubmit={handleSubmit}
       >
-        <div className="auth-signup-verify__digits">
+        <div className="auth-join-verify__digits">
           {digits.map((digit, index) => (
             <input
               key={index}
@@ -140,7 +140,7 @@ export function AuthSignupVerify({
               type="text"
               inputMode="numeric"
               autoComplete={index === 0 ? 'one-time-code' : 'off'}
-              className="auth-signup-verify__digit"
+              className="auth-join-verify__digit"
               value={digit}
               maxLength={1}
               disabled={isLoading}
@@ -157,7 +157,7 @@ export function AuthSignupVerify({
         Didn't receive the email?{' '}
         <button
           type="button"
-          className="auth-signup-verify__try-again"
+          className="auth-join-verify__try-again"
           onClick={onBack}
           disabled={isLoading}
         >

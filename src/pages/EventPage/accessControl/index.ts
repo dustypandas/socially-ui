@@ -1,4 +1,5 @@
 export {
+  canAddReview,
   canViewEventAttendees,
   hasRsvp,
   isLoggedOut,

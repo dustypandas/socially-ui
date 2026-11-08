@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { toHashHref } from '@src/common-libs/helpers';
 import { signupInitial } from '@src/data';
-import './auth-signup-initial.css';
+import './auth-forms.css';
 
-type AuthSignupInitialProps = {
+type AuthJoinInitialProps = {
   loginHref: string;
   onSuccess: (email: string) => void | Promise<void>;
 };
 
-export function AuthSignupInitial({ loginHref, onSuccess }: AuthSignupInitialProps) {
+export function AuthJoinInitial({ loginHref, onSuccess }: AuthJoinInitialProps) {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');

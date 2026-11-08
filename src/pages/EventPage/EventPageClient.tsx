@@ -6,7 +6,7 @@ import { addReview, attendEvent } from '@src/data';
 import { getElementDocumentOffsetTop, useScrolledPastDistance } from '@src/hooks/useScrolledPastDistance';
 import { canRenderMemberGatedPanel } from '@src/pages/CommunityPage/accessControl';
 import { CommunityOverlayJoin } from '@src/pages/CommunityPage/components';
-import { hasRsvp, useEventAccess } from './accessControl';
+import { canAddReview, hasRsvp, useEventAccess } from './accessControl';
 import {
   EventAttendCard,
   EventOverlayActions,
@@ -30,6 +30,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
   const intent = searchParams.get('intent') ?? undefined;
   const {
     eventPageData,
+    reviews,
     joinConditions,
     setEventViewerStatus,
     refreshEventPageData,
@@ -140,7 +141,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
             <ColumnsLayout.Main>
               <div className="event-page__hero">
                 <div className="event-page__stacked-image">
-                  <EventImage src={eventPageData.imageUrl} alt={eventPageData.title} />
+                  <EventImage src={eventPageData.imageUrl} />
                 </div>
                 <EventIntro
                   title={eventPageData.title}
@@ -162,6 +163,11 @@ export function EventPageClient({ variant }: EventPageClientProps) {
                 isHost={eventPageData.isHost === true}
                 isPastEvent={isPastEvent}
                 hasReviewed={eventPageData.hasBeenReviewed}
+                canAddReview={canAddReview(
+                  eventViewerStatus,
+                  eventPageData.isHost === true,
+                  isPastEvent,
+                )}
                 onAddReviewClick={handleAddReviewClick}
               />
               <div className="interest-page__divider--hidden" />
@@ -175,7 +181,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
               />
               <div className="event-page__divider" />
               <EventReviews
-                reviews={eventPageData.reviews ?? []}
+                reviews={reviews}
                 onMoreClick={() => {
                   void handleOpenReviews();
                 }}
@@ -184,7 +190,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
             <ColumnsLayout.Aside>
               <div className="event-page__aside">
                 <div className="event-page__aside-image">
-                  <EventImage src={eventPageData.imageUrl} alt={eventPageData.title} />
+                  <EventImage src={eventPageData.imageUrl} />
                 </div>
                 <div ref={asideStickyRef} className="event-page__aside-sticky">
                   <h2
@@ -219,6 +225,11 @@ export function EventPageClient({ variant }: EventPageClientProps) {
         isHost={eventPageData.isHost === true}
         isPastEvent={isPastEvent}
         hasReviewed={eventPageData.hasBeenReviewed}
+        canAddReview={canAddReview(
+          eventViewerStatus,
+          eventPageData.isHost === true,
+          isPastEvent,
+        )}
         onAddReviewClick={handleAddReviewClick}
       />
       <CommunityOverlayJoin
@@ -250,7 +261,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
       <EventOverlayReviews
         isOpen={isReviewsOverlayOpen}
         onClose={handleReviewsOverlayClose}
-        reviews={eventPageData.reviews ?? []}
+        reviews={reviews ?? []}
       />
       <EventOverlayAddReview
         isOpen={isAddReviewOverlayOpen}

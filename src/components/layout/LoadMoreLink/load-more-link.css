@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@import '../../../globals.css';
+
+.load-more-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--global-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  @apply courier-inline;
+  padding: 1.5rem 0 0;
+
+  &:hover {
+    color: var(--global-text);
+  }
+}
+
+.load-more-link__icon {
+  display: inline-block;
+  transform: translateY(-0.225em);
+}

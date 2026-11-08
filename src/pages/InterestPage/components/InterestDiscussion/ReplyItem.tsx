@@ -15,7 +15,6 @@
 //       <img
 //         className="discussion-reply__avatar"
 //         src={avatarUrl}
-//         alt=""
 //       />
 //       <div className="discussion-reply__content">
 //         <div className="discussion-reply__meta">

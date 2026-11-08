@@ -1,6 +1,5 @@
 import type { EventReview } from '@src/common-libs/types';
-import { ReviewItem } from '@src/components';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { ReviewItem, SectionTitle } from '@src/components';
 import { getReviewsSectionTitle } from '@src/helpers/labelHelpers';
 import './community-section-reviews.css';
 

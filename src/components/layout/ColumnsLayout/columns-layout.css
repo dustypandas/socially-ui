@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '../../globals.css';
+@import '../../../globals.css';
 
 .columns-layout {
   --columns-gap: 2rem;

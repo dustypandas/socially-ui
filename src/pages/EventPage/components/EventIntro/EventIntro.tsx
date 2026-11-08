@@ -23,11 +23,7 @@ export function EventIntro({ title, startTime, location, address }: EventIntroPr
     <header className="event-intro">
       <h1 className="event-intro__title">{title}</h1>
       <div className="event-intro__attributes">
-        <button
-          type="button"
-          className="event-intro__calendar-row"
-          onClick={() => smoothScrollToSection('event-description')}
-        >
+        <div className="event-intro__attribute-row">
           <div className="event-intro__calendar">
             <div className="event-intro__calendar-month">{monthShort}</div>
             <div className="event-intro__calendar-date">{dateShort}</div>
@@ -36,7 +32,7 @@ export function EventIntro({ title, startTime, location, address }: EventIntroPr
             <div className="event-intro__attribute-primary">{dateLong}</div>
             <div className="event-intro__attribute-secondary">{timeLong}</div>
           </div>
-        </button>
+        </div>
         <button
           type="button"
           className="event-intro__location-row"

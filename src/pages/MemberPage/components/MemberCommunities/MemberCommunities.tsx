@@ -1,5 +1,5 @@
 import type { CommunityMemberWithCommunityAvatar } from '@src/common-libs/types';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { SectionTitle } from '@src/components';
 import { CommunityAvatar } from '../CommunityAvatar/CommunityAvatar';
 import './member-communities.css';
 

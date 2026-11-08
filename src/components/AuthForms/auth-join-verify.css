@@ -1,12 +1,12 @@
 @import './auth-forms.css';
 
-.auth-signup-verify__digits {
+.auth-join-verify__digits {
   display: flex;
   gap: 0.75rem;
   padding: 0 0.5rem;
 }
 
-.auth-signup-verify__digit {
+.auth-join-verify__digit {
   flex: 1;
   aspect-ratio: 1;
   min-width: 0;
@@ -23,12 +23,12 @@
   }
 }
 
-.auth-signup-verify__form--loading {
+.auth-join-verify__form--loading {
   position: relative;
   pointer-events: none;
 }
 
-.auth-signup-verify__form--loading::after {
+.auth-join-verify__form--loading::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -41,7 +41,7 @@
   animation: auth-form-submit-spin 0.8s linear infinite;
 }
 
-.auth-signup-verify__try-again {
+.auth-join-verify__try-again {
   margin: 0;
   padding: 0;
   border: none;

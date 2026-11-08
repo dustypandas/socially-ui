@@ -15,11 +15,13 @@
 }
 
 .event-intro__attribute-row,
-.event-intro__calendar-row,
 .event-intro__location-row {
   display: flex;
   gap: 1rem;
   align-items: center;
+}
+
+.event-intro__location-row {
   width: fit-content;
   margin: 0;
   padding: 0;

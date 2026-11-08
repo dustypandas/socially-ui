@@ -24,7 +24,7 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
             <ColumnsLayout.Main>
               <PageTitle
                 title={`#${interestPageData.interestLabel}`}
-                backLabel="←&thinsp;Interests"
+                backLabel="← Interests"
                 backHref="#/interests-ui"
               />
               <div className="interest-page__events">

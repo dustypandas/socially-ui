@@ -113,7 +113,6 @@ function AttendeeItem({ attendee }: { attendee: EventAttendeeAvatar }) {
       <img
         className="event-overlay-attendees__avatar"
         src={attendee.imageUrl}
-        alt=""
       />
       <div className="event-overlay-attendees__content">
         <span className="event-overlay-attendees__name">{attendee.label}</span>

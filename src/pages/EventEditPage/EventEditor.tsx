@@ -147,7 +147,6 @@ export function EventEditor({
       <img
         className="event-editor__image-img"
         src={values.imageUrl || eventPhotoPlaceholder}
-        alt=""
       />
       <div className="event-editor__image-actions">
         {values.imageUrl ? (
@@ -265,7 +264,7 @@ export function EventEditor({
       {communityItem ? (
         <section className="event-community">
           <div className="event-community__header">
-            <img className="event-community__img" src={communityItem.imageUrl} alt="" />
+            <img className="event-community__img" src={communityItem.imageUrl} />
             <div className="event-community__title-group">
               <div className="event-community__label">Organised by</div>
               <div className="event-community__name">{communityItem.name}</div>

@@ -1,4 +1,4 @@
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { SectionTitle } from '@src/components';
 import type { MemberQuestionAnswer } from '@src/common-libs/types';
 import './member-about.css';
 
@@ -13,7 +13,7 @@ export function MemberAbout({ questionAnswers }: MemberAboutProps) {
 
   return (
     <section className="member-about">
-      <SectionTitle title="About" />
+      <SectionTitle title="About Me" />
       <dl className="member-about__list">
         {questionAnswers.map(item => (
           <div key={item.question} className="member-about__item">

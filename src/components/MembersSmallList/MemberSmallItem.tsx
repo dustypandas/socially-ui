@@ -8,7 +8,7 @@ export type MemberSmallItemProps = Omit<MemberAvatar, 'href'> & {
 export function MemberSmallItem({ label, imageUrl, href }: MemberSmallItemProps) {
   const content = (
     <>
-      <img className="member-small-item__img" src={imageUrl} alt="" />
+      <img className="member-small-item__img" src={imageUrl} />
       <span className="member-small-item__name">{label}</span>
     </>
   );

@@ -1,6 +1,6 @@
 @import '../../components/AuthForms/auth-forms.css';
 
-.signup-final-page {
+.join-final-page {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,7 +9,7 @@
   padding: 2rem 0 4rem;
 }
 
-.signup-final-page__content {
+.join-final-page__content {
   width: 100%;
   max-width: 35rem;
   display: flex;
@@ -17,29 +17,29 @@
   gap: 1.5rem;
 }
 
-.signup-final-page__form {
+.join-final-page__form {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.signup-final-page__input-row {
+.join-final-page__input-row {
   display: flex;
   gap: 0.75rem;
 }
 
-.signup-final-page__input-row > .signup-final-page__input {
+.join-final-page__input-row > .join-final-page__input {
   flex: 1;
   min-width: 0;
 }
 
 @media (max-width: theme(--breakpoint-sm)) {
-  .signup-final-page__input-row {
+  .join-final-page__input-row {
     flex-direction: column;
   }
 }
 
-.signup-final-page__input {
+.join-final-page__input {
   @apply text-input--content;
   text-align: left;
 }

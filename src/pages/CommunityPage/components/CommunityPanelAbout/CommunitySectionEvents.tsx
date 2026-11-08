@@ -37,7 +37,7 @@ export function CommunitySectionEvents({ events, onMoreEventsClick }: CommunityS
         <div className="community-section-events__footer">
           <SectionExploreLink
             href="#events"
-            labelHtml="See all events"
+            labelHtml="more events →"
             variant="footer"
             onClick={(event) => {
               event.preventDefault();

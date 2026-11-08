@@ -22,3 +22,13 @@ export function canViewEventAttendees(
 ): boolean {
   return isMember(viewerStatus) || hasRsvp(viewerStatus);
 }
+
+export function canAddReview(
+  viewerStatus: EventViewerStatus | null | undefined,
+  isHost: boolean,
+  isPastEvent: boolean,
+): boolean {
+  return isPastEvent
+    && !isHost
+    && (viewerStatus === 'attending' || viewerStatus === 'late');
+}

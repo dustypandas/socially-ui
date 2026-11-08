@@ -3,10 +3,11 @@ import { useSearchParams } from 'react-router-dom';
 import {
   getEntryConditionsForOneCommunity,
   getEventPageData,
+  getReviewsForOneEvent,
   SESSION_SEEDS,
   type SessionSeed,
 } from '@src/data';
-import type { CommunityJoinConditions, EventPageData, EventViewerStatus } from '@src/common-libs/types';
+import type { CommunityJoinConditions, EventPageData, EventReview, EventViewerStatus } from '@src/common-libs/types';
 import { useSession, useSessionSeed } from '@src/providers/SessionProvider';
 
 export function useEventPageStates({ variant }: EventPageClientProps) {
@@ -18,6 +19,7 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
   );
   const { isLoggedIn } = useSession();
   const [rawEventPageData, setRawEventPageData] = useState<EventPageData | null>(null);
+  const [reviews, setReviews] = useState<EventReview[] | null>(null);
   const [joinConditions, setJoinConditions] = useState<CommunityJoinConditions | undefined>();
 
   const applyPageData = useCallback((data: EventPageData) => {
@@ -27,6 +29,20 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
   useEffect(() => {
     getEventPageData().then(applyPageData);
   }, [applyPageData, isLoggedIn]);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    getReviewsForOneEvent().then(list => {
+      if (!isCancelled) {
+        setReviews(list);
+      }
+    });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     getEntryConditionsForOneCommunity().then(setJoinConditions);
@@ -46,8 +62,12 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
   }, []);
 
   const refreshEventPageData = useCallback(async () => {
-    const data = await getEventPageData();
+    const [data, list] = await Promise.all([
+      getEventPageData(),
+      getReviewsForOneEvent(),
+    ]);
     applyPageData(data);
+    setReviews(list);
   }, [applyPageData]);
 
   const eventPageData = useMemo(() => {
@@ -89,8 +109,13 @@ export function useEventPageStates({ variant }: EventPageClientProps) {
     return rawEventPageData;
   }, [variant, rawEventPageData]);
 
+  const displayedReviews = reviews == null
+    ? null
+    : variant === 'empty' ? [] : reviews;
+
   return {
     eventPageData,
+    reviews: displayedReviews,
     joinConditions,
     setEventViewerStatus,
     refreshEventPageData,

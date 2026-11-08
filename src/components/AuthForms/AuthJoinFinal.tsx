@@ -1,27 +1,26 @@
 import { useState } from 'react';
 import { signupFinal } from '@src/data';
 import { useSession } from '@src/providers/SessionProvider';
-import { countries } from './data/countries';
 import { getMadridSinceOptions } from './data/madridSinceOptions';
+import { livingNearOptions } from './data/livingNearOptions';
 import { SearchSelect } from '../inputs/SearchSelect/SearchSelect';
-import { SearchSelectMultiple } from '../inputs/SearchSelectMultiple/SearchSelectMultiple';
-import './auth-signup-final.css';
+import './auth-join-final.css';
 
 const madridSinceOptions = getMadridSinceOptions();
 
-type SignupFinalStatus = 'idle' | 'loading';
+type JoinFinalStatus = 'idle' | 'loading';
 
-type AuthSignupFinalProps = {
+type AuthJoinFinalProps = {
   onSuccess: () => void | Promise<void>;
 };
 
-export function AuthSignupFinal({ onSuccess }: AuthSignupFinalProps) {
+export function AuthJoinFinal({ onSuccess }: AuthJoinFinalProps) {
   const { refreshSession } = useSession();
   const [passwordError, setPasswordError] = useState('');
   const [error, setError] = useState('');
-  const [status, setStatus] = useState<SignupFinalStatus>('idle');
+  const [status, setStatus] = useState<JoinFinalStatus>('idle');
   const [madridSince, setMadridSince] = useState('');
-  const [previousHomes, setPreviousHomes] = useState<string[]>([]);
+  const [homeArea, setHomeArea] = useState('');
 
   const isLoading = status === 'loading';
 
@@ -41,7 +40,7 @@ export function AuthSignupFinal({ onSuccess }: AuthSignupFinalProps) {
       return;
     }
 
-    if (!madridSince || previousHomes.length === 0) {
+    if (!madridSince || !homeArea) {
       return;
     }
 
@@ -53,7 +52,7 @@ export function AuthSignupFinal({ onSuccess }: AuthSignupFinalProps) {
         lastName,
         password,
         madridSince,
-        previousHomes,
+        homeArea,
       });
       await refreshSession();
       await onSuccess();
@@ -65,65 +64,65 @@ export function AuthSignupFinal({ onSuccess }: AuthSignupFinalProps) {
 
   return (
     <div className="auth-form__panel">
-      <form className="auth-signup-final__form" onSubmit={handleSubmit}>
+      <form className="auth-join-final__form" onSubmit={handleSubmit}>
       <div className="auth-form__field">
-        <label className="auth-form__label" htmlFor="signup-first-name">
+        <label className="auth-form__label" htmlFor="auth-join-first-name">
           Hi, my name is
           <span className="auth-form__label-required"> *</span>
         </label>
-        <div className="auth-signup-final__input-row">
+        <div className="auth-join-final__input-row">
           <input
-            id="signup-first-name"
+            id="auth-join-first-name"
             name="firstName"
             type="text"
-            className="auth-signup-final__input"
-            placeholder="first name..."
+            className="auth-join-final__input"
+            placeholder="First name..."
             required
           />
           <input
-            id="signup-last-name"
+            id="auth-join-last-name"
             name="lastName"
             type="text"
-            className="auth-signup-final__input"
-            placeholder="last name..."
+            className="auth-join-final__input"
+            placeholder="Last name..."
             required
           />
         </div>
       </div>
 
       <div className="auth-form__field">
-        <label className="auth-form__label" htmlFor="signup-password">
+        <label className="auth-form__label" htmlFor="auth-join-password">
           Password
           <span className="auth-form__label-required"> *</span>
         </label>
-        <div className="auth-signup-final__input-row">
+        <div className="auth-join-final__input-row">
           <input
-            id="signup-password"
+            id="auth-join-password"
             name="password"
             type="password"
-            className="auth-signup-final__input"
+            className="auth-join-final__input"
             placeholder="1 character minimum..."
             required
           />
           <input
-            id="signup-password-confirmation"
+            id="auth-join-password-repeat"
             name="passwordConfirmation"
             type="password"
-            className="auth-signup-final__input"
-            placeholder="repeat password..."
+            className="auth-join-final__input"
+            placeholder="Repeat password..."
             required
           />
         </div>
       </div>
 
       <div className="auth-form__field">
-        <label className="auth-form__label" htmlFor="signup-madrid-since">
+        <label className="auth-form__label" htmlFor="auth-join-madrid-since">
           I've been in Madrid since
           <span className="auth-form__label-required"> *</span>
         </label>
         <SearchSelect
-          id="signup-madrid-since"
-          placeholder="select year..."
+          id="auth-join-madrid-since"
+          placeholder="Select year..."
           options={madridSinceOptions}
           value={madridSince}
           onChange={setMadridSince}
@@ -131,16 +130,16 @@ export function AuthSignupFinal({ onSuccess }: AuthSignupFinalProps) {
       </div>
 
       <div className="auth-form__field">
-        <label className="auth-form__label" htmlFor="signup-previous-homes">
-          I previously lived in
+        <label className="auth-form__label" htmlFor="auth-join-home-area">
+          I'm living near
           <span className="auth-form__label-required"> *</span>
         </label>
-        <SearchSelectMultiple
-          id="signup-previous-homes"
-          placeholder="previous homes..."
-          options={countries}
-          values={previousHomes}
-          onValuesChange={setPreviousHomes}
+        <SearchSelect
+          id="auth-join-home-area"
+          placeholder="Select Madrid neighbourhood..."
+          options={livingNearOptions}
+          value={homeArea}
+          onChange={setHomeArea}
         />
       </div>
 

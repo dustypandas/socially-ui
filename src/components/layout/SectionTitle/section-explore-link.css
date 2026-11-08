@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '../../../globals.css';
+
+.section-title__explore-link {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--global-text-muted);
+  font-size: var(--font-size-md);
+  @apply courier-inline;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--global-text);
+    /* animation: hover-wiggle 1.2s infinite; */
+  }
+}
+
+.section-title__explore-link--footer {
+  display: none;
+  padding: 0.5rem 0;
+  font-size: var(--font-size-lg);
+  justify-content: center;
+}
+
+@media (max-width: theme(--breakpoint-sm)) {
+  .section-title__explore-link--inline {
+    display: none;
+  }
+
+  .section-title__explore-link--footer {
+    display: flex;
+  }
+}

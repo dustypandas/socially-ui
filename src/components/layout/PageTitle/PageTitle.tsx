@@ -9,7 +9,7 @@ type PageTitleProps = {
 export function PageTitle({
   title,
   backHref,
-  backLabel = '←&thinsp;Back',
+  backLabel = '← Back',
 }: PageTitleProps) {
   return (
     <div className="page-title">

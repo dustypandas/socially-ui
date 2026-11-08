@@ -66,7 +66,7 @@ export function EditorOrganisersOverlay({
             <ul className="editor-organisers-overlay__list">
               {currentOrganisers.map(member => (
                 <li key={member.id} className="editor-organisers-overlay__current-row">
-                  <img className="editor-organisers-overlay__avatar" src={member.avatar} alt="" />
+                  <img className="editor-organisers-overlay__avatar" src={member.avatar} />
                   <span className="editor-organisers-overlay__current-text">
                     <span className="editor-organisers-overlay__name">{member.name}</span>
                     <span className="editor-organisers-overlay__role">Organiser</span>
@@ -90,7 +90,7 @@ export function EditorOrganisersOverlay({
                   className="editor-organisers-overlay__option"
                   onClick={() => addOrganiser(member.id)}
                 >
-                  <img className="editor-organisers-overlay__avatar" src={member.avatar} alt="" />
+                  <img className="editor-organisers-overlay__avatar" src={member.avatar} />
                   <span className="editor-organisers-overlay__name">{member.name}</span>
                 </button>
               </li>

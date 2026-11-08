@@ -12,7 +12,6 @@ export function CommunityAvatar({ community }: CommunityAvatarProps) {
       <img
         className="community-avatar__img"
         src={community.imageUrl}
-        alt=""
       />
       <div className="community-avatar__title-group">
         <div className="community-avatar__name">{community.name}</div>

@@ -12,7 +12,7 @@ type CommunityPanelAboutProps = {
   futureEvents: EventBasic[];
   pastEvents: EventBasic[];
   pastEventsTotalCount: number;
-  reviews: EventReview[];
+  reviews: EventReview[] | null;
   organisers: MemberAvatar[];
   recentLocations: MapLocation[];
   shouldUseExactValue?: boolean;
@@ -54,7 +54,7 @@ export function CommunityPanelAbout({
               />
             </>
           )}
-          {reviews.length > 0 && (
+          {reviews?.length && (
             <>
               <div className="community-page__divider--hidden" />
               <CommunitySectionReviews

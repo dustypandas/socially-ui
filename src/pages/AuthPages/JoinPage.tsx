@@ -5,25 +5,25 @@ import {
   getPathWithQuery,
   getSafeRedirectPath,
 } from '@src/common-libs/helpers';
-import { AuthSignupAllSteps, PageLayout, type SignupStep } from '@src/components';
+import { AuthJoinAllSteps, PageLayout, type JoinStep } from '@src/components';
 import { useSession } from '@src/providers/SessionProvider';
 import { getAuthSuccessRedirect } from './helpers/getAuthSuccessRedirect';
-import { clearPendingSignup, takePendingSignupEmail } from './helpers/pendingSignup';
+import { clearPendingJoin, takePendingJoinEmail } from './helpers/pendingJoin';
 import './auth-page.css';
 
-type SignupPageProps = {
-  initialStep?: SignupStep;
+type JoinPageProps = {
+  initialStep?: JoinStep;
 };
 
-export function SignupPage({ initialStep }: SignupPageProps = {}) {
+export function JoinPage({ initialStep }: JoinPageProps = {}) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { refreshSession } = useSession();
   const fromPath = getSafeRedirectPath(searchParams.get('from') ?? undefined);
   const intent = searchParams.get('intent') ?? undefined;
-  const hasPendingSignup = !initialStep && searchParams.get('step') === 'verify';
-  const [initialSignupData] = useState(() => ({
-    email: hasPendingSignup ? takePendingSignupEmail() : '',
+  const hasPendingJoin = !initialStep && searchParams.get('step') === 'verify';
+  const [initialJoinData] = useState(() => ({
+    email: hasPendingJoin ? takePendingJoinEmail() : '',
   }));
   const loginHref = getPathWithQuery('/login-ui', {
     from: fromPath || undefined,
@@ -32,17 +32,17 @@ export function SignupPage({ initialStep }: SignupPageProps = {}) {
   const returnPath = getAuthSuccessRedirect(searchParams);
   const authContextSubtitle = getAuthContextSubtitle({ intent, fromPath });
 
-  const resolvedStep: SignupStep = initialStep
-    ?? (initialSignupData.email ? 'verify' : 'initial');
+  const resolvedStep: JoinStep = initialStep
+    ?? (initialJoinData.email ? 'verify' : 'initial');
 
   return (
     <PageLayout hasStaticHeader>
       <section className="auth-page">
         <div className="width-container">
-          <AuthSignupAllSteps
+          <AuthJoinAllSteps
             loginHref={loginHref}
             authContextSubtitle={authContextSubtitle}
-            initialEmail={initialSignupData.email}
+            initialEmail={initialJoinData.email}
             initialStep={resolvedStep}
             onComplete={handleComplete}
           />
@@ -52,7 +52,7 @@ export function SignupPage({ initialStep }: SignupPageProps = {}) {
   );
 
   async function handleComplete() {
-    clearPendingSignup();
+    clearPendingJoin();
     await refreshSession();
     navigate(returnPath, { replace: true });
   }

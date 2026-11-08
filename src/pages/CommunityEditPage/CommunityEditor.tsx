@@ -130,7 +130,6 @@ export function CommunityEditor({
                 <img
                   className="community-hero__image"
                   src={values.imageUrl || eventPhotoPlaceholder}
-                  alt=""
                 />
                 <div className="community-editor__image-actions">
                   {values.imageUrl ? (

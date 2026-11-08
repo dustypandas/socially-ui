@@ -19,7 +19,6 @@ export function CommunityOrganisers({ organisers }: CommunityOrganisersProps) {
           <img
             className="community-organisers__avatar"
             src={primaryOrganiser.imageUrl}
-            alt=""
           />
         )}
         <div className="community-organisers__details">

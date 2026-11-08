@@ -1,22 +1,23 @@
-import { SectionTitle } from '@src/components';
+import { useState } from 'react';
+import { LoadMoreLink, SectionTitle } from '@src/components';
 import type { FeedInterest } from '@src/common-libs/types';
 import './feed-interests.css';
 
-const MAX_FEED_INTERESTS = 12;
+const FEED_INTERESTS_PAGE_SIZE = 12;
+const FEED_INTERESTS_INITIAL_COUNT = FEED_INTERESTS_PAGE_SIZE;
 
 type FeedInterestsProps = {
   interests: FeedInterest[];
 };
 
 export function FeedInterests({ interests }: FeedInterestsProps) {
-  const displayedInterests = interests.slice(0, MAX_FEED_INTERESTS);
+  const [displayedCount, setDisplayedCount] = useState(FEED_INTERESTS_INITIAL_COUNT);
+  const displayedInterests = interests.slice(0, displayedCount);
+  const hasMoreInterests = interests.length > displayedInterests.length;
 
   return (
     <section id="feed-interests" className="feed-interests">
-      <SectionTitle
-        title="Growing Interests"
-        exploreLink={{ href: '#/interests-ui', labelHtml: 'more interests →' }}
-      />
+      <SectionTitle title="Growing Interests" />
       <ul className="feed-interests__list">
         {displayedInterests.map(interest => (
           <li
@@ -36,6 +37,13 @@ export function FeedInterests({ interests }: FeedInterestsProps) {
           </li>
         ))}
       </ul>
+      {hasMoreInterests && (
+        <LoadMoreLink onClick={handleMoreInterests} />
+      )}
     </section>
   );
+
+  function handleMoreInterests() {
+    setDisplayedCount(count => count + FEED_INTERESTS_PAGE_SIZE);
+  }
 }

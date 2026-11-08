@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
-import './section-title.css';
+import './section-explore-link.css';
 
-type ExploreLinkProps = {
+export type ExploreLinkProps = {
   labelHtml?: string;
   href?: string;
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
@@ -13,7 +13,7 @@ type SectionExploreLinkProps = ExploreLinkProps & {
 
 export function SectionExploreLink({
   href = '#',
-  labelHtml = 'more&thinsp;→',
+  labelHtml = 'more →',
   variant = 'inline',
   onClick,
 }: SectionExploreLinkProps) {
@@ -27,26 +27,5 @@ export function SectionExploreLink({
       onClick={onClick}
       dangerouslySetInnerHTML={{ __html: labelHtml }}
     />
-  );
-}
-
-type SectionTitleProps = {
-  title: string;
-  exploreLink?: ExploreLinkProps;
-};
-
-export function SectionTitle({
-  title,
-  exploreLink,
-}: SectionTitleProps) {
-  const shouldShowExploreLink = !!exploreLink?.href || !!exploreLink?.onClick;
-
-  return (
-    <div className="section-title">
-      <h2 className="section-title__title">{title}</h2>
-      {shouldShowExploreLink && (
-        <SectionExploreLink {...exploreLink} />
-      )}
-    </div>
   );
 }

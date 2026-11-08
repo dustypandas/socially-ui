@@ -12,7 +12,7 @@ export function MemberProfile({ member }: MemberProfileProps) {
 
   return (
     <section className="member-profile">
-      <img className="member-profile__avatar" src={member.imageUrl} alt="" />
+      <img className="member-profile__avatar" src={member.imageUrl} />
       <h1 className="member-profile__name">{member.label}</h1>
       <div className="member-profile__details">
         <div className="member-profile__detail-group">

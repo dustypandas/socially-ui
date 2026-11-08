@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
 import { useHeroParallax } from '../../hooks/useHeroParallax';
 import { useWordCarousel } from '../../hooks/useWordCarousel';
@@ -20,37 +20,19 @@ const HERO_WORDS = [
 
 type LandingHeroProps = {
   isCarouselEnabled?: boolean;
-  // shouldSyncInitialDelayWithEntry?: boolean;
   onMediaLoaded?: () => void;
 };
 
-export const LandingHero = forwardRef<HTMLElement, LandingHeroProps>(function LandingHero(
-  {
-    isCarouselEnabled = false,
-    // shouldSyncInitialDelayWithEntry = false,
-    onMediaLoaded,
-  },
-  forwardedRef,
-) {
+export function LandingHero({
+  isCarouselEnabled = false,
+  onMediaLoaded,
+}: LandingHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   useHeroParallax(heroRef);
-
-  const handleMediaSettled = useCallback(() => {
-    onMediaLoaded?.();
-  }, [onMediaLoaded]);
 
   const setMediaRef = useCallback((node: HTMLImageElement | null) => {
     if (node?.complete) handleMediaSettled();
   }, [handleMediaSettled]);
-
-  const setHeroRef = useCallback((node: HTMLElement | null) => {
-    heroRef.current = node;
-    if (typeof forwardedRef === 'function') {
-      forwardedRef(node);
-    } else if (forwardedRef) {
-      forwardedRef.current = node;
-    }
-  }, [forwardedRef]);
 
   const intervalMs = 3600;
   const exitMs = 1200;
@@ -58,13 +40,13 @@ export const LandingHero = forwardRef<HTMLElement, LandingHeroProps>(function La
   const { word, index, outgoingIndex, outgoingWord } = useWordCarousel(HERO_WORDS, {
     intervalMs,
     exitMs,
-    // initialDelayMs: shouldSyncInitialDelayWithEntry ? exitMs : intervalMs,
+    initialDelayMs: intervalMs,
     isEnabled: isCarouselEnabled,
   });
 
   return (
     <>
-      <section className="landing-hero" id="landing-hero" ref={setHeroRef}>
+      <section className="landing-hero" id="landing-hero" ref={heroRef}>
         <div className="landing-hero__media">
           <img
             ref={setMediaRef}
@@ -77,9 +59,9 @@ export const LandingHero = forwardRef<HTMLElement, LandingHeroProps>(function La
         </div>
         <div className="landing-hero__content width-container">
           <div className="landing-hero__copy">
-            <p className="landing-hero__subtitle">
+            <div className="landing-hero__subtitle">
               Welcome to Socially,
-            </p>            
+            </div>
             <h1 className="landing-hero__title">
               A home of{' '}
               <span className="landing-hero__word-carousel">
@@ -128,4 +110,8 @@ export const LandingHero = forwardRef<HTMLElement, LandingHeroProps>(function La
       <div className="landing-hero__spacer" />
     </>
   );
-});
+
+  function handleMediaSettled() {
+    onMediaLoaded?.();
+  }
+}

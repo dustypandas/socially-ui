@@ -1,0 +1,16 @@
+---
+description: Omit image alt unless a component requires it
+alwaysApply: true
+---
+
+# No image alt
+
+Omit `alt` on images unless a component requires it.
+
+Do not add:
+- `alt` on native `<img>`
+- `alt` props on image wrappers that render native `<img>`
+
+```tsx
+<img className="community-card__image" src={community.imageUrl} />
+```

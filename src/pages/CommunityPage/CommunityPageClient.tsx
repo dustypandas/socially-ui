@@ -114,7 +114,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
 
   const requestBadgeCount = hasResolvedMemberRequests
     ? 0
-    : communityMemberRequests.length;
+    : communityMemberRequests?.length ?? 0;
 
   const shouldUseExactValue = communityPageData.isOrganiser === true;
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { CommunityMemberRequest, CommunityMemberWithMemberAvatar } from '@src/common-libs/types';
-import { ColumnsLayout, MemberItemBasic, MemberItemRequest } from '@src/components';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { ColumnsLayout, MemberItemBasic, MemberItemRequest, SectionTitle } from '@src/components';
 import {
   CommunityMemberFilters,
   type CommunityMemberFilterId,
@@ -9,10 +8,11 @@ import {
 import './community-panel-members.css';
 
 const PAGE_SIZE = 20;
+const SKELETON_ROW_COUNT = 4;
 
 type CommunityPanelMembersProps = {
-  members: CommunityMemberWithMemberAvatar[];
-  memberRequests?: CommunityMemberRequest[];
+  members: CommunityMemberWithMemberAvatar[] | null;
+  memberRequests?: CommunityMemberRequest[] | null;
   isOrganiser?: boolean;
   requestBadgeCount?: number;
   onRequestsViewed?: () => void;
@@ -58,8 +58,13 @@ export function CommunityPanelMembers({
   };
   const activeFilter = memberFilter === 'requests' && !isOrganiser ? 'all' : memberFilter;
   const isRequests = activeFilter === 'requests';
-  const displayedMembers = getFilteredMembers(members, activeFilter, searchQuery);
-  const displayedRequests = getFilteredRequests(memberRequests, searchQuery);
+  const displayedMembers = members == null
+    ? []
+    : getFilteredMembers(members, activeFilter, searchQuery);
+  const displayedRequests = memberRequests == null
+    ? []
+    : getFilteredRequests(memberRequests, searchQuery);
+  const isLoading = isRequests ? memberRequests == null : members == null;
   const displayedItems = isRequests ? displayedRequests : displayedMembers;
   const hasMoreItems = displayedItems.length > displayedCount;
 
@@ -84,7 +89,18 @@ export function CommunityPanelMembers({
       <ColumnsLayout.Main>
         <section className="community-panel-members">
           <SectionTitle title={getMembersSectionTitle(members, memberRequests, activeFilter)} />
-          {displayedItems.length === 0 ? (
+          {isLoading ? (
+            <ul className="community-panel-members__list">
+              {Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => (
+                <li key={index}>
+                  <div className="community-panel-members__skeleton">
+                    <div className="community-panel-members__skeleton-avatar" />
+                    <div className="community-panel-members__skeleton-details" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : displayedItems.length === 0 ? (
             <div className="community-panel-members__empty">
               {isRequests ? 'No requests' : 'No members'}
             </div>
@@ -156,20 +172,26 @@ function filterByLabel<T extends { label: string }>(items: T[], query: string): 
 }
 
 function getMembersSectionTitle(
-  members: CommunityMemberWithMemberAvatar[],
-  memberRequests: CommunityMemberRequest[],
+  members: CommunityMemberWithMemberAvatar[] | null,
+  memberRequests: CommunityMemberRequest[] | null,
   filter: CommunityMemberFilterId,
 ): string {
   switch (filter) {
     case 'organisers': {
+      if (members == null) return 'Organisers';
+
       const count = members.filter(member => member.isOrganiser).length;
       return `${count} ${count === 1 ? 'organiser' : 'organisers'}`;
     }
     case 'requests': {
+      if (memberRequests == null) return 'Membership requests';
+
       const count = memberRequests.length;
       return `${count} ${count === 1 ? 'membership request' : 'membership requests'}`;
     }
     default: {
+      if (members == null) return 'Members';
+
       const count = members.length;
       return `${count} ${count === 1 ? 'member' : 'members'}`;
     }

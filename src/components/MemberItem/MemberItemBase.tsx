@@ -68,7 +68,6 @@ export function MemberItemBase({
               <img
                 className="member-item__avatar"
                 src={member.imageUrl}
-                alt=""
               />
             </a>
             {content}
@@ -78,7 +77,6 @@ export function MemberItemBase({
             <img
               className="member-item__avatar"
               src={member.imageUrl}
-              alt=""
             />
             {content}
           </a>

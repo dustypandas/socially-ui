@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ButtonsGroup, EventTimeline, SectionTitle } from '@src/components';
+import { ButtonsGroup, EventTimeline, LoadMoreLink, SectionTitle } from '@src/components';
 import type { EventBasic, FeedEventsScope } from '@src/common-libs/types';
 import './feed-events.css';
+
+const FEED_EVENTS_PAGE_SIZE = 6;
+const FEED_EVENTS_INITIAL_COUNT = FEED_EVENTS_PAGE_SIZE;
 
 const FEED_EVENT_SCOPE_OPTIONS = [
   { value: 'eventIdsForMe', label: 'For me' },
@@ -18,18 +21,18 @@ export function FeedEvents({ events, eventScopeIds }: FeedEventsProps) {
   const [eventScope, setEventScope] = useState<FeedEventsScope>(() => (
     initialEventScope(eventScopeIds)
   ));
+  const [displayedCount, setDisplayedCount] = useState(FEED_EVENTS_INITIAL_COUNT);
 
   const filteredEvents = useMemo(
     () => events.filter(event => eventScopeIds[eventScope].includes(event.id)),
     [events, eventScope, eventScopeIds],
   );
+  const displayedEvents = filteredEvents.slice(0, displayedCount);
+  const hasMoreEvents = filteredEvents.length > displayedEvents.length;
 
   return (
     <section id="feed-events" className="feed-events">
-      <SectionTitle
-        title="Upcoming Events"
-        exploreLink={{ href: '#/events-ui', labelHtml: 'more events →' }}
-      />
+      <SectionTitle title="Upcoming Events" />
       <div className="feed-events__filters">
         {FEED_EVENT_SCOPE_OPTIONS.map(option => {
           const count = eventScopeIds[option.value].length;
@@ -40,7 +43,7 @@ export function FeedEvents({ events, eventScopeIds }: FeedEventsProps) {
               key={option.value}
               isSelected={eventScope === option.value}
               isDisabled={isDisabled}
-              onClick={() => setEventScope(option.value)}
+              onClick={() => handleScopeChange(option.value)}
             >
               {option.label}{count > 0 && ` (${count})`}
             </ButtonsGroup>
@@ -50,10 +53,22 @@ export function FeedEvents({ events, eventScopeIds }: FeedEventsProps) {
       {filteredEvents.length === 0 ? (
         <div className="feed-events__empty">No upcoming events</div>
       ) : (
-        <EventTimeline events={filteredEvents} isHomeFeed />
+        <EventTimeline events={displayedEvents} isHomeFeed />
+      )}
+      {hasMoreEvents && (
+        <LoadMoreLink onClick={handleMoreEvents} />
       )}
     </section>
   );
+
+  function handleScopeChange(nextScope: FeedEventsScope) {
+    setEventScope(nextScope);
+    setDisplayedCount(FEED_EVENTS_INITIAL_COUNT);
+  }
+
+  function handleMoreEvents() {
+    setDisplayedCount(count => count + FEED_EVENTS_PAGE_SIZE);
+  }
 }
 
 function initialEventScope(

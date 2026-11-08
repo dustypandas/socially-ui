@@ -10,7 +10,7 @@ export function EventCommunity({ community }: EventCommunityProps) {
   return (
     <section className="event-community">
       <a href={COMMUNITY_PAGE_HREF} className="event-community__header" target="_blank">
-        <img className="event-community__img" src={community.imageUrl} alt="" />
+        <img className="event-community__img" src={community.imageUrl} />
         <div className="event-community__title-group">
           <div className="event-community__label">Organised by</div>
           <div className="event-community__name">{community.name}</div>

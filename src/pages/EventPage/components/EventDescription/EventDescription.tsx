@@ -1,4 +1,4 @@
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { SectionTitle } from '@src/components';
 import './event-description.css';
 
 type EventDescriptionProps = {

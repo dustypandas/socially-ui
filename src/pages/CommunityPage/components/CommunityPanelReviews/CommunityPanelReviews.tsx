@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { EventReview } from '@src/common-libs/types';
-import { ColumnsLayout, ReviewItem } from '@src/components';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { ColumnsLayout, ReviewItem, SectionTitle } from '@src/components';
 import { getReviewsSectionTitle } from '@src/helpers/labelHelpers';
 import {
   CommunityReviewFilters,
@@ -13,7 +12,7 @@ import './community-panel-reviews.css';
 const PAGE_SIZE = 10;
 
 type CommunityPanelReviewsProps = {
-  reviews: EventReview[];
+  reviews: EventReview[] | null;
   shouldUseExactValue?: boolean;
   onScrollToTop?: () => void;
   requireMemberAccess?: (targetAction: () => void) => void;
@@ -42,9 +41,13 @@ export function CommunityPanelReviews({
     onScrollToTop?.();
   };
 
-  const communityReviews = getFilteredReviews(reviews, reviewFilter, searchQuery);
+  const communityReviews = reviews == null
+    ? []
+    : getFilteredReviews(reviews, reviewFilter, searchQuery);
   const hasMoreItems = communityReviews.length > displayedCount;
-  const ratingCountsMap = buildRatingCountsMap(reviews);
+  const ratingCountsMap = reviews == null
+    ? EMPTY_RATING_COUNTS_MAP
+    : buildRatingCountsMap(reviews);
 
   return (
     <ColumnsLayout mainPosition="right">
@@ -66,9 +69,11 @@ export function CommunityPanelReviews({
       <ColumnsLayout.Main>
         <section className="community-panel-reviews">
           <SectionTitle
-            title={getReviewsSectionTitle(communityReviews.length, shouldUseExactValue)}
+            title={reviews == null
+              ? 'Reviews'
+              : getReviewsSectionTitle(communityReviews.length, shouldUseExactValue)}
           />
-          {communityReviews.length === 0 ? (
+          {reviews == null ? null : communityReviews.length === 0 ? (
             <div className="community-panel-reviews__empty">
               No reviews
             </div>

@@ -64,7 +64,7 @@ export function LayoutHeader({
   return (
     <header className={[
       'layout-header',
-      isMobileMenuOpen && 'layout-header--menu-open',
+      isMobileMenuOpen && 'layout-header--mobile-menu-open',
     ].filter(Boolean).join(' ')}>
       <div className="layout-header__container width-container">
         <a
@@ -75,16 +75,15 @@ export function LayoutHeader({
           <img
             className="layout-header__logo"
             src="../../../assets/logo-socially.png"
-            alt="socially madrid"
           />
         </a>
         <div className="layout-header__right">
           <button
             type="button"
-            className="layout-header__menu-toggle"
+            className="layout-header__mobile-menu-toggle"
             onClick={toggleMobileMenu}
           >
-            <span className="layout-header__menu-icon" />
+            <span className="layout-header__mobile-menu-icon" />
           </button>
           <nav id="layout-header-nav" className="layout-header__nav">
             {mainNavLinks.map(link => (
@@ -99,7 +98,7 @@ export function LayoutHeader({
             ))}
             {isLoggedOut && (
               <a
-                href="#/signup-ui"
+                href="#/join-ui"
                 className="layout-header__join-link"
                 onClick={closeMobileMenu}
               >
@@ -164,7 +163,6 @@ export function LayoutHeader({
         <img
           className="layout-header__account-photo"
           src={sessionUser.imageUrl}
-          alt={sessionUser.label}
         />
       );
     }

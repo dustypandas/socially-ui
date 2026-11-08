@@ -20,6 +20,7 @@ type EventAttendCardProps = {
   isHost?: boolean;
   isPastEvent?: boolean;
   hasReviewed?: boolean;
+  canAddReview?: boolean;
 };
 
 export const EventAttendCard = forwardRef<HTMLDivElement, EventAttendCardProps>(
@@ -40,6 +41,7 @@ export const EventAttendCard = forwardRef<HTMLDivElement, EventAttendCardProps>(
       isHost = false,
       isPastEvent = false,
       hasReviewed = false,
+      canAddReview = false,
     },
     ref,
   ) {
@@ -50,8 +52,8 @@ export const EventAttendCard = forwardRef<HTMLDivElement, EventAttendCardProps>(
       || eventViewerStatus === 'notAttending';
     const isJoinDisabled =
       isJoinLoading
-      || eventViewerStatus === 'pending'
-      || eventViewerStatus === 'banned';
+      || eventViewerStatus === 'banned'
+      || eventViewerStatus === 'rejected';
     const canClickAttendees = !isPastEvent || isHost || hasRsvp;
 
     const actionStatus = getEventAttendCardActionStatus(
@@ -70,6 +72,7 @@ export const EventAttendCard = forwardRef<HTMLDivElement, EventAttendCardProps>(
       onJoinBtnClick,
       onUpdateClick,
       onAddReviewClick,
+      canAddReview,
     });
 
     const body = (
@@ -157,7 +160,6 @@ function AttendeesSection({
             key={profile.id}
             className="event-attend-card__avatar"
             src={profile.imageUrl}
-            alt=""
             style={{ zIndex: 20 - index }}
           />
         ))}
@@ -193,7 +195,7 @@ type EventAttendCardActionStatus =
   | 'pastHost'
   | 'pastAttended'
   | 'pastReviewed'
-  | 'upcomingJoin'
+  | 'upcomingAttend'
   | 'upcomingRsvp'
   | 'upcomingHost';
 
@@ -219,7 +221,7 @@ function getEventAttendCardActionStatus(
     return isHost ? 'upcomingHost' : 'upcomingRsvp';
   }
 
-  return 'upcomingJoin';
+  return 'upcomingAttend';
 }
 
 type EventCardActionComponentsParams = {
@@ -231,6 +233,7 @@ type EventCardActionComponentsParams = {
   onJoinBtnClick?: () => void;
   onUpdateClick?: () => void;
   onAddReviewClick?: () => void;
+  canAddReview?: boolean;
 };
 
 function getEventCardActionComponents({
@@ -242,6 +245,7 @@ function getEventCardActionComponents({
   onJoinBtnClick,
   onUpdateClick,
   onAddReviewClick,
+  canAddReview = false,
 }: EventCardActionComponentsParams): ReactNode {
   switch (status) {
     case 'pastHost':
@@ -263,7 +267,7 @@ function getEventCardActionComponents({
     case 'pastReviewed':
       return (
         <span className="event-attend-card__attending-label event-attend-card__attending-label--light">
-          Reviewed 👍
+          Reviewed 👌
         </span>
       );
     case 'pastAttended':
@@ -272,13 +276,15 @@ function getEventCardActionComponents({
           <span className="event-attend-card__attending-label event-attend-card__attending-label--light">
             Attended
           </span>
-          <button
-            type="button"
-            className="event-attend-card__btn"
-            onClick={onAddReviewClick}
-          >
-            add review
-          </button>
+          {canAddReview && (
+            <button
+              type="button"
+              className="event-attend-card__btn"
+              onClick={onAddReviewClick}
+            >
+              Add Review
+            </button>
+          )}
         </>
       );
     case 'pastVisitor':
@@ -325,7 +331,7 @@ function getEventCardActionComponents({
           </button>
         </>
       );
-    case 'upcomingJoin':
+    case 'upcomingAttend':
       return (
         <>
           <span className="event-attend-card__price">{priceLabel}</span>

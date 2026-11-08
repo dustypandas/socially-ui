@@ -19,7 +19,7 @@ export function CommunityCard({ community, isHomeFeed }: CommunityCardProps) {
       data-feed-type={isHomeFeed ? 'community' : undefined}
       data-feed-subject={isHomeFeed ? community.id : undefined}
     >
-      <img className="community-card__image" src={community.imageUrl} alt="" />
+      <img className="community-card__image" src={community.imageUrl} />
       <div className="community-card__body">
         <h3 className="community-card__title">
           {community.name}

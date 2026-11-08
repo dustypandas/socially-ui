@@ -6,12 +6,12 @@ import './login-page.css';
 type LoginStatus = 'idle' | 'loading';
 
 type AuthLoginProps = {
-  signupHref: string;
+  joinHref: string;
   resetHref: string;
   onComplete: () => void | Promise<void>;
 };
 
-export function AuthLogin({ signupHref, resetHref, onComplete }: AuthLoginProps) {
+export function AuthLogin({ joinHref, resetHref, onComplete }: AuthLoginProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<LoginStatus>('idle');
@@ -37,7 +37,7 @@ export function AuthLogin({ signupHref, resetHref, onComplete }: AuthLoginProps)
     }
   };
 
-  const handleSignupClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleJoinClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (isLoading) event.preventDefault();
   };
 
@@ -99,12 +99,12 @@ export function AuthLogin({ signupHref, resetHref, onComplete }: AuthLoginProps)
         <div className="auth-form__divider" />
         Don't have an account yet?{' '}
         <a
-          href={toHashHref(signupHref)}
+          href={toHashHref(joinHref)}
           className={[
             'auth-form__cross-link',
             isLoading && 'auth-form__cross-link--disabled',
           ].filter(Boolean).join(' ')}
-          onClick={handleSignupClick}
+          onClick={handleJoinClick}
         >
           Join Us!
         </a>

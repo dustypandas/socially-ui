@@ -51,7 +51,6 @@ export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
                   key={avatar.id}
                   className="event-card-horizontal__attendee-img"
                   src={avatar.imageUrl}
-                  alt=""
                   style={{ zIndex: event.attendeesSummary.visibleAttendees.length - index }}
                 />
               ))}
@@ -68,7 +67,7 @@ export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
         )}
       </div>
       <div className="event-card-horizontal__image-wrapper">
-        <img className="event-card-horizontal__image" src={event.imageUrl} alt="" />
+        <img className="event-card-horizontal__image" src={event.imageUrl} />
       </div>
     </a>
   );

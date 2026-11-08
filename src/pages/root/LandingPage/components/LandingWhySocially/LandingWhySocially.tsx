@@ -2,7 +2,7 @@ import './landing-why-socially.css';
 
 const COLUMNS = [
   {
-    title: 'Find your people <span class="text--full-color">👫</span>',
+    title: 'A Place To Connect <span class="text--full-color">👫</span>',
     text: [
       'From improv-theatre to drone-racing, poetry recitals to punk-rock jams...',
       'Somewhere out there is a tribe that shares our passions and curiosity, or maybe a limerence we\'re yet to discover.',

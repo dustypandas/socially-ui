@@ -5,8 +5,7 @@ export type SignupFinalPayload = {
   lastName: string;
   password: string;
   madridSince: string;
-  homeArea?: string;
-  previousHomes: string[];
+  homeArea: string;
 };
 
 export async function signupFinal(payload: SignupFinalPayload): Promise<void> {

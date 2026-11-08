@@ -5,14 +5,14 @@ import { useSession } from '@src/providers/SessionProvider';
 
 export function useRequireLoggedIn() {
   const { pathname, search } = useLocation();
-  const { isLoggedIn, openSignupGate } = useSession();
+  const { isLoggedIn, openJoinGate } = useSession();
 
   const requireLoggedIn = useCallback(async (intent?: AuthIntent) => {
     if (isLoggedIn) return true;
 
-    openSignupGate({ from: `${pathname}${search}`, intent });
+    openJoinGate({ from: `${pathname}${search}`, intent });
     return false;
-  }, [isLoggedIn, openSignupGate, pathname, search]);
+  }, [isLoggedIn, openJoinGate, pathname, search]);
 
   return {
     requireLoggedIn,

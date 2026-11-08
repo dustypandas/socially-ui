@@ -1,4 +1,4 @@
 export * from './LoginPage';
 export * from './ResetPasswordPage';
-export * from './SignupPage';
-export * from './SignupFinalPage';
+export * from './JoinPage';
+export * from './JoinFinalPage';

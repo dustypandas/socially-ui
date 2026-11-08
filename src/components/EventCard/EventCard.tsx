@@ -16,7 +16,7 @@ export function EventCard({ event }: EventCardProps) {
 
   return (
     <a href={EVENT_PAGE_HREF} className="event-card" target="_blank">
-      <img className="event-card__image" src={event.imageUrl} alt="" />
+      <img className="event-card__image" src={event.imageUrl} />
       <div className="event-card__body">
         <h3 className="event-card__title">
           {event.title}

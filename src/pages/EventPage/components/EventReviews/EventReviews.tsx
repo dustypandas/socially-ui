@@ -1,17 +1,34 @@
 import type { EventReview } from '@src/common-libs/types';
-import { ReviewItem } from '@src/components';
-import { SectionTitle } from '@src/components/SectionTitle/SectionTitle';
+import { ReviewItem, SectionTitle } from '@src/components';
 import { getReviewsSectionTitle } from '@src/helpers/labelHelpers';
 import './event-reviews.css';
 
 const MAX_DISPLAYED_EVENT_REVIEWS = 3;
 
 type EventReviewsProps = {
-  reviews: EventReview[];
+  reviews: EventReview[] | null;
   onMoreClick?: () => void;
 };
 
 export function EventReviews({ reviews, onMoreClick }: EventReviewsProps) {
+  if (!reviews) {
+    return (
+      <section className="event-reviews">
+        <SectionTitle title="Reviews" />
+        <ul className="event-reviews__list">
+          {Array.from({ length: MAX_DISPLAYED_EVENT_REVIEWS }, (_, index) => (
+            <li key={index} className="event-reviews__item">
+              <div className="event-reviews__skeleton">
+                <div className="event-reviews__skeleton-avatar" />
+                <div className="event-reviews__skeleton-details" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
+
   const displayedReviews = reviews.slice(0, MAX_DISPLAYED_EVENT_REVIEWS);
 
   return (

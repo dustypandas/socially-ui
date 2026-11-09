@@ -21,15 +21,15 @@ export function MemberItemNew({ member, isHomeFeed }: MemberItemNewProps) {
           </span>
         </>
       )}
-      footer={(
-        <div className="member-item__welcome-input-wrapper">
-          <input
-            type="text"
-            className="member-item__welcome-input"
-            placeholder="say hello..."
-          />
-        </div>
-      )}
+      // footer={(
+      //   <div className="member-item__welcome-input-wrapper">
+      //     <input
+      //       type="text"
+      //       className="member-item__welcome-input"
+      //       placeholder="say hello..."
+      //     />
+      //   </div>
+      // )}
     />
   );
 }

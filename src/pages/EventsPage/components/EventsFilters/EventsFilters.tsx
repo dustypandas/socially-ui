@@ -24,9 +24,9 @@ export function EventsFilters({
 }: EventsFiltersProps) {
   return (
     <div className="events-filters">
-      <div className="events-filters__field">
-        <h3 className="events-filters__label">When:</h3>
-        <div className="events-filters__time-group">
+      <div className="filter-field">
+        <h3 className="filter-field__label">When:</h3>
+        <div className="filter-field__group">
           {TIME_FILTER_OPTIONS.map(option => (
             <ButtonsGroup
               key={option.value}
@@ -39,9 +39,9 @@ export function EventsFilters({
         </div>
       </div>
 
-      <div className="events-filters__field">
-        <h3 className="events-filters__label">Open to:</h3>
-        <div className="events-filters__time-group">
+      <div className="filter-field">
+        <h3 className="filter-field__label">Open to:</h3>
+        <div className="filter-field__group">
           {OPEN_TO_FILTER_OPTIONS.map(option => (
             <ButtonsGroup
               key={option.value}

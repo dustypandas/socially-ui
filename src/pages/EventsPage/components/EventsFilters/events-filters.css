@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '../../../../globals.css';
+@import '../../../../components/inputs/FilterField/filter-field.css';
 
 .events-filters {
   display: flex;
@@ -11,24 +12,6 @@
   margin: 0;
 }
 
-.events-filters__field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  /* margin: 0 1rem; */
-}
-
-.events-filters__label {
-  @apply heading-h3;
-  margin: 0 0 0.25rem;
-}
-
 .events-filters__input {
   @apply text-input;
-}
-
-.events-filters__time-group {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 0.5rem;
 }

@@ -56,9 +56,9 @@ export function CommunityReviewFilters({
         value={query}
         onChange={event => onQueryChange(event.target.value)}
       />
-      <div className="community-review-filters__field">
-        <h3 className="community-review-filters__label">By Rating</h3>
-        <div className="community-review-filters__group">
+      <div className="filter-field">
+        <h3 className="filter-field__label">By Rating</h3>
+        <div className="filter-field__group">
           {RATING_FILTERS.map(filter => (
             <ButtonsGroup
               key={filter.id}

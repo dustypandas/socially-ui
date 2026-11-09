@@ -2,6 +2,7 @@ import { ButtonsGroup } from '@src/components';
 import './community-member-filters.css';
 
 export type CommunityMemberFilterId = 'all' | 'organisers' | 'requests';
+export type CommunityMemberOrderId = 'latest' | 'active' | 'name';
 
 const FILTERS = [
   { id: 'requests', label: 'Requests' },
@@ -9,11 +10,19 @@ const FILTERS = [
   { id: 'organisers', label: 'Organisers' },
 ] as const satisfies readonly { id: CommunityMemberFilterId; label: string }[];
 
+const ORDER_OPTIONS = [
+  { id: 'latest', label: 'latest' },
+  { id: 'active', label: 'active' },
+  { id: 'name', label: 'name' },
+] as const satisfies readonly { id: CommunityMemberOrderId; label: string }[];
+
 type CommunityMemberFiltersProps = {
   query: string;
   onQueryChange: (value: string) => void;
   value: CommunityMemberFilterId;
   onChange: (value: CommunityMemberFilterId) => void;
+  order: CommunityMemberOrderId;
+  onOrderChange: (value: CommunityMemberOrderId) => void;
   isOrganiser?: boolean;
   requestBadgeCount?: number;
 };
@@ -23,6 +32,8 @@ export function CommunityMemberFilters({
   onQueryChange,
   value,
   onChange,
+  order,
+  onOrderChange,
   isOrganiser = false,
   requestBadgeCount = 0,
 }: CommunityMemberFiltersProps) {
@@ -38,9 +49,9 @@ export function CommunityMemberFilters({
         value={query}
         onChange={event => onQueryChange(event.target.value)}
       />
-      <div className="community-member-filters__field">
-        {/* <h3 className="community-member-filters__label">Show:</h3> */}
-        <div className="community-member-filters__group">
+      <div className="filter-field">
+        {/* <h3 className="filter-field__label">Show:</h3> */}
+        <div className="filter-field__group">
           {filters.map(filter => (
             <ButtonsGroup
               key={filter.id}
@@ -52,6 +63,20 @@ export function CommunityMemberFilters({
               {filter.id === 'requests' && requestBadgeCount > 0 && (
                 <span className="badge-num">{requestBadgeCount}</span>
               )}
+            </ButtonsGroup>
+          ))}
+        </div>
+      </div>
+      <div className="filter-field">
+        <h3 className="filter-field__label">Order by</h3>
+        <div className="filter-field__group">
+          {ORDER_OPTIONS.map(option => (
+            <ButtonsGroup
+              key={option.id}
+              isSelected={order === option.id}
+              onClick={() => onOrderChange(option.id)}
+            >
+              {option.label}
             </ButtonsGroup>
           ))}
         </div>

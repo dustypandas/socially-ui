@@ -79,9 +79,9 @@ export function LandingHero({
               </span>{' '}
               communities and events
             </h1>
-            <p className="landing-hero__subtitle">
+            <div className="landing-hero__subtitle">
               for international residents in Madrid
-            </p>
+            </div>
           </div>
           <div className="landing-hero__cta-wrap">
             <a

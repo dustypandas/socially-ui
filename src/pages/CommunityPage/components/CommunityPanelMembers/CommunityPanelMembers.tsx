@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { toDate } from '@src/common-libs/helpers';
 import type { CommunityMemberRequest, CommunityMemberWithMemberAvatar } from '@src/common-libs/types';
 import { ColumnsLayout, MemberItemBasic, MemberItemRequest, SectionTitle } from '@src/components';
 import {
   CommunityMemberFilters,
   type CommunityMemberFilterId,
+  type CommunityMemberOrderId,
 } from './CommunityMemberFilters';
 import './community-panel-members.css';
 
@@ -34,6 +36,7 @@ export function CommunityPanelMembers({
   const [memberFilter, setMemberFilter] = useState<CommunityMemberFilterId>(
     requestBadgeCount > 0 ? 'requests' : 'all',
   );
+  const [memberOrder, setMemberOrder] = useState<CommunityMemberOrderId>('latest');
   const [searchQuery, setSearchQuery] = useState('');
   const [displayedCount, setDisplayedCount] = useState(PAGE_SIZE);
 
@@ -43,24 +46,12 @@ export function CommunityPanelMembers({
     }
   }, [onRequestsViewed, requestBadgeCount]);
 
-  const handleFilterChange = (filter: CommunityMemberFilterId) => {
-    setMemberFilter(filter);
-    setDisplayedCount(PAGE_SIZE);
-    onScrollToTop?.();
-    if (filter === 'requests') {
-      onRequestsViewed?.();
-    }
-  };
-  const handleQueryChange = (value: string) => {
-    setSearchQuery(value);
-    setDisplayedCount(PAGE_SIZE);
-    onScrollToTop?.();
-  };
+
   const activeFilter = memberFilter === 'requests' && !isOrganiser ? 'all' : memberFilter;
   const isRequests = activeFilter === 'requests';
   const displayedMembers = members == null
     ? []
-    : getFilteredMembers(members, activeFilter, searchQuery);
+    : sortMembers(getFilteredMembers(members, activeFilter, searchQuery), memberOrder);
   const displayedRequests = memberRequests == null
     ? []
     : getFilteredRequests(memberRequests, searchQuery);
@@ -79,6 +70,8 @@ export function CommunityPanelMembers({
             onQueryChange={handleQueryChange}
             value={activeFilter}
             onChange={handleFilterChange}
+            order={memberOrder}
+            onOrderChange={handleOrderChange}
             isOrganiser={isOrganiser}
             requestBadgeCount={requestBadgeCount}
           />
@@ -141,6 +134,25 @@ export function CommunityPanelMembers({
       </ColumnsLayout.Main>
     </ColumnsLayout>
   );
+
+  function handleFilterChange(filter: CommunityMemberFilterId) {
+    setMemberFilter(filter);
+    setDisplayedCount(PAGE_SIZE);
+    onScrollToTop?.();
+    if (filter === 'requests') {
+      onRequestsViewed?.();
+    }
+  }
+  function handleQueryChange(value: string) {
+    setSearchQuery(value);
+    setDisplayedCount(PAGE_SIZE);
+    onScrollToTop?.();
+  }
+  function handleOrderChange(order: CommunityMemberOrderId) {
+    setMemberOrder(order);
+    setDisplayedCount(PAGE_SIZE);
+    onScrollToTop?.();
+  }
 }
 
 function getFilteredMembers(
@@ -169,6 +181,28 @@ function filterByLabel<T extends { label: string }>(items: T[], query: string): 
   }
 
   return items.filter(item => item.label.toLowerCase().includes(normalizedQuery));
+}
+
+function sortMembers(
+  members: CommunityMemberWithMemberAvatar[],
+  order: CommunityMemberOrderId,
+): CommunityMemberWithMemberAvatar[] {
+  return [...members].sort((a, b) => compareMembers(a, b, order));
+}
+
+function compareMembers(
+  a: CommunityMemberWithMemberAvatar,
+  b: CommunityMemberWithMemberAvatar,
+  order: CommunityMemberOrderId,
+): number {
+  switch (order) {
+    case 'active':
+      return toDate(b.updatedAt).getTime() - toDate(a.updatedAt).getTime();
+    case 'name':
+      return a.label.localeCompare(b.label);
+    default:
+      return toDate(b.createdAt).getTime() - toDate(a.createdAt).getTime();
+  }
 }
 
 function getMembersSectionTitle(

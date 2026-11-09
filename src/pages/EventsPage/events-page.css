@@ -17,7 +17,7 @@
   display: none;
   margin: 0 1rem 2rem;
 
-  .events-filters__label {
+  .filter-field__label {
     display: none;
   }
 }

@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import '../../../globals.css';
 
-.section-title__explore-link {
+.section-explore-link {
   display: flex;
   flex-shrink: 0;
   color: var(--global-text-muted);
@@ -16,7 +16,12 @@
   }
 }
 
-.section-title__explore-link--footer {
+.section-explore-link__icon {
+  display: inline-block;
+  transform: rotate(-45deg);
+}
+
+.section-explore-link--footer {
   display: none;
   padding: 0.5rem 0;
   font-size: var(--font-size-lg);
@@ -24,11 +29,11 @@
 }
 
 @media (max-width: theme(--breakpoint-sm)) {
-  .section-title__explore-link--inline {
+  .section-explore-link--inline {
     display: none;
   }
 
-  .section-title__explore-link--footer {
+  .section-explore-link--footer {
     display: flex;
   }
 }

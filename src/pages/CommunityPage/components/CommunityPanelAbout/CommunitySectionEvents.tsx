@@ -21,7 +21,7 @@ export function CommunitySectionEvents({ events, onMoreEventsClick }: CommunityS
         title={getUpcomingEventsSectionTitle(events.length)}
         exploreLink={hasMoreEvents ? {
           href: '#events',
-          labelHtml: 'more events →',
+          labelHtml: 'more events&thinsp;→',
           onClick: (event) => {
             event.preventDefault();
             onMoreEventsClick?.();
@@ -37,7 +37,7 @@ export function CommunitySectionEvents({ events, onMoreEventsClick }: CommunityS
         <div className="community-section-events__footer">
           <SectionExploreLink
             href="#events"
-            labelHtml="more events →"
+            labelHtml="more events&thinsp;→"
             variant="footer"
             onClick={(event) => {
               event.preventDefault();

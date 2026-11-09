@@ -27,7 +27,7 @@ export function CommunitiesPageClient() {
             <ColumnsLayout.Main>
               <PageTitle
                 title={pageTitle}
-                backLabel="← Home"
+                backLabel="←&thinsp;Home"
                 backHref="#/home-ui"
               />
               <div className="communities-page__filters communities-page__filters--main">

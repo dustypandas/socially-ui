@@ -13,7 +13,7 @@ type SectionExploreLinkProps = ExploreLinkProps & {
 
 export function SectionExploreLink({
   href = '#',
-  labelHtml = 'more →',
+  labelHtml = 'more&thinsp;→',
   variant = 'inline',
   onClick,
 }: SectionExploreLinkProps) {
@@ -21,8 +21,8 @@ export function SectionExploreLink({
     <a
       href={href}
       className={[
-        'section-title__explore-link',
-        `section-title__explore-link--${variant}`,
+        'section-explore-link',
+        `section-explore-link--${variant}`,
       ].join(' ')}
       onClick={onClick}
       dangerouslySetInnerHTML={{ __html: labelHtml }}

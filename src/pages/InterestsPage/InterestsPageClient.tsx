@@ -42,7 +42,7 @@ export function InterestsPageClient() {
             <ColumnsLayout.Main>
               <PageTitle
                 title="Popular Interests"
-                backLabel="← Home"
+                backLabel="←&thinsp;Home"
                 backHref="#/home-ui"
               />
               <InterestsSearchBar

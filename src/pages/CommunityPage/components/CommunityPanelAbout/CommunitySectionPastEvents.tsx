@@ -26,7 +26,7 @@ export function CommunitySectionPastEvents({
       <SectionTitle
         title={getPastEventsSectionTitle(count, shouldUseExactValue)}
         exploreLink={count <= MAX_DISPLAYED_COMMUNITY_PAST_EVENTS ? undefined : {
-          labelHtml: 'past events →',
+          labelHtml: 'past events&thinsp;→',
           onClick: (event) => {
             event.preventDefault();
             onPastEventsClick?.();

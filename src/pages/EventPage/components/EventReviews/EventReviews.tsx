@@ -36,7 +36,7 @@ export function EventReviews({ reviews, onMoreClick }: EventReviewsProps) {
       <SectionTitle
         title={getReviewsSectionTitle(reviews.length)}
         exploreLink={reviews.length <= MAX_DISPLAYED_EVENT_REVIEWS ? undefined : {
-          labelHtml: 'more reviews →',
+          labelHtml: 'more reviews&thinsp;→',
           onClick: (event) => {
             event.preventDefault();
             onMoreClick?.();

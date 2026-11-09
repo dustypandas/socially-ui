@@ -28,7 +28,7 @@ export function EventsPageClient() {
             <ColumnsLayout.Main>
               <PageTitle
                 title={`Events - ${TIME_FILTER_LABELS[timeFilter]}`}
-                backLabel="← Home"
+                backLabel="←&thinsp;Home"
                 backHref="#/home-ui"
               />
               <div className="events-page__filters events-page__filters--main">

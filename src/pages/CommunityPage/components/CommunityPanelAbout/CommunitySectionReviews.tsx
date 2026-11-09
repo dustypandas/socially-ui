@@ -24,7 +24,7 @@ export function CommunitySectionReviews({
         title={getReviewsSectionTitle(reviews.length, shouldUseExactValue)}
         exploreLink={reviews.length <= MAX_DISPLAYED_COMMUNITY_REVIEWS ? undefined : {
           href: '#reviews',
-          labelHtml: 'more reviews →',
+          labelHtml: 'more reviews&thinsp;→',
           onClick: (event) => {
             event.preventDefault();
             onMoreReviewsClick?.();

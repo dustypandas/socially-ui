@@ -13,10 +13,20 @@
 
   &:hover {
     color: var(--global-text);
+
+    .load-more-link__icon {
+      animation: hover-bounce 1.2s ease-in-out infinite;
+    }
   }
 }
 
 .load-more-link__icon {
   display: inline-block;
   transform: translateY(-0.225em);
+}
+
+@keyframes hover-bounce {
+  0% { transform: translateY(-0.325em); }
+  50% { transform: translateY(-0.125em); }
+  100% { transform: translateY(-0.325em); }
 }

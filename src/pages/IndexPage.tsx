@@ -3,6 +3,9 @@ export function IndexPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <a href='#/landing-ui'>Landing</a>
       <span>
+        &emsp;<a href='#/landing-ui-v2'>(v2)</a>
+      </span>
+      <span>
         &emsp;<a href='#/home-ui'>Home</a>
         &emsp;&emsp;&emsp;<a href='#/home-ui-empty'>(empty)</a>
         &emsp;&emsp;&emsp;<a href='#/home-ui-full'>(full)</a>

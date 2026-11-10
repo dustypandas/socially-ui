@@ -36,7 +36,7 @@ export function PageLayout({
   const headerVariant: LayoutHeaderVariant = isAuthPage
     ? 'auth'
     : isLoggedIn ? 'loggedIn' : 'loggedOut';
-  const isHomePage = pathname === '/landing-ui' || pathname === '/home-ui';
+  const isHomePage = pathname === '/landing-ui' || pathname === '/landing-ui-v2' || pathname === '/home-ui';
 
   // scroll to top whenever new route is loaded
   useEffect(() => {

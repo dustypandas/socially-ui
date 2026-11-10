@@ -10,6 +10,7 @@ export * from './InterestPage/InterestPageClient';
 export * from './MemberPage/MemberPageClient';
 
 export * from './root/LandingPage/LandingPage';
+export * from './root/LandingPageV2/LandingPageV2';
 export * from './root/HomePage/HomePage';
 
 export * from './IndexPage';

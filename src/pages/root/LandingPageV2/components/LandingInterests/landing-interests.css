@@ -1,0 +1,291 @@
+@import 'tailwindcss';
+@import '../../../../../globals.css';
+
+
+.landing-v2 {
+  .landing-interests {
+    position: relative;
+    z-index: theme(--z-index-landing-content);
+    scroll-margin-top: 20px;
+  }
+
+  .landing-interests__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--global-text-muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .landing-interests__row {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 2rem;
+    align-items: stretch;
+    padding-top: 1rem;
+  }
+
+  .landing-interests .landing-section-title {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .landing-interests .landing-section-title__title {
+    text-align: left;
+  }
+
+  .landing-interests__selector {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0 1.5rem;
+  }
+
+  .landing-interests__tags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    gap: 0.35rem 1rem;
+    width: 100%;
+    /* padding: 0 1rem; */
+  }
+
+  .landing-interests__tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.15rem 0.55rem;
+    border: none;
+    background: none;
+    color: var(--global-link-blue);
+    font-family: 'Courier Prime', monospace;
+    font-size: var(--font-size-lg);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .landing-interests__tag::before {
+    content: '';
+    position: absolute;
+    inset: 0.38rem -0.05rem 0.32rem -0.12rem;
+    background: rgba(155, 109, 255, 0.32);
+    border-radius: 38% 62% 44% 56% / 48% 36% 64% 52%;
+    clip-path: polygon(
+      1% 22%,
+      9% 8%,
+      27% 14%,
+      49% 3%,
+      73% 11%,
+      98% 19%,
+      97% 74%,
+      81% 93%,
+      54% 86%,
+      29% 97%,
+      6% 81%
+    );
+    transform: rotate(-2.4deg) skewX(-5deg);
+    -webkit-mask-image: linear-gradient(90deg, #000 0 0);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: left center;
+    -webkit-mask-size: 0% 100%;
+    mask-image: linear-gradient(90deg, #000 0 0);
+    mask-repeat: no-repeat;
+    mask-position: left center;
+    mask-size: 0% 100%;
+    opacity: 0;
+    transition:
+      opacity 1.2s ease-out,
+      mask-size 0s linear 1.2s,
+      -webkit-mask-size 0s linear 1.2s;
+    z-index: 0;
+  }
+
+  .landing-interests__tag--active {
+    color: var(--global-purple-dark);
+  }
+
+  .landing-interests__tag--active::before {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    opacity: 1;
+    transition:
+      opacity 0s,
+      mask-size 1.2s ease-out,
+      -webkit-mask-size 1.2s ease-out;
+  }
+
+  .landing-interests__tag:focus-visible {
+    outline: 2px solid var(--global-purple);
+    outline-offset: 3px;
+  }
+
+  .landing-interests__tag-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .landing-interests__explore {
+    color: var(--global-text-muted);
+    font-size: var(--font-size-md);
+    text-decoration: none;
+    @apply courier-inline;
+  }
+
+  .landing-interests__explore:hover {
+    color: var(--global-text);
+  }
+
+  .landing-interests__map-col {
+    min-width: 0;
+  }
+
+  .landing-interests__scene {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 10px;
+    align-items: stretch;
+    overflow: hidden;
+    border: 10px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.5);
+    @apply rounded-corners;
+  }
+
+  .landing-interests__map {
+    position: relative;
+  }
+
+  .landing-interests__map .landing-map,
+  .landing-interests__map-placeholder {
+    margin: 0;
+    width: 100%;
+  }
+
+  .landing-interests__map-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+  }
+
+  .landing-interests__photos {
+    position: relative;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .landing-interests__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
+  }
+
+  .landing-interests__photo--current {
+    opacity: 1;
+  }
+
+  .landing-interests__captions {
+    display: grid;
+    margin-top: 0.75rem;
+    min-height: 2.6em;
+    padding: 0 10px;
+  }
+
+  .landing-interests__caption {
+    grid-area: 1 / 1;
+    color: var(--global-text-muted);
+    font-size: var(--font-size-md);
+    line-height: 1.4;
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
+    pointer-events: none;
+  }
+
+  .landing-interests__caption--current {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .landing-interests__caption-link {
+    color: var(--global-link-blue);
+    @apply courier-inline;
+    @apply wiggle-link;
+  }
+
+  .landing-interests__caption-count {
+    font-weight: 700;
+    color: var(--global-text);
+  }
+
+  .landing-interests__caption--outgoing {
+    opacity: 0;
+  }
+
+  .landing-interests__organiser {
+    margin-top: 1.25rem;
+    color: var(--global-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .landing-interests__organiser a {
+    color: var(--global-link-blue);
+    text-decoration: none;
+  }
+
+  @media (max-width: theme(--breakpoint-md)) {
+    .landing-interests__intro {
+      text-align: center;
+    }
+
+    .landing-interests__row {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .landing-interests__selector {
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    .landing-interests .landing-section-title {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .landing-interests .landing-section-title__title {
+      text-align: center;
+    }
+
+    .landing-interests__tags {
+      justify-items: center;
+      gap: 0.25rem 0.5rem;
+      padding: 0;
+    }
+
+    .landing-interests__scene {
+      grid-template-columns: 1fr;
+    }
+
+    .landing-interests__photos {
+      aspect-ratio: 16 / 10;
+      height: auto;
+    }
+
+    .landing-interests__captions {
+      text-align: center;
+    }
+
+    .landing-interests__organiser {
+      text-align: center;
+    }
+  }
+}

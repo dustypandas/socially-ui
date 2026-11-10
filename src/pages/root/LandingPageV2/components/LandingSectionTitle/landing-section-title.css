@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '../../../../../globals.css';
+
+
+.landing-v2 {
+  .landing-section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0 1.25rem;
+  }
+
+  .landing-section-title__title {
+    @apply heading-h2;
+    font-size: 1.75rem;
+    color: var(rgba(28, 24, 18, 0.70));
+  }
+
+  @media (max-width: theme(--breakpoint-sm)) {
+    .landing-section-title {
+      justify-content: center;
+    }
+
+    .landing-section-title__title {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}

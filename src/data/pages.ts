@@ -1,5 +1,5 @@
 import { ORGANISERS } from './stores/dummyData.ts'; // pages shouldn't import any data from dummyData directly, only through model apis
-import type { CommunitiesPageData, CommunityPageData, EventPageData, EventsPageData, HomePageData, InterestPageData, InterestsPageData, LandingPageData, MemberPageData } from '@src/common-libs/types';
+import type { CommunitiesPageData, CommunityPageData, EventPageData, EventsPageData, HomePageData, InterestPageData, InterestsPageData, LandingPageData, LandingPageV2Data, MemberPageData } from '@src/common-libs/types';
 import type { CommunityScope } from '@src/common-libs/helpers';
 import {
   feedAttendingEventStatuses,
@@ -40,6 +40,11 @@ import {
   getMaxFollowedInterests,
   getOneInterest,
 } from './queries/interests.ts';
+import {
+  landingEvents as landingV2Events,
+  landingMapLocations,
+  landingInterests as landingV2Interests,
+} from './stores/landing.ts';
 import { getHomeSeenKeys } from './queries/home.ts';
 import { getAttendeesForOneEvent, getFeedMembers, getPageDataForOneMember } from './queries/members.ts';
 import { getReviewsForOneEvent } from './queries/reviews.ts';
@@ -51,6 +56,14 @@ export async function getLandingPageData(): Promise<LandingPageData> {
   ]);
 
   return { landingInterests, landingEvents };
+}
+
+export function getLandingPageV2Data(): LandingPageV2Data {
+  return {
+    mapLocations: landingMapLocations,
+    interests: landingV2Interests,
+    events: landingV2Events,
+  };
 }
 
 export async function getHomePageData(): Promise<HomePageData> {

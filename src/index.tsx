@@ -12,6 +12,7 @@ import {
   EventsPageClient,
   HomePage,
   LandingPage,
+  LandingPageV2,
   IndexPage,
   InterestsPageClient,
   InterestPageClient,
@@ -35,6 +36,7 @@ createRoot(document.getElementById('root')!).render(
           {/* part 0.1 - concept arts */}
           <Route path='/' element={<IndexPage />} />
           <Route path='/landing-ui' element={<LandingPage />} />
+          <Route path='/landing-ui-v2' element={<LandingPageV2 />} />
           <Route path='/home-ui' element={<HomePage />} />
           <Route path='/home-ui-empty' element={<HomePage variant="empty" />} />
           <Route path='/home-ui-full' element={<HomePage variant="full" />} />

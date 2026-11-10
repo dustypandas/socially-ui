@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import '../../../globals.css';
+
+
+.landing-v2 {
+  #home-top {
+    scroll-margin-top: calc(var(--global-header-height) + var(--landing-hero-height));
+  }
+
+  .landing__entry-logo-image {
+    width: 100%;
+    height: 60px;
+    background: url('/assets/logo-socially.png') center center / contain no-repeat;
+    animation: hover-wiggle 1.2s infinite;
+    -webkit-filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.5)) drop-shadow(0 1px 0 rgba(255, 255, 255, 1));
+    filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.5)) drop-shadow(0 1px 0 rgba(255, 255, 255, 1));
+    transition: all 0.6s ease-out;
+  }
+
+  .landing-page__divider {
+    @apply page-divider;
+  }
+
+  /* entry animations */
+  .landing__entry-cover {
+    --landing-entry-cover-height: var(--landing-hero-height);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: theme(--z-index-landing-entry-cover);
+    height: var(--landing-entry-cover-height);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    border-bottom: 1px solid var(--light-shadow);
+    padding: 0 0 1rem;
+    box-sizing: border-box;
+    transition: transform 1.2s cubic-bezier(.3,.8,.4,.9);
+    @apply texture-bg;
+
+    &.landing-page--entry-revealed1 {
+      transform: translateY(calc(-1 * var(--landing-entry-cover-height) + 4px));
+
+      .landing__entry-logo-image {
+        opacity: 0;
+        filter: blur(12px);
+        animation: none;
+      }    
+    }
+
+    &.landing-page--entry-revealed3 {
+      display: none;
+    }
+  }
+
+  .landing-page {
+    .landing-interests,
+    .landing-events,
+    .landing-testimonials,
+    .home-about,
+    .layout-footer {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s ease-out;
+    }
+
+    &.landing-page--entry-revealed1 {
+      .landing-interests,
+      .landing-events,
+      .landing-testimonials,
+      .home-about {
+        display: block;
+      }
+    }
+
+    &.landing-page--entry-revealed2 {
+      .landing-interests,
+      .landing-events,
+      .landing-testimonials,
+      .home-about {
+        opacity: 1;
+      }
+    }
+  }
+
+}

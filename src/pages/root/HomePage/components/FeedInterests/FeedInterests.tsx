@@ -27,9 +27,12 @@ export function FeedInterests({ interests }: FeedInterestsProps) {
             data-feed-subject={interest.label}
           >
             <a href="#/one-interest-ui" className="feed-interests__link" target="_blank">
-              #{interest.label} ({interest.followersCount ?? 0})
+              <span className="feed-interests__label">#{interest.label}</span>
+              <span className="feed-interests__count">
+                ({interest.followersCount ?? 'New'})
+              </span>
             </a>
-            {interest.newFollowersCount != null && interest.newFollowersCount > 0 && (
+            {interest.newFollowersCount != null && (
               <div className="feed-interests__new-followers">
                 +{interest.newFollowersCount}
               </div>

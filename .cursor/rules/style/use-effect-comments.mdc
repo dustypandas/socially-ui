@@ -1,0 +1,20 @@
+---
+description: Add a brief comment above every useEffect explaining its function
+alwaysApply: true
+---
+
+# Comment useEffect blocks
+
+Put a brief comment directly above each `useEffect` that explains what the effect does.
+
+```tsx
+// Fit the map to the barrio points after the container has a real size.
+useEffect(() => {
+  map.invalidateSize();
+  map.fitBounds(points, { padding: [28, 28], animate: false });
+}, [map, points]);
+```
+
+Keep the comment to one or two short lines. Describe the purpose, not the hook mechanics.
+
+Leave an existing uncommented `useEffect` alone unless you are already changing that block.

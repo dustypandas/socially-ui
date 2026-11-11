@@ -23,18 +23,30 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 1.5rem;
+  min-width: 0;
   font-size: var(--font-size-md);
   line-height: 1.5;
 }
 
 .member-interests__link {
+  min-width: 0;
+  max-width: 100%;
   color: var(--global-link-blue);
   @apply courier-inline;
   font-size: var(--font-size-lg);
   @apply wiggle-link;
+  display: inline-flex;
+}
+
+.member-interests__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .member-interests__count {
+  flex-shrink: 0;
   color: var(--global-text-light);
   @apply courier-inline;
   font-size: var(--font-size-sm);

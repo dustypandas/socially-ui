@@ -8,7 +8,7 @@
 
 .feed-interests__list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.25rem 1.5rem;
   margin: 0 1rem;
   padding: 0;
@@ -16,19 +16,36 @@
 }
 
 .feed-interests__item {
+  min-width: 0;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25em;
 }
 
 .feed-interests__link {
+  align-items: baseline;
+  gap: 0.25em;
   min-width: 0;
+  max-width: 100%;
   color: var(--global-link-blue);
   /* vertical-align: baseline; */
   @apply courier-inline;
   font-size: var(--font-size-lg);
   @apply wiggle-link;
+  display: inline-flex;
+}
+
+.feed-interests__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-interests__count,
+.feed-interests__new-followers {
+  flex-shrink: 0;
 }
 
 .feed-interests__new-followers {
@@ -39,6 +56,6 @@
 
 @media (max-width: theme(--breakpoint-lg)) {
   .feed-interests__list {
-    grid-template-columns: 1fr;
+    grid-template-columns: 2fr;
   }
 }

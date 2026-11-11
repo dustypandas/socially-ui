@@ -9,7 +9,7 @@ type MemberInterestsProps = {
 export function MemberInterests({ interests }: MemberInterestsProps) {
   return (
     <section className="member-interests">
-      <SectionTitle title="Top Interests" />
+      <SectionTitle title="Following Interests" />
       {interests.length === 0 ? (
         <div className="member-interests__empty">no followed interests</div>
       ) : (
@@ -17,7 +17,7 @@ export function MemberInterests({ interests }: MemberInterestsProps) {
           {interests.map(interest => (
             <li key={interest.label} className="member-interests__item">
               <a href="#/one-interest-ui" className="member-interests__link">
-                #{interest.label}
+                <span className="member-interests__label">#{interest.label}</span>
               </a>
               {interest.attendedCount && (
                 <span className="member-interests__count">

@@ -11,7 +11,8 @@ export function InterestsGrid({ interests }: InterestsGridProps) {
       {interests.map(interest => (
         <li key={interest.label} className="interests-grid__item">
           <a href="#/one-interest-ui" className="interests-grid__link">
-            #{interest.label} ({interest.followersCount})
+            <span className="interests-grid__label">#{interest.label}</span>
+            <span className="interests-grid__count">({interest.followersCount ?? 'New'})</span>
           </a>
         </li>
       ))}

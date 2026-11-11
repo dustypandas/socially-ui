@@ -14,14 +14,31 @@
 }
 
 .interests-grid__item {
+  min-width: 0;
   margin: 0;
   font-family: 'Courier Prime', monospace;
 }
 
 .interests-grid__link {
+  align-items: baseline;
+  gap: 0.25em;
+  min-width: 0;
+  max-width: 100%;
   color: var(--global-link-blue);
   font-size: var(--font-size-lg);
   @apply wiggle-link;
+  display: inline-flex;
+}
+
+.interests-grid__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.interests-grid__count {
+  flex-shrink: 0;
 }
 
 @media (max-width: theme(--breakpoint-lg)) {

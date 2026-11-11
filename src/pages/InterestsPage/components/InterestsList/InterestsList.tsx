@@ -40,7 +40,6 @@ export function InterestsList({
           <ul className="interests-list__grid">
             {group.items.map(interest => {
               const isFollowed = followedSet.has(interest.label);
-              const label = `#${interest.label} (${interest.followersCount ?? 0})`;
 
               return (
               <li
@@ -59,7 +58,8 @@ export function InterestsList({
                       ? onUnfollow(interest.label)
                       : onFollow(interest)}
                   >
-                    {label}
+                    <span className="interests-list__label">#{interest.label}</span>
+                    <span className="interests-list__count">({interest.followersCount ?? 'New'})</span>
                     <span className="interests-list__btn-icon">+</span>
                   </button>
                 ) : (
@@ -67,7 +67,8 @@ export function InterestsList({
                     href="#/one-interest-ui"
                     className="interests-list__link"
                   >
-                    {label}
+                    <span className="interests-list__label">#{interest.label}</span>
+                    <span className="interests-list__count">({interest.followersCount ?? 'New'})</span>
                   </a>
                 )}
               </li>

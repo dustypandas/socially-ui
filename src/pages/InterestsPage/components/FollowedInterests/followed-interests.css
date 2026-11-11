@@ -48,10 +48,14 @@
 
 .followed-interests__list-item {
   display: block;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
 }
 
 .followed-interests__list-link {
+  min-width: 0;
+  max-width: 100%;
   font-family: 'Courier Prime', monospace;
   font-size: var(--font-size-lg);
   /* color: var(--global-purple); */
@@ -59,4 +63,12 @@
   /* color: var(--global-purple-dark); */
   line-height: 2;
   @apply wiggle-link;
+  display: inline-flex;
+}
+
+.followed-interests__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

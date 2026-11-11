@@ -30,6 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-width: 0;
   margin: 0;
   cursor: pointer;
 
@@ -46,10 +47,26 @@
 }
 
 .interests-list__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
   min-width: 0;
+  max-width: 100%;
   color: var(--global-link-blue);
   text-decoration: none;
   @apply courier-inline;
+}
+
+.interests-list__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.interests-list__count,
+.interests-list__btn-icon {
+  flex-shrink: 0;
 }
 
 .interests-list__item--followed .interests-list__link {
@@ -59,7 +76,9 @@
 .interests-list__item-btn {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25em;
+  min-width: 0;
+  max-width: 100%;
   @apply btn-half-white-grey;
   font-size: var(--font-size-lg);
   padding: 0.125rem 1rem 0 1rem;

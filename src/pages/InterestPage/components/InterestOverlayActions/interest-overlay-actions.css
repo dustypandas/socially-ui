@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '../../../../globals.css';
+
+.interest-overlay-actions__options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0.25rem 0;
+}
+
+.interest-overlay-actions__option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  text-align: center;
+  color: var(--global-text-muted);
+  @apply courier-inline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    color: var(--global-text);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.interest-overlay-actions__option--loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.interest-overlay-actions__option--loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-top-color: var(--global-text-muted);
+  border-radius: 50%;
+  animation: interest-overlay-actions-option-spin 0.8s linear infinite;
+}
+
+.interest-overlay-actions__divider {
+  @apply page-divider;
+  margin: 0.75rem auto;
+  width: 5rem;
+}
+
+@keyframes interest-overlay-actions-option-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

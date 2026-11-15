@@ -14,6 +14,7 @@ export function IndexPage() {
       <span>
         &emsp;<a href='#/one-interest-ui'>One Interest ui</a>
         &emsp;&emsp;&emsp;<a href='#/one-interest-ui-empty'>(empty)</a>
+        &emsp;&emsp;&emsp;<a href='#/one-interest-ui-follower'>(follower)</a>
       </span>
     </div>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>

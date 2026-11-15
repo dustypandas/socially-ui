@@ -1,50 +1,30 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { Link, InterestPageData } from '@src/common-libs/types';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import type { InterestPageData } from '@src/common-libs/types';
 import {
-  addExternalLink as addExternalLinkApi,
+  // addExternalLink as addExternalLinkApi,
+  followInterest as followInterestApi,
   getInterestPageData,
+  SESSION_SEEDS,
 } from '@src/data';
+import { useSessionSeed } from '@src/providers/SessionProvider';
 
 export function useInterestPageStates({ variant }: InterestPageClientProps) {
-  const [interestPageData, setInterestPageData] = useState<InterestPageData | null>(null);
+  const [searchParams] = useSearchParams();
+  // `intent` is the return from login or signup. Seeding again would replace that session.
+  useSessionSeed(SESSION_SEEDS.loggedIn, searchParams.has('intent'));
 
-  const applyPageData = useCallback((data: InterestPageData) => {
-    setInterestPageData(data);
-  }, []);
+  const [interestPageData, setInterestPageData] = useState<InterestPageData | null>(null);
+  const [isFollowingOverride, setIsFollowingOverride] = useState<boolean | null>(null);
 
   // load initial data
   useEffect(() => {
-    getInterestPageData().then(applyPageData);
-  }, [applyPageData]);
-
-  // mutating external links
-  const handleRefreshInterestOne = useCallback(async () => {
-    try {
-      getInterestPageData().then(applyPageData);
-    } catch {
-      alert('error');
-    }
-  }, [applyPageData]);
-
-  const handleAddExternalLink = useCallback(async (link: Link) => {
-    const prev = interestPageData;
-    setInterestPageData(current => current
-      ? { ...current, externalLinks: [...(current.externalLinks ?? []), link] }
-      : current,
-    );
-
-    try {
-      await addExternalLinkApi(link);
-      await handleRefreshInterestOne();
-    } catch {
-      alert('error');
-      setInterestPageData(prev);
-    }
-  }, [interestPageData, handleRefreshInterestOne]);
+    getInterestPageData().then(setInterestPageData);
+  }, []);
 
   // empty variant
   const isEmptyVariant = variant === 'empty';
-
+  const isFollowing = isFollowingOverride ?? variant === 'follower';
   const events = isEmptyVariant ? [] : interestPageData?.relatedEvents ?? [];
   const communities = isEmptyVariant ? [] : interestPageData?.relatedCommunities ?? [];
   const externalLinks = isEmptyVariant ? [] : interestPageData?.externalLinks ?? [];
@@ -54,12 +34,47 @@ export function useInterestPageStates({ variant }: InterestPageClientProps) {
     events,
     communities,
     externalLinks,
-    handleAddExternalLink,
+    isFollowing,
+    // handleAddExternalLink,
+    handleFollowInterest,
+    handleUnfollowInterest,
   };
+
+  // mutating external links
+  // async function handleAddExternalLink(link: Link) {
+  //   const prev = interestPageData;
+  //   setInterestPageData(current => withAddedExternalLink(current, link));
+
+  //   try {
+  //     await addExternalLinkApi(link);
+  //     setInterestPageData(await getInterestPageData());
+  //   } catch {
+  //     alert('error');
+  //     setInterestPageData(prev);
+  //   }
+  // }
+
+  async function handleFollowInterest() {
+    if (!interestPageData) return;
+
+    setIsFollowingOverride(true);
+
+    try {
+      await followInterestApi(interestPageData.interestLabel);
+    } catch {
+      alert('error');
+      setIsFollowingOverride(false);
+    }
+  }
+
+  function handleUnfollowInterest() {
+    setIsFollowingOverride(false);
+  }
 }
 
 export const PAGE_VARIANT_OPTIONS = [
-  'empty'
+  'empty',
+  'follower',
 ] as const;
 
 export type InterestPageClientProps = {

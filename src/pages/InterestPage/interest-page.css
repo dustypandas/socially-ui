@@ -23,7 +23,8 @@
 }
 
 .interest-page__events-empty,
-.interest-communities__empty {
+.interest-communities__empty,
+.interest-echo-chamber__coming-soon {
   margin: 3rem 0 1rem;
   color: var(--global-text-light);
   font-size: var(--font-size-md);
@@ -36,12 +37,13 @@
   display: flex;
   justify-content: center;
   padding-top: 1rem;
+  padding-bottom: 0.5rem;
 }
 
 .interest-page__suggest-btn,
 .interest-communities__create-btn {
   padding: 0.5rem 1rem;
-  @apply btn-white-purple;
+  @apply btn-half-white-grey;
 }
 
 .interest-page__second-section {

@@ -41,6 +41,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path='/interests-ui' element={<InterestsPageClient />} />
           <Route path='/one-interest-ui' element={<InterestPageClient />} />
           <Route path='/one-interest-ui-empty' element={<InterestPageClient variant="empty" />} />
+          <Route path='/one-interest-ui-follower' element={<InterestPageClient variant="follower" />} />
           <Route path='/events-ui' element={<EventsPageClient />} />
           <Route path='/one-event-ui' element={<EventPageClient />} />
           <Route path='/one-event-ui-empty' element={<EventPageClient variant="empty" />} />

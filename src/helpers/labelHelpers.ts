@@ -27,26 +27,9 @@ export function getAttendeesLabel(attendees: EventAttendeesSummary): string {
 
 export const MIN_COUNT_TO_SHOW_RATING = 5;
 
-export function getRatingCountsLabel(ratingsCount: number): string {
-  if (ratingsCount < 10) {
-    return `${ratingsCount}`;
-  }
-
-  if (ratingsCount > 1000) {
-    const thousands = Math.floor(ratingsCount / 100) / 10;
-    return `${thousands.toFixed(1)}k+`;
-  }
-
-  if (ratingsCount >= 100) {
-    return `${Math.floor(ratingsCount / 100) * 100}+`;
-  }
-
-  return `${Math.floor(ratingsCount / 10) * 10}+`;
-}
-
 export function getRatingsLabel(ratingValue: number, ratingsCount: number): string {
   return ratingValue && ratingsCount >= MIN_COUNT_TO_SHOW_RATING
-    ? `${ratingValue} (${getRatingCountsLabel(ratingsCount)})`
+    ? `${ratingValue} (${getApproxCount(ratingsCount)})`
     : 'NEW';
 }
 
@@ -163,5 +146,5 @@ export function getApproxCount(count: number): string {
     return `${Math.floor(count / 100) * 100}+`;
   }
 
-  return `${(count / 1000).toFixed(1)}k+`;
+  return `${(Math.floor(count / 100) / 10).toFixed(1)}k+`;
 }

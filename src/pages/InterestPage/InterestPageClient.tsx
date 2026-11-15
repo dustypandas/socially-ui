@@ -1,5 +1,12 @@
+import { useState } from 'react';
 import { ColumnsLayout, EventTimeline, PageTitle, PageLayout } from '@src/components';
-import { InterestCommunities, InterestExternalLinks, InterestFollowers } from './components';
+import {
+  InterestCommunities,
+  InterestEchoChamber,
+  // InterestExternalLinks,
+  InterestFollowers,
+  InterestOverlayActions,
+} from './components';
 import { InterestPageClientProps, useInterestPageStates } from './useInterestPageStates';
 import './interest-page.css';
 
@@ -8,9 +15,13 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
     interestPageData,
     events,
     communities,
-    externalLinks,
-    handleAddExternalLink,
+    // externalLinks,
+    isFollowing,
+    // handleAddExternalLink,
+    handleFollowInterest,
+    handleUnfollowInterest,
   } = useInterestPageStates({ variant });
+  const [isActionsOverlayOpen, setIsActionsOverlayOpen] = useState(false);
 
   if (!interestPageData) {
     return null;
@@ -42,6 +53,12 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                   </button>
                 </div>
               </div>
+              <div className="interest-page__divider" />
+              <InterestCommunities communities={communities} />
+              {/* <div className="interest-page__divider" />
+              <InterestDiscussion interestName='spanish' /> */}
+              <div className="interest-page__divider" />
+              <InterestEchoChamber />
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside sticky={50}>
               <div className="interest-page__divider--hidden" />
@@ -49,16 +66,19 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                 <InterestFollowers
                   followers={interestPageData.memberFollowers}
                   followersCount={interestPageData.memberFollowersCount}
+                  isFollowing={isFollowing}
+                  onFollowBtnClick={() => {
+                    void handleFollowInterest();
+                  }}
+                  onFollowingBtnClick={() => setIsActionsOverlayOpen(true)}
                 />
               </div>
             </ColumnsLayout.Aside>
           </ColumnsLayout>
-          <ColumnsLayout className="interest-page__second-section">
+          {/* <ColumnsLayout className="interest-page__second-section">
             <ColumnsLayout.Main>
               <div className="interest-page__divider" />
               <InterestCommunities communities={communities} />
-              {/* <div className="interest-page__divider" />
-              <InterestDiscussion interestName='spanish' /> */}
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside sticky={12}>
               <div className="interest-page__divider--hidden" />
@@ -69,9 +89,15 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                 />
               </div>
             </ColumnsLayout.Aside>
-          </ColumnsLayout>
+          </ColumnsLayout> */}
         </div>
       </section>
+      <InterestOverlayActions
+        interestLabel={interestPageData.interestLabel}
+        isOpen={isActionsOverlayOpen}
+        onClose={() => setIsActionsOverlayOpen(false)}
+        onUnfollowSuccess={handleUnfollowInterest}
+      />
     </PageLayout>
   );
 }

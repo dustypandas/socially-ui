@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import '../../../../globals.css';
 
-.interest-echo-chamber__title {
+.interest-message-board__title {
   @apply heading-h3;
   margin: 1rem 0;
   line-height: 1.4;

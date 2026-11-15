@@ -2,7 +2,7 @@ import type { CommunityAvatar, CommunityBasic, CommunityEventsSummary } from './
 import type { EventAttendeesSummary, EventBasic, EventComplete } from './event.ts';
 import type { FeedInterest, InterestBasic, InterestFollowerRole } from './interest.ts';
 import type { CommunityMemberWithCommunityAvatar, FeedMember, MemberAvatar, MemberFollower, MemberProfile, MemberQuestionAnswer } from './member.ts';
-import type { CommunityViewerStatus, EventViewerStatus, Link, MapLocation } from './primitives.ts';
+import type { CommunityViewerStatus, EventViewerStatus, MapLocation } from './primitives.ts';
 
 export type FeedSectionId =
   | 'feed-events'
@@ -51,7 +51,6 @@ export type InterestPageData = {
   memberFollowersCount: number;
   relatedEvents: EventBasic[];
   relatedCommunities: CommunityBasic[];
-  externalLinks?: Link[];
 };
 
 export type EventsPageData = {

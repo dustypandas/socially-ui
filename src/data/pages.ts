@@ -34,7 +34,6 @@ import {
   getFeedInterests,
   getFilteredInterests,
   getFollowedInterests,
-  getInterestExternalLinks,
   getInterestsMemberFollowers,
   getLandingInterests,
   getMaxFollowedInterests,
@@ -111,11 +110,10 @@ export async function getInterestsPageData(): Promise<InterestsPageData> {
 export async function getInterestPageData(): Promise<InterestPageData> {
   const targetInterest = await getOneInterest();
 
-  const [memberFollowers, relatedEvents, relatedCommunities, externalLinks] = await Promise.all([
+  const [memberFollowers, relatedEvents, relatedCommunities] = await Promise.all([
     getInterestsMemberFollowers(['spanish']),
     getEventsForOneInterest(),
     getCommunitiesForOneInterest(),
-    getInterestExternalLinks(),
   ]);
 
   return {
@@ -124,7 +122,6 @@ export async function getInterestPageData(): Promise<InterestPageData> {
     memberFollowersCount: 3 * targetInterest.followersCount,
     relatedEvents,
     relatedCommunities,
-    externalLinks,
   };
 }
 

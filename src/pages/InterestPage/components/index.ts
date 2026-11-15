@@ -1,5 +1,5 @@
 export { InterestCommunities } from './InterestCommunities/InterestCommunities';
-export { InterestEchoChamber } from './InterestEchoChamber/InterestEchoChamber';
+export { InterestMessageBoard } from './InterestMessageBoard/InterestMessageBoard';
 export { InterestExternalLinks } from './InterestExternalLinks/InterestExternalLinks';
 export { InterestFollowers, InterestFollowersHeader } from './InterestFollowers/InterestFollowers';
 export { InterestOverlayActions } from './InterestOverlayActions/InterestOverlayActions';

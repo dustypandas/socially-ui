@@ -84,11 +84,6 @@
   height: 1.125rem;
 }
 
-.event-card-horizontal__icon--status {
-  position: relative;
-  top: 0.0625rem;
-}
-
 .event-card-horizontal__icon--rating {
   color: var(--color-yellow-500);
 }

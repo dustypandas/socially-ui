@@ -27,13 +27,11 @@ export function useInterestPageStates({ variant }: InterestPageClientProps) {
   const isFollowing = isFollowingOverride ?? variant === 'follower';
   const events = isEmptyVariant ? [] : interestPageData?.relatedEvents ?? [];
   const communities = isEmptyVariant ? [] : interestPageData?.relatedCommunities ?? [];
-  const externalLinks = isEmptyVariant ? [] : interestPageData?.externalLinks ?? [];
 
   return {
     interestPageData,
     events,
     communities,
-    externalLinks,
     isFollowing,
     // handleAddExternalLink,
     handleFollowInterest,

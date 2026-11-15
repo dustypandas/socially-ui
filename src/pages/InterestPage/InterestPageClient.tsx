@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ColumnsLayout, EventTimeline, PageTitle, PageLayout } from '@src/components';
 import {
   InterestCommunities,
-  InterestEchoChamber,
+  InterestMessageBoard,
   // InterestExternalLinks,
   InterestFollowers,
   InterestFollowersHeader,
@@ -68,7 +68,7 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
               {/* <div className="interest-page__divider" />
               <InterestDiscussion interestName='spanish' /> */}
               <div className="interest-page__divider" />
-              <InterestEchoChamber />
+              <InterestMessageBoard />
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside>
               <div className="interest-page__divider--hidden" />

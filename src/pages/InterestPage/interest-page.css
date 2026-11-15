@@ -24,7 +24,7 @@
 
 .interest-page__events-empty,
 .interest-communities__empty,
-.interest-echo-chamber__coming-soon {
+.interest-message-board__coming-soon {
   margin: 3rem 0 1rem;
   color: var(--global-text-light);
   font-size: var(--font-size-md);
@@ -57,8 +57,7 @@
 
 .interest-page__divider--hidden,
 .event-page__divider--hidden,
-.event-page__divider--reverse-hidden,
-.community-page__divider--hidden {
+.event-page__divider--reverse-hidden {
   @apply page-divider--hidden;
 }
 .event-page__divider--reverse-hidden {
@@ -92,8 +91,7 @@
   }
 
   .interest-page__divider--hidden,
-  .event-page__divider--hidden,
-  .community-page__divider--hidden {
+  .event-page__divider--hidden {
     display: block;
   }
   .event-page__divider--reverse-hidden {

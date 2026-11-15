@@ -12,7 +12,6 @@
   --z-index-page-layout-header: 200;
   --z-index-page-layout-header-nav: 201;
   --z-index-overlay: 300;
-  --z-index-footer: 1;
   --z-index-fixed-bar: 30;
 
   /* landing page */
@@ -20,7 +19,6 @@
   --z-index-landing-hero: 0;
   --z-index-landing-hero-content: 1;
   --z-index-landing-content: 1;
-  --z-index-home-about: 1;
   /* pages */
   --z-index-page-content: 1;
   --z-index-event-image: 2;

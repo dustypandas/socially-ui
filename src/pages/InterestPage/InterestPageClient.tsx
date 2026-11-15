@@ -5,6 +5,7 @@ import {
   InterestEchoChamber,
   // InterestExternalLinks,
   InterestFollowers,
+  InterestFollowersHeader,
   InterestOverlayActions,
 } from './components';
 import { InterestPageClientProps, useInterestPageStates } from './useInterestPageStates';
@@ -38,6 +39,15 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                 backLabel="←&thinsp;Interests"
                 backHref="#/interests-ui"
               />
+              <InterestFollowersHeader
+                className="interest-followers__header--mobile"
+                followersCount={interestPageData.memberFollowersCount}
+                isFollowing={isFollowing}
+                onFollowBtnClick={() => {
+                  void handleFollowInterest();
+                }}
+                onFollowingBtnClick={() => setIsActionsOverlayOpen(true)}
+              />
               <div className="interest-page__events">
                 {events.length > 0 ? (
                   <EventTimeline events={events} />
@@ -60,7 +70,7 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
               <div className="interest-page__divider" />
               <InterestEchoChamber />
             </ColumnsLayout.Main>
-            <ColumnsLayout.Aside sticky={50}>
+            <ColumnsLayout.Aside>
               <div className="interest-page__divider--hidden" />
               <div className="interest-page__aside">
                 <InterestFollowers

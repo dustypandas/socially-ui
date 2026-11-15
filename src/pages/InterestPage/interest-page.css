@@ -37,7 +37,7 @@
   display: flex;
   justify-content: center;
   padding-top: 1rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 1rem;
 }
 
 .interest-page__suggest-btn,
@@ -66,13 +66,31 @@
   margin-bottom: 0;
 }
 
+.interest-page .columns-layout__aside {
+  padding-top: 3.5rem;
+}
+
 .interest-page__aside {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  position: sticky;
+  top: var(--layout-sticky-top);
 }
 
 @media (max-width: theme(--breakpoint-md)) {
+  .interest-page .page-title {
+    padding-bottom: 1rem; /* 2rem by default on desktop */
+  }
+
+  .interest-page .columns-layout__aside {
+    padding-top: 0;
+  }
+
+  .interest-page__aside {
+    position: static;
+  }
+
   .interest-page__divider--hidden,
   .event-page__divider--hidden,
   .community-page__divider--hidden {

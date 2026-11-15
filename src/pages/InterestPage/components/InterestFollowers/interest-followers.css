@@ -14,6 +14,11 @@
   gap: 0.75rem;
 }
 
+.interest-followers__header--mobile {
+  display: none;
+  padding: 0 0 1rem;
+}
+
 .interest-followers__title {
   @apply heading-h3;
   line-height: 1.4;
@@ -41,4 +46,14 @@
   height: 1rem;
   flex-shrink: 0;
   transform: rotate(90deg);
+}
+
+@media (max-width: theme(--breakpoint-md)) {
+  .interest-followers__header--mobile {
+    display: flex;
+  }
+
+  .interest-followers .interest-followers__header {
+    display: none;
+  }
 }

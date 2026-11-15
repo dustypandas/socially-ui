@@ -1,8 +1,18 @@
 import IconMore from '@src/assets/icon-more-outline.svg?react';
 import type { MemberFollower } from '@src/common-libs/types';
 import { MapContainer } from '@src/components';
-import { getApproxCount } from '@src/helpers/labelHelpers';
 import './interest-followers.css';
+
+type InterestFollowButtonProps = {
+  isFollowing: boolean;
+  onFollowBtnClick?: () => void;
+  onFollowingBtnClick?: () => void;
+};
+
+type InterestFollowersHeaderProps = InterestFollowButtonProps & {
+  followersCount: number;
+  className?: string;
+};
 
 type InterestFollowersProps =
   & InterestFollowButtonProps
@@ -10,6 +20,27 @@ type InterestFollowersProps =
     followers: MemberFollower[];
     followersCount: number;
   };
+
+export function InterestFollowersHeader({
+  followersCount,
+  isFollowing,
+  onFollowBtnClick,
+  onFollowingBtnClick,
+  className = '',
+}: InterestFollowersHeaderProps) {
+  return (
+    <div className={['interest-followers__header', className].filter(Boolean).join(' ')}>
+      <h3 className="interest-followers__title">
+        {followersCount} followers
+      </h3>
+      <InterestFollowButton
+        isFollowing={isFollowing}
+        onFollowBtnClick={onFollowBtnClick}
+        onFollowingBtnClick={onFollowingBtnClick}
+      />
+    </div>
+  );
+}
 
 export function InterestFollowers({
   followers,
@@ -20,26 +51,16 @@ export function InterestFollowers({
 }: InterestFollowersProps) {
   return (
     <div className="interest-followers">
-      <div className="interest-followers__header">
-        <h3 className="interest-followers__title">
-          {getApproxCount(followersCount)} followers
-        </h3>
-        <InterestFollowButton
-          isFollowing={isFollowing}
-          onFollowBtnClick={onFollowBtnClick}
-          onFollowingBtnClick={onFollowingBtnClick}
-        />
-      </div>
+      <InterestFollowersHeader
+        followersCount={followersCount}
+        isFollowing={isFollowing}
+        onFollowBtnClick={onFollowBtnClick}
+        onFollowingBtnClick={onFollowingBtnClick}
+      />
       <MapContainer locations={followers} />
     </div>
   );
 }
-
-type InterestFollowButtonProps = {
-  isFollowing: boolean;
-  onFollowBtnClick?: () => void;
-  onFollowingBtnClick?: () => void;
-};
 
 function InterestFollowButton({
   isFollowing,

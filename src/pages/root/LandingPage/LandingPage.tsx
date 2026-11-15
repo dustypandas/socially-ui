@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PageLayout } from '@src/components';
 import { getLandingPageData, SESSION_SEEDS } from '@src/data';
 import type { LandingPageData } from '@src/common-libs/types';
 import { getElementDocumentOffsetTop, useScrolledPastDistance } from '@src/hooks/useScrolledPastDistance';
-import { getShouldPlayEntry } from '@src/helpers/shouldPlayEntry';
+import { getShouldPlayEntry, markRouteLoaded } from '@src/helpers/shouldPlayEntry';
 import { useSessionSeed } from '@src/providers/SessionProvider';
+import { LayoutFooter } from '@src/components/layout/PageLayout/LayoutFooter/LayoutFooter';
+import { LayoutHeader } from '@src/components/layout/PageLayout/LayoutHeader/LayoutHeader';
 import {
   LandingHero,
   LandingInterests,
   LandingEvents,
   LandingWhySocially,
 } from './components';
+import '@src/components/layout/PageLayout/page-layout.css';
 import './landing-page.css';
 
 export function LandingPage() {
@@ -32,8 +34,15 @@ export function LandingPage() {
     getDistance: getElementDocumentOffsetTop,
   });
 
+  // Load the landing page data once on mount.
   useEffect(() => {
     getLandingPageData().then(setLandingPageData);
+  }, []);
+
+  // Scroll to top and mark the landing route as loaded.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    markRouteLoaded();
   }, []);
 
   // Reveal the entry cover in three timed steps.
@@ -51,16 +60,13 @@ export function LandingPage() {
     };
   }, [shouldPlayEntry]);
 
-  if (!landingPageData) {
-    return null;
-  }
-
   return (
-    <PageLayout
-      isLanding
-      shouldShowLandingPageHeader={shouldShowHeader}
-      shouldShowLandingPageFooter={isEntryRevealed3}
-    >
+    <div className={[
+      'page-layout',
+      shouldShowHeader && 'layout--show-landing-page-header',
+      isEntryRevealed3 && 'layout--show-landing-page-footer',
+    ].filter(Boolean).join(' ')}>
+      <LayoutHeader isHomePage variant="loggedOut" />
       <div className={[
         'landing__entry-cover',
         isHeroMediaLoaded && isEntryRevealed1 && 'landing-page--entry-revealed1',
@@ -79,12 +85,17 @@ export function LandingPage() {
           isHeroMediaLoaded && isEntryRevealed1 && 'landing-page--entry-revealed1',
           isHeroMediaLoaded && isEntryRevealed2 && 'landing-page--entry-revealed2',
         ].filter(Boolean).join(' ')}>
-          <LandingInterests interests={landingPageData.landingInterests} />
-          <LandingEvents events={landingPageData.landingEvents} />
+          {landingPageData && (
+            <>
+              <LandingInterests interests={landingPageData.landingInterests} />
+              <LandingEvents events={landingPageData.landingEvents} />
+            </>
+          )}
           <LandingWhySocially />
           {/* <HomeAbout /> */}
         </section>
       </main>
-    </PageLayout>
+      <LayoutFooter />
+    </div>
   );
 }

@@ -17,18 +17,12 @@ const AUTH_PATHS = new Set([
 
 type PageLayoutProps = {
   children?: React.ReactNode;
-  isLanding?: boolean;
-  shouldShowLandingPageHeader?: boolean;
-  shouldShowLandingPageFooter?: boolean;
   hasStaticHeader?: boolean;
 };
 
 export function PageLayout({
   children,
-  isLanding = false,
   hasStaticHeader = false,
-  shouldShowLandingPageHeader,
-  shouldShowLandingPageFooter,
 }: PageLayoutProps) {
   const { pathname } = useLocation();
   const { isLoggedIn } = useSession();
@@ -36,7 +30,7 @@ export function PageLayout({
   const headerVariant: LayoutHeaderVariant = isAuthPage
     ? 'auth'
     : isLoggedIn ? 'loggedIn' : 'loggedOut';
-  const isHomePage = pathname === '/landing-ui' || pathname === '/home-ui';
+  const isHomePage = pathname === '/home-ui';
 
   // scroll to top whenever new route is loaded
   useEffect(() => {
@@ -47,18 +41,11 @@ export function PageLayout({
   return (
     <div className={[
       'page-layout',
-      isLanding && 'layout--is-landing',
-      isLanding && shouldShowLandingPageHeader && 'layout--show-landing-page-header',
-      isLanding && shouldShowLandingPageFooter && 'layout--show-landing-page-footer',
       hasStaticHeader && 'layout--has-static-header',
       'antialiased',
     ].filter(Boolean).join(' ')}>
       <LayoutHeader isHomePage={isHomePage} variant={headerVariant} />
-      {isLanding ? (
-        children
-      ) : (
-        <main className="layout__main">{children}</main>
-      )}
+      <main className="layout__main">{children}</main>
       <LayoutFooter />
     </div>
   );

@@ -28,3 +28,40 @@
   line-height: 1.5;
   text-align: center;
 }
+
+.events-grid__skeleton {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 200px;
+  overflow: hidden;
+  @apply card-style;
+}
+
+.events-grid__skeleton-image,
+.events-grid__skeleton-body {
+  background: var(--global-text-bg);
+  animation: events-grid-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.events-grid__skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.events-grid__skeleton-body {
+  height: 7.5rem;
+  margin: 0.875rem 1rem 1.125rem;
+  border-radius: 0.25rem;
+}
+
+@keyframes events-grid-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}

@@ -39,3 +39,15 @@ export function hasExactInterestMatch(interests: InterestBasic[], query: string)
   if (!normalized) return false;
   return interests.some(interest => interest.label.toLowerCase() === normalized);
 }
+
+export function patchInterestFollowersCount(
+  interests: InterestBasic[],
+  label: string,
+  delta: number,
+): InterestBasic[] {
+  return interests.map(interest => (
+    interest.label === label
+      ? { ...interest, followersCount: Math.max(0, interest.followersCount + delta) }
+      : interest
+  ));
+}

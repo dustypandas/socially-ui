@@ -127,6 +127,25 @@
   }
 }
 
+.interests-list__skeleton {
+  width: 70%;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  background: var(--global-text-bg);
+  animation: interests-list-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes interests-list-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (max-width: theme(--breakpoint-lg)) {
   .interests-list__grid {
     grid-template-columns: 1fr;

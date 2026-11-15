@@ -3,11 +3,14 @@ import type { InterestBasic } from '@src/common-libs/types';
 import './interests-list.css';
 import { groupInterestsByCategory } from '../../helpers';
 
+const SKELETON_ROW_COUNT = 6;
+
 type InterestsListProps = {
   interests: InterestBasic[];
   followedInterests: InterestBasic[];
   canFollowMore: boolean;
   isFollowMode: boolean;
+  isLoading?: boolean;
   onFollow: (interest: InterestBasic) => void;
   onUnfollow: (interestLabel: string) => void;
 };
@@ -17,6 +20,7 @@ export function InterestsList({
   followedInterests,
   canFollowMore,
   isFollowMode,
+  isLoading = false,
   onFollow,
   onUnfollow,
 }: InterestsListProps) {
@@ -28,6 +32,20 @@ export function InterestsList({
   const categoryGroups = useMemo(() => {
     return groupInterestsByCategory(interests);
   }, [interests]);
+
+  if (isLoading) {
+    return (
+      <div className="interests-list">
+        <ul className="interests-list__grid">
+          {Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => (
+            <li key={index} className="interests-list__item">
+              <div className="interests-list__skeleton" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
   return (
     <div className={[
@@ -66,6 +84,7 @@ export function InterestsList({
                   <a
                     href="#/one-interest-ui"
                     className="interests-list__link"
+                    target="_blank"
                   >
                     <span className="interests-list__label">#{interest.label}</span>
                     <span className="interests-list__count">({interest.followersCount ?? 'New'})</span>

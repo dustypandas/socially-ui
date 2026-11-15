@@ -17,36 +17,6 @@
   padding-top: 1rem;
 }
 
-/* landing-only: entry animations + hidden header until scroll */
-.layout--is-landing {
-  .layout-header {
-    transform: translateY(calc(-1 * var(--global-header-height) + 4px));
-    transition: transform 0.3s ease-out;
-  }
-
-  .layout__main {
-    border-top: 1.5px solid rgba(255, 255, 255, 0.55);
-    @apply texture-bg;
-  }
-
-  .layout-footer {
-    opacity: 0;
-    transition: opacity 0.6s ease-out;
-  }
-
-  &.layout--show-landing-page-header {
-    .layout-header {
-      transform: translateY(0);
-    }
-  }
-
-  &.layout--show-landing-page-footer {
-    .layout-footer {
-      opacity: 1;
-    }
-  }
-}
-
 .layout--has-static-header {
   --layout-sticky-top: 1rem;
 

@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 @import '../../globals.css';
 
+/* Let the event image glow paint over the static desktop header */
+.page-layout:has(.event-page) .layout-header {
+  z-index: auto;
+}
+
 .event-page {
   position: relative;
   z-index: theme(--z-index-page-content);
@@ -72,6 +77,11 @@
 }
 
 @media (max-width: theme(--breakpoint-md)) {
+  /* Let the event image glow paint over the static desktop header */
+  .page-layout:has(.event-page) .layout-header {
+    z-index: theme(--z-index-page-layout-header);
+  }
+
   .event-page {
     padding-bottom: 5rem;
   }

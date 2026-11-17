@@ -8,6 +8,7 @@ import {
   feedEventIdsForMe,
   sessionUser,
   tempEventReviewedMap,
+  tempFollowedInterests,
 } from './stores/userData/index.ts';
 import {
   getCommunitiesForOneInterest,
@@ -120,6 +121,7 @@ export async function getInterestPageData(): Promise<InterestPageData> {
     interestLabel: targetInterest.label,
     memberFollowers,
     memberFollowersCount: 3 * targetInterest.followersCount,
+    isFollowing: tempFollowedInterests.includes(targetInterest.label),
     relatedEvents,
     relatedCommunities,
   };

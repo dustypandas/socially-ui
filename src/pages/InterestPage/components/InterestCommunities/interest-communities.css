@@ -35,3 +35,23 @@
     }
   }
 }
+
+.interest-communities__empty {
+  margin: 3rem 0 1rem;
+  color: var(--global-text-light);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.interest-communities__create {
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.interest-communities__create-btn {
+  padding: 0.5rem 1rem;
+  @apply btn-half-white-grey;
+}

@@ -108,6 +108,7 @@ export function AuthResetPasswordFinal({
           type="button"
           className="auth-reset-password-final__try-again"
           onClick={onBack}
+          disabled={isLoading}
         >
           Try again
         </button>

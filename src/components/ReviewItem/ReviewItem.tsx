@@ -31,7 +31,7 @@ export function ReviewItem({ review, shouldShowEventName = false }: ReviewItemPr
             <IconStar key={index} className="review-item__star" />
           ))}
         </div>
-        <div className="review-item__content">{content}</div>
+        {content && <div className="review-item__content">{content}</div>}
       </div>
     </article>
   );

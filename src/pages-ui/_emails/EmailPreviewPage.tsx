@@ -111,7 +111,7 @@ export function EmailPreviewPage() {
       <button
         type="button"
         className="email-preview__copy"
-        onClick={() => void handleCopyHtml()}
+        onClick={handleCopyHtml}
       >
         {copyLabel}
       </button>

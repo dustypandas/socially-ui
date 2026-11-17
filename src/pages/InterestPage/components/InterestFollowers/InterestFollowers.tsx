@@ -5,6 +5,7 @@ import './interest-followers.css';
 
 type InterestFollowButtonProps = {
   isFollowing: boolean;
+  isFollowDisabled?: boolean;
   onFollowBtnClick?: () => void;
   onFollowingBtnClick?: () => void;
 };
@@ -24,6 +25,7 @@ type InterestFollowersProps =
 export function InterestFollowersHeader({
   followersCount,
   isFollowing,
+  isFollowDisabled,
   onFollowBtnClick,
   onFollowingBtnClick,
   className = '',
@@ -35,6 +37,7 @@ export function InterestFollowersHeader({
       </h3>
       <InterestFollowButton
         isFollowing={isFollowing}
+        isFollowDisabled={isFollowDisabled}
         onFollowBtnClick={onFollowBtnClick}
         onFollowingBtnClick={onFollowingBtnClick}
       />
@@ -46,6 +49,7 @@ export function InterestFollowers({
   followers,
   followersCount,
   isFollowing,
+  isFollowDisabled,
   onFollowBtnClick,
   onFollowingBtnClick,
 }: InterestFollowersProps) {
@@ -54,6 +58,7 @@ export function InterestFollowers({
       <InterestFollowersHeader
         followersCount={followersCount}
         isFollowing={isFollowing}
+        isFollowDisabled={isFollowDisabled}
         onFollowBtnClick={onFollowBtnClick}
         onFollowingBtnClick={onFollowingBtnClick}
       />
@@ -64,6 +69,7 @@ export function InterestFollowers({
 
 function InterestFollowButton({
   isFollowing,
+  isFollowDisabled,
   onFollowBtnClick,
   onFollowingBtnClick,
 }: InterestFollowButtonProps) {
@@ -85,6 +91,7 @@ function InterestFollowButton({
       type="button"
       className="interest-followers__follow-btn"
       onClick={onFollowBtnClick}
+      disabled={isFollowDisabled}
     >
       Follow +
     </button>

@@ -18,9 +18,12 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
     communities,
     // externalLinks,
     isFollowing,
+    isFollowDisabled,
     // handleAddExternalLink,
     handleFollowInterest,
     handleUnfollowInterest,
+    handleSuggestActivity,
+    handleCreateCommunity,
   } = useInterestPageStates({ variant });
   const [isActionsOverlayOpen, setIsActionsOverlayOpen] = useState(false);
 
@@ -43,9 +46,8 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                 className="interest-followers__header--mobile"
                 followersCount={interestPageData.memberFollowersCount}
                 isFollowing={isFollowing}
-                onFollowBtnClick={() => {
-                  void handleFollowInterest();
-                }}
+                isFollowDisabled={isFollowDisabled}
+                onFollowBtnClick={handleFollowInterest}
                 onFollowingBtnClick={() => setIsActionsOverlayOpen(true)}
               />
               <div className="interest-page__events">
@@ -58,13 +60,17 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                   <button
                     type="button"
                     className="interest-page__suggest-btn"
+                    onClick={handleSuggestActivity}
                   >
                     Suggest An Activity?
                   </button>
                 </div>
               </div>
               <div className="interest-page__divider" />
-              <InterestCommunities communities={communities} />
+              <InterestCommunities
+                communities={communities}
+                onCreateBtnClick={handleCreateCommunity}
+              />
               {/* <div className="interest-page__divider" />
               <InterestDiscussion interestName='spanish' /> */}
               <div className="interest-page__divider" />
@@ -77,9 +83,8 @@ export function InterestPageClient({ variant }: InterestPageClientProps) {
                   followers={interestPageData.memberFollowers}
                   followersCount={interestPageData.memberFollowersCount}
                   isFollowing={isFollowing}
-                  onFollowBtnClick={() => {
-                    void handleFollowInterest();
-                  }}
+                  isFollowDisabled={isFollowDisabled}
+                  onFollowBtnClick={handleFollowInterest}
                   onFollowingBtnClick={() => setIsActionsOverlayOpen(true)}
                 />
               </div>

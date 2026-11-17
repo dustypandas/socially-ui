@@ -83,6 +83,11 @@
   font-size: var(--font-size-lg);
   padding: 0.125rem 1rem 0 1rem;
   text-align: left;
+
+  .interests-list__btn-icon {
+    /* Courier Prime's + sits high in its line box; 1px down lines it up with the label. */
+    margin-top: 0.0625rem;
+  }
 }
 
 .interests-list__item--followed .interests-list__item-btn {
@@ -112,9 +117,10 @@
 
 .interests-list__btn-icon {
   display: inline-block;
-  position: relative;
-  top: -3px;
   font-size: 1.75rem;
+  /* Pivot 2px above the box center so the + spins in place; its ink sits high in the line box. */
+  transform-origin: center calc(50% - 0.125rem);
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .interests-list__unfollow-btn {

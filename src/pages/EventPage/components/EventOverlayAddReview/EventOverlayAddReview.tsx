@@ -88,7 +88,7 @@ export function EventOverlayAddReview({
         className="event-overlay-add-review__form"
         onSubmit={(event) => {
           event.preventDefault();
-          void handleSubmit();
+          handleSubmit();
         }}
       >
         <div

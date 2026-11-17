@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { smoothScrollToSection } from '@src/helpers/smoothScroll';
 import { useSession } from '@src/providers/SessionProvider';
 import './layout-header.css';
@@ -27,7 +27,6 @@ export function LayoutHeader({
   isHomePage = false,
   variant = 'loggedOut',
 }: LayoutHeaderProps) {
-  const { pathname } = useLocation();
   const navigate = useNavigate();
   const { logout, sessionUser } = useSession();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -36,6 +35,7 @@ export function LayoutHeader({
   const isLoggedIn = variant === 'loggedIn' && sessionUser != null;
   const profileHref = sessionUser ? `#/members/${sessionUser.slug}` : '#/one-member-ui';
 
+  // Close the mobile menu once the viewport is wider than the breakpoint.
   useEffect(() => {
     const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX}px)`);
 
@@ -45,19 +45,10 @@ export function LayoutHeader({
       }
     }
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setIsMobileMenuOpen(false);
-        setIsAccountMenuOpen(false);
-      }
-    }
-
     mediaQuery.addEventListener('change', handleViewportChange);
-    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       mediaQuery.removeEventListener('change', handleViewportChange);
-      window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
 
@@ -203,9 +194,7 @@ export function LayoutHeader({
     closeAccountMenu();
     closeMobileMenu();
     await logout();
-    if (pathname === '/home-ui') {
-      navigate('/landing-ui');
-    }
+    navigate('/landing-ui');
   }
 }
 

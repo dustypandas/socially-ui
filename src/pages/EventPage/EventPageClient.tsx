@@ -170,7 +170,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
                 )}
                 onAddReviewClick={handleAddReviewClick}
               />
-              <div className="interest-page__divider--hidden" />
+              <div className="event-page__divider--hidden" />
               <EventDescription htmlContent={eventPageData.description} />
               <EventTags interests={eventPageData.interests} />
               <div className="event-page__divider" />
@@ -182,9 +182,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
               <div className="event-page__divider" />
               <EventReviews
                 reviews={reviews}
-                onMoreClick={() => {
-                  void handleOpenReviews();
-                }}
+                onMoreClick={handleOpenReviews}
               />
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside>
@@ -202,7 +200,7 @@ export function EventPageClient({ variant }: EventPageClientProps) {
                   >
                     {eventPageData.title}
                   </h2>
-                  <div className="interest-page__divider--hidden" />
+                  <div className="event-page__divider--hidden" />
                   <EventCommunity community={eventPageData.community} />
                   <div className="event-page__divider--reverse-hidden" />
                   <EventHosts hosts={eventPageData.hosts} />
@@ -278,13 +276,13 @@ export function EventPageClient({ variant }: EventPageClientProps) {
 
     switch (intent) {
       case AUTH_INTENTS.eventAttend:
-        void handleAttendAction();
+        handleAttendAction();
         break;
       case AUTH_INTENTS.eventViewAttendees:
-        void handleOpenAttendees();
+        handleOpenAttendees();
         break;
       case AUTH_INTENTS.eventMoreReviews:
-        void handleOpenReviews();
+        handleOpenReviews();
         break;
     }
   }

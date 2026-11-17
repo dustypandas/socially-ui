@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toHashHref } from '@src/common-libs/helpers';
 import { resetPassword } from '@src/data';
-import './auth-reset-password-initial.css';
+import '@src/components/AuthForms/auth-forms.css';
 
 type AuthResetPasswordInitialProps = {
   loginHref: string;

@@ -163,9 +163,11 @@ export function CommunityOverlayJoinQuestions({
           className="community-overlay-join__form"
           onSubmit={handleSubmit}
         >
-          <p className="community-overlay-join__subtitle">
-            {`Join ${communityName} to ${getJoinCommunityContextSubtitle(intent)}.`}
-          </p>
+          {intent !== AUTH_INTENTS.communityJoin && (
+            <p className="community-overlay-join__subtitle">
+              {`Join ${communityName} to ${getJoinCommunityContextSubtitle(intent)}?`}
+            </p>
+          )}
           {questions.map(question => (
             <div key={question.questionId} className="community-overlay-join__field">
               <label

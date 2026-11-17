@@ -12,7 +12,7 @@ export function EventHosts({ hosts }: EventHostsProps) {
       <h3 className="event-hosts__title">Hosted by</h3>
       <div className="event-hosts__list">
         {hosts.map(host => (
-          <a key={host.id} href={MEMBER_PAGE_HREF} className="event-hosts__row">
+          <a key={host.id} href={MEMBER_PAGE_HREF} className="event-hosts__row" target="_blank">
             <img
               className="event-hosts__img"
               src={host.imageUrl}

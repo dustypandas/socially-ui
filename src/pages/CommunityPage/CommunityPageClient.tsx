@@ -184,7 +184,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               onScrollToTop={scrollToTop}
               shouldUseExactValue={shouldUseExactValue}
               requireMemberAccess={action => {
-                void requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
+                requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
                   .then(result => canRenderMemberGatedPanel(result) && action());
               }}
               canShowMore
@@ -199,7 +199,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               onRequestsViewed={resolveMemberRequests}
               onScrollToTop={scrollToTop}
               requireMemberAccess={action => {
-                void requireMemberAccess(AUTH_INTENTS.communityViewMembers)
+                requireMemberAccess(AUTH_INTENTS.communityViewMembers)
                   .then(result => canRenderMemberGatedPanel(result) && action());
               }}
               canShowMore
@@ -211,7 +211,7 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
               onScrollToTop={scrollToTop}
               shouldUseExactValue={shouldUseExactValue}
               requireMemberAccess={action => {
-                void requireMemberAccess(AUTH_INTENTS.communityMoreReviews)
+                requireMemberAccess(AUTH_INTENTS.communityMoreReviews)
                   .then(result => canRenderMemberGatedPanel(result) && action());
               }}
               canShowMore
@@ -249,39 +249,41 @@ export function CommunityPageClient({ variant }: CommunityPageClientProps) {
 
     switch (intent) {
       case AUTH_INTENTS.communityJoin:
-        void handleJoinAction();
+        handleJoinAction();
         break;
       case AUTH_INTENTS.communityViewEvents:
-        void handleNavigateAction('events');
+        handleNavigateAction('events');
         break;
       case AUTH_INTENTS.communityViewMembers:
-        void handleNavigateAction('members');
+        handleNavigateAction('members');
         break;
       case AUTH_INTENTS.communityMoreEvents:
-        void handleNavigateAction('events', true);
+        handleNavigateAction('events', true);
         break;
       case AUTH_INTENTS.communityMoreReviews:
-        void handleNavigateAction('reviews', true);
+        handleNavigateAction('reviews', true);
         break;
     }
   }
 
   function handleNavigateAction(panelId: CommunityPanelId, shouldRequireMemberAccess?: boolean) {
-    if (panelId === 'events') {
-      if (shouldRequireMemberAccess) {
-        return requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
-          .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('events'));
-      }
-      return requireLoggedIn(AUTH_INTENTS.communityViewEvents)
-        .then(hasAccess => !!hasAccess && navigateToPanel('events'));
-    }
-    if (panelId === 'members') {
-      return requireMemberAccess(AUTH_INTENTS.communityViewMembers)
-        .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('members'));
-    }
-    if (panelId === 'reviews' && shouldRequireMemberAccess) {
-      return requireMemberAccess(AUTH_INTENTS.communityMoreReviews)
-        .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('reviews'));
+    switch (panelId) {
+      case 'events':
+        if (shouldRequireMemberAccess) {
+          return requireMemberAccess(AUTH_INTENTS.communityMoreEvents)
+            .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('events'));
+        }
+        return requireLoggedIn(AUTH_INTENTS.communityViewEvents)
+          .then(hasAccess => !!hasAccess && navigateToPanel('events'));
+      case 'members':
+        return requireMemberAccess(AUTH_INTENTS.communityViewMembers)
+          .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('members'));
+      case 'reviews':
+        if (shouldRequireMemberAccess) {
+          return requireMemberAccess(AUTH_INTENTS.communityMoreReviews)
+            .then(result => canRenderMemberGatedPanel(result) && navigateToPanel('reviews'));
+        }
+        break;
     }
 
     return navigateToPanel(panelId);

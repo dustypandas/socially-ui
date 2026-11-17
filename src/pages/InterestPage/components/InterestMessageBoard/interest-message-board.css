@@ -6,3 +6,11 @@
   margin: 1rem 0;
   line-height: 1.4;
 }
+
+.interest-message-board__coming-soon {
+  margin: 3rem 0 1rem;
+  color: var(--global-text-light);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  text-align: center;
+}

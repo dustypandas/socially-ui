@@ -49,6 +49,7 @@ export type InterestPageData = {
   interestLabel: string;
   memberFollowers: MemberFollower[];
   memberFollowersCount: number;
+  isFollowing: boolean;
   relatedEvents: EventBasic[];
   relatedCommunities: CommunityBasic[];
 };

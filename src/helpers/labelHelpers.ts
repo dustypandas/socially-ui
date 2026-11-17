@@ -6,18 +6,18 @@ export function getAttendeesLabel(attendees: EventAttendeesSummary): string {
   if (count <= avatars.length) {
     const names = avatars.slice(0, count).map(avatar => avatar.label);
 
-    if (names.length === 1) {
-      return `${names[0]} is going`;
+    switch (names.length) {
+      case 1:
+        return `${names[0]} is going`;
+      case 2:
+        return `${names[0]} and ${names[1]} are going`;
+      case 3:
+        return `${names[0]}, ${names[1]} and ${names[2]} are going`;
+      default: {
+        const others = count - 2;
+        return `${names[0]}, ${names[1]} and ${others} others are going`;
+      }
     }
-    if (names.length === 2) {
-      return `${names[0]} and ${names[1]} are going`;
-    }
-    if (names.length === 3) {
-      return `${names[0]}, ${names[1]} and ${names[2]} are going`;
-    }
-
-    const others = count - 2;
-    return `${names[0]}, ${names[1]} and ${others} others are going`;
   }
 
   const hiddenCount = count - avatars.length;

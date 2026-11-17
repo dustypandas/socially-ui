@@ -83,8 +83,12 @@ export function getAuthContextSubtitle({
     case AUTH_INTENTS.eventViewAttendees:
     case AUTH_INTENTS.eventMoreReviews:
       return name ? `${action} to explore ${name}` : `${action} to explore this event`;
+    case AUTH_INTENTS.interestSuggestActivity:
+      return `${action} to suggest an activity`;
+    case AUTH_INTENTS.interestCreateCommunity:
+      return `${action} to create a community`;
     default:
-      return '';
+      return getSafeRedirectPath(fromPath) ? `${action} to continue` : '';
   }
 }
 

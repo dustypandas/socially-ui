@@ -1,4 +1,4 @@
-import IconTime from '@src/assets/icon-time-outline.svg?react';
+import IconClock from '@src/assets/icon-clock-outline.svg?react';
 import IconMapMarker from '@src/assets/icon-map-marker-outline.svg?react';
 import IconStar from '@src/assets/icon-star.svg?react';
 import type { EventAttendeeStatus, EventBasic, MemberAvatar } from '@src/common-libs/types';
@@ -28,7 +28,7 @@ export function EventCardHorizontal({ event }: EventCardHorizontalProps) {
           )}
         </div>
         <div className="event-card-horizontal__row">
-          <IconTime className="event-card-horizontal__icon" />
+          <IconClock className="event-card-horizontal__icon" />
           <span className="event-card-horizontal__text">
             {timeLabel}
           </span>

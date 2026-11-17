@@ -76,6 +76,16 @@
   /* margin: 0; */
 }
 
+.event-page__divider--hidden,
+.event-page__divider--reverse-hidden {
+  @apply page-divider--hidden;
+}
+
+.event-page__divider--reverse-hidden {
+  display: block;
+  margin-bottom: 0;
+}
+
 @media (max-width: theme(--breakpoint-md)) {
   /* Let the event image glow paint over the static desktop header */
   .page-layout:has(.event-page) .layout-header {
@@ -115,6 +125,14 @@
   .event-page__attend-card {
     display: none;
   }
+
+  .event-page__divider--hidden {
+    display: block;
+  }
+
+  .event-page__divider--reverse-hidden {
+    display: none;
+  }
 }
 
 @media (max-width: theme(--breakpoint-sm)) {
@@ -128,10 +146,6 @@
     width: 100%;
     max-width: 180px;
     margin: 0 auto;
-  }
-
-  .event-intro__title {
-    text-align: center;
   }
 }
 

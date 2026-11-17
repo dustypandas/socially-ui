@@ -22,9 +22,7 @@
   padding-bottom: 1rem;
 }
 
-.interest-page__events-empty,
-.interest-communities__empty,
-.interest-message-board__coming-soon {
+.interest-page__events-empty {
   margin: 3rem 0 1rem;
   color: var(--global-text-light);
   font-size: var(--font-size-md);
@@ -32,16 +30,14 @@
   text-align: center;
 }
 
-.interest-page__suggest,
-.interest-communities__create {
+.interest-page__suggest {
   display: flex;
   justify-content: center;
   padding-top: 1rem;
   padding-bottom: 1rem;
 }
 
-.interest-page__suggest-btn,
-.interest-communities__create-btn {
+.interest-page__suggest-btn {
   padding: 0.5rem 1rem;
   @apply btn-half-white-grey;
 }
@@ -55,14 +51,8 @@
   margin-top: 0.75rem;
 }
 
-.interest-page__divider--hidden,
-.event-page__divider--hidden,
-.event-page__divider--reverse-hidden {
+.interest-page__divider--hidden {
   @apply page-divider--hidden;
-}
-.event-page__divider--reverse-hidden {
-  display: block;
-  margin-bottom: 0;
 }
 
 .interest-page .columns-layout__aside {
@@ -90,11 +80,7 @@
     position: static;
   }
 
-  .interest-page__divider--hidden,
-  .event-page__divider--hidden {
+  .interest-page__divider--hidden {
     display: block;
-  }
-  .event-page__divider--reverse-hidden {
-    display: none;
   }
 }

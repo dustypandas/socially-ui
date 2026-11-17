@@ -60,6 +60,11 @@
   color: white;
 }
 
+.editor-datetime-overlay__day:disabled {
+  color: var(--global-text-muted);
+  cursor: default;
+}
+
 .editor-datetime-overlay__time {
   display: flex;
   align-items: center;
@@ -89,4 +94,9 @@
 .editor-datetime-overlay__set {
   @apply btn-purple-white;
   /* align-self: flex-start; */
+}
+
+.editor-datetime-overlay__set:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

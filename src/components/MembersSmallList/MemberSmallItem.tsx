@@ -15,7 +15,7 @@ export function MemberSmallItem({ label, imageUrl, href }: MemberSmallItemProps)
 
   if (href) {
     return (
-      <a href={href} className="member-small-item member-small-item--link">
+      <a href={href} className="member-small-item member-small-item--link" target="_blank">
         {content}
       </a>
     );

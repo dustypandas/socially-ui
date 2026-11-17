@@ -78,6 +78,7 @@ export function Overlay({
         type="button"
         className="overlay__backdrop"
         onClick={onClose}
+        disabled={isCloseDisabled}
       />
       <div className="overlay__card">
         <div className="overlay__header">

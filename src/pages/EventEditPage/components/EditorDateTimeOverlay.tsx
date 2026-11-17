@@ -38,14 +38,17 @@ export function EventDateTimeOverlay({
     }
   }
 
-  const timeOptions = TIME_OPTIONS.includes(draft.time)
-    ? TIME_OPTIONS
-    : [...TIME_OPTIONS, draft.time].sort();
   const monthLabel = draft.visibleMonth.toLocaleDateString('en-US', {
     month: 'long',
     year: 'numeric',
   });
   const days = getMonthDays(draft.visibleMonth);
+  const availableTimes = timeOptionsFor(draft.selectedDay);
+  const selectedTime = availableTimes.includes(draft.time)
+    ? draft.time
+    : availableTimes[0] ?? draft.time;
+  const selectionIsPast = availableTimes.length === 0
+    || isPastDateTime(draft.selectedDay, selectedTime);
 
   const shiftMonth = (delta: number) => {
     setDraft(current => ({
@@ -58,8 +61,9 @@ export function EventDateTimeOverlay({
     }));
   };
 
-  const handleSet = () => {
-    const [hours, minutes] = draft.time.split(':').map(Number);
+  function handleSet() {
+    if (selectionIsPast) return;
+    const [hours, minutes] = selectedTime.split(':').map(Number);
     const next = new Date(
       draft.selectedDay.getFullYear(),
       draft.selectedDay.getMonth(),
@@ -67,8 +71,9 @@ export function EventDateTimeOverlay({
       hours,
       minutes,
     );
+    if (next.getTime() < Date.now()) return;
     onSet(formatLocalDateTime(next));
-  };
+  }
 
   return (
     <Overlay isOpen={isOpen} onClose={onClose} title="Date & Time">
@@ -105,6 +110,7 @@ export function EventDateTimeOverlay({
                   'editor-datetime-overlay__day',
                   isSameDay(day, draft.selectedDay) && 'editor-datetime-overlay__day--selected',
                 ].filter(Boolean).join(' ')}
+                disabled={isBeforeToday(day)}
                 onClick={() => setDraft(current => ({ ...current, selectedDay: day }))}
               >
                 {day.getDate()}
@@ -118,13 +124,13 @@ export function EventDateTimeOverlay({
           <span className="editor-datetime-overlay__time-label">Time:</span>
           <select
             className="editor-datetime-overlay__select"
-            value={draft.time}
+            value={selectedTime}
             onChange={event => setDraft(current => ({
               ...current,
               time: event.target.value,
             }))}
           >
-            {timeOptions.map(time => (
+            {availableTimes.map(time => (
               <option key={time} value={time}>{time}</option>
             ))}
           </select>
@@ -132,6 +138,7 @@ export function EventDateTimeOverlay({
         <button
           type="button"
           className="editor-datetime-overlay__set"
+          disabled={selectionIsPast}
           onClick={handleSet}
         >
           Set Date & Time
@@ -223,6 +230,24 @@ function getMonthDays(month: Date): Array<Date | null> {
   }
 
   return days;
+}
+
+function timeOptionsFor(day: Date): string[] {
+  if (!isSameDay(day, new Date())) return TIME_OPTIONS;
+  const now = new Date();
+  return TIME_OPTIONS.filter(time => !isPastDateTime(day, time, now));
+}
+
+function isBeforeToday(day: Date, now = new Date()): boolean {
+  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startDay = new Date(day.getFullYear(), day.getMonth(), day.getDate());
+  return startDay.getTime() < startToday.getTime();
+}
+
+function isPastDateTime(day: Date, time: string, now = new Date()): boolean {
+  const [hours, minutes] = time.split(':').map(Number);
+  const next = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours, minutes);
+  return next.getTime() < now.getTime();
 }
 
 function isSameDay(a: Date, b: Date): boolean {

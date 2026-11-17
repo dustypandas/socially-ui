@@ -351,18 +351,15 @@ function getEventCardActionComponents({
   }
 
   function getEngagementLabel(status: EventViewerStatus | null): string {
-    if (status === 'late') {
-      return "I'll Be Late";
+    switch (status) {
+      case 'late':
+        return "I'll Be Late";
+      case 'waitlisted':
+        return 'Waitlisted';
+      case 'notAttending':
+        return 'Not Attending';
+      default:
+        return "I'm Attending";
     }
-  
-    if (status === 'waitlisted') {
-      return 'Waitlisted';
-    }
-  
-    if (status === 'notAttending') {
-      return 'Not Attending';
-    }
-  
-    return "I'm Attending";
   }
 }

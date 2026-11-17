@@ -62,6 +62,9 @@ export const AUTH_INTENTS = {
   eventAttend: 'event-attend',
   eventViewAttendees: 'event-view-attendees',
   eventMoreReviews: 'event-more-reviews',
+  interestFollow: 'interest-follow',
+  interestSuggestActivity: 'interest-suggest-activity',
+  interestCreateCommunity: 'interest-create-community',
 } as const;
 
 export type AuthIntent = (typeof AUTH_INTENTS)[keyof typeof AUTH_INTENTS];

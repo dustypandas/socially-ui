@@ -3,7 +3,6 @@
 @import '../../pages/EventPage/event-page.css';
 @import '../../pages/EventPage/components/EventIntro/event-intro.css';
 @import '../../pages/EventPage/components/EventCommunity/event-community.css';
-@import '../../pages/InterestPage/interest-page.css';
 
 .event-editor__form {
   width: 100%;

@@ -25,7 +25,7 @@ export function CommunityOrganisers({ organisers }: CommunityOrganisersProps) {
           <div className="community-organisers__label">
             {nameAndOthersLabel(organisers)}
           </div>
-          <a href={MEMBER_PAGE_HREF} className="community-organisers__contact">
+          <a href={MEMBER_PAGE_HREF} className="community-organisers__contact" target="_blank">
             <IconContact className="community-organisers__contact-icon" />
             <span>contact</span>
           </a>

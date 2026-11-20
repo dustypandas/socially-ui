@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { content as attendConfirmationContent, subject as attendConfirmationSubject } from './AttendConfirmation';
 import { content as resetPasswordContent, subject as resetPasswordSubject } from './ResetPasswordCode';
 import { content as signupVerifyContent, subject as signupVerifySubject } from './SignupVerifyCode';
 import './email-preview.css';
@@ -42,6 +43,21 @@ const templates = [
     subject: resetPasswordSubject,
     content: resetPasswordContent,
     sampleProps: { code: '482913' },
+  }),
+  registerEmailPreview({
+    id: 'attend-event-confirmation',
+    label: 'Event attendance confirmation',
+    subject: attendConfirmationSubject,
+    content: attendConfirmationContent,
+    sampleProps: {
+      eventTitle: 'Lightning Talks @ Maria Pandora',
+      imageUrl: './assets/dummy-data/event-lightning.avif',
+      dateLabel: 'Sunday, September 6, 2026',
+      timeLabel: '1:30pm',
+      venueName: 'Espacio Polylogue',
+      venueAddress: 'Calle de la Escalinata 8, 28013 Madrid',
+      eventUrl: 'https://socially.app/events/lightning-talks',
+    },
   }),
 ];
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ColumnsLayout, PageTitle, PageLayout } from '@src/components';
+import { useSession } from '@src/providers/SessionProvider';
 import {
   FollowedInterests,
   InterestModeSelect,
@@ -14,6 +15,7 @@ import './interests-page.css';
 export function InterestsPageClient() {
   const [searchQuery, setSearchQuery] = useState('');
   const [interestMode, setInterestMode] = useState<InterestsPageMode>('explore');
+  const { isLoggedIn } = useSession();
   const {
     filteredInterests,
     followedInterests,
@@ -28,6 +30,7 @@ export function InterestsPageClient() {
   const trimmedQuery = searchQuery.trim();
   const hasExactMatch = hasExactInterestMatch(filteredInterests, trimmedQuery);
   const shouldShowAddButton = trimmedQuery.length >= 3 && !hasExactMatch;
+  const isFollowMode = isLoggedIn && interestMode === 'follow';
 
   const onAddInterest = async () => {
     const added = await handleAddInterest(trimmedQuery);
@@ -48,7 +51,7 @@ export function InterestsPageClient() {
               <InterestsSearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
-                shouldShowAddButton={interestMode === 'follow' && shouldShowAddButton}
+                shouldShowAddButton={isFollowMode && shouldShowAddButton}
                 isAddButtonDisabled={!canFollowMore}
                 onAdd={onAddInterest}
               />
@@ -56,14 +59,16 @@ export function InterestsPageClient() {
                 interests={filteredInterests}
                 followedInterests={followedInterests}
                 canFollowMore={canFollowMore}
-                isFollowMode={interestMode === 'follow'}
+                isFollowMode={isFollowMode}
                 onFollow={handleFollowInterest}
                 onUnfollow={handleUnfollowInterest}
               />
             </ColumnsLayout.Main>
             <ColumnsLayout.Aside sticky={50}>
               <div className="interests-page__divider--hidden" />
-              <InterestModeSelect value={interestMode} onChange={setInterestMode} />
+              {isLoggedIn && (
+                <InterestModeSelect value={interestMode} onChange={setInterestMode} />
+              )}
               <FollowedInterests
                 followedInterests={followedInterests}
                 maxFollowed={maxFollowed}

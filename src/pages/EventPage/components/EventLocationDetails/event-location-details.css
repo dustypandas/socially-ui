@@ -1,50 +1,81 @@
 @import 'tailwindcss';
 @import '../../../../globals.css';
 
-.event-location-details__title {
-  @apply heading-h3;
-  margin: 0.75rem 0;
+.event-location-details__body {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.event-location-details__column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .event-location-details__info {
-  margin: 0 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0.75rem;
 }
 
 .event-location-details__label {
   @apply courier-inline;
   color: var(--global-text-muted);
+  padding-top: 0;
 }
 
-.event-location-details__area {
-  padding-left: 0.75rem;
+.event-location-details__area,
+.event-location-details__venue-name {
   color: var(--global-text);
 }
 
-.event-location-details__address,
-.event-location-details__disclaimer {
-  margin-top: 0.75rem;
-  font-size: var(--font-size-sm);
+.event-location-details__venue-name {
+  font-size: var(--font-size-md);
 }
 
-.event-location-details__disclaimer {
+.event-location-details__label + .event-location-details__area {
+  padding-left: 0.75rem;
+}
+
+.event-location-details__address {
+  font-size: var(--font-size-sm);
   color: var(--global-text-muted);
 }
 
+.event-location-details__disclaimer {
+  margin-top: 0.75rem;
+  font-size: var(--font-size-sm);
+  color: var(--global-text-muted);
+}
+
+.event-location-details__directions {
+  margin-top: 1rem;
+  width: fit-content;
+  color: var(--global-link-blue);
+  @apply clickable-text;
+}
+
 .event-location-details__map {
-  margin: 0 0.75rem;
+  width: min(100%, 26rem);
+  display: flex;
+  margin-top: 1.5rem;
 }
 
 .event-location-details__map .map-container {
-  width: 11rem;
+  width: 100%;
   margin: 0;
   border-width: 6px;
-  aspect-ratio: 1;
 }
 
-@media (max-width: theme(--breakpoint-sm)) {
-  .event-location-details__map .map-container {
-    width: 100%;
-    max-width: 11rem;
-    margin: 0 auto;
+@media (max-width: theme(--breakpoint-lg)) {
+  .event-location-details__body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .event-location-details__map {
+    margin-top: 0;
   }
 }

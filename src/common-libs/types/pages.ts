@@ -67,6 +67,7 @@ export type EventPageData =
   isHost: boolean;
   hasBeenReviewed: boolean;
   hasJoinQuestions?: boolean;
+  areaLocation?: MapLocation;
 };
 
 export type CommunitiesPageData = {

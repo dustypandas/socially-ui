@@ -159,6 +159,11 @@ export async function getEventPageData(): Promise<EventPageData> {
     isHost: false,
     hasBeenReviewed: tempEventReviewedMap[targetEvent.id] === true,
     hasJoinQuestions: joinConditions.questions.length > 0,
+    areaLocation: {
+      label: 'Opera',
+      lat: 40.41816,
+      lng: -3.70929,
+    },
   };
 }
 

@@ -130,6 +130,15 @@ export function EventPageClient({ variant }: EventPageClientProps) {
     eventViewerStatus === 'attending'
     || eventViewerStatus === 'late'
     || eventPageData.isHost === true;
+  const area = eventPageData.venue.nearestMetro;
+  const venue = canViewExactAddress ? eventPageData.venue : null;
+  const location = venue
+    ? {
+      lat: venue.lat,
+      lng: venue.lng,
+      label: venue.name,
+    }
+    : eventPageData.areaLocation;
 
   const isPastEvent = variant === 'past';
 
@@ -146,8 +155,8 @@ export function EventPageClient({ variant }: EventPageClientProps) {
                 <EventIntro
                   title={eventPageData.title}
                   startTime={eventPageData.startTime}
-                  location={eventPageData.mapLocation}
-                  address={canViewExactAddress ? eventPageData.venue.address : undefined}
+                  area={area}
+                  venue={venue}
                 />
               </div>
               <EventAttendCard
@@ -175,9 +184,8 @@ export function EventPageClient({ variant }: EventPageClientProps) {
               <EventTags interests={eventPageData.interests} />
               <div className="event-page__divider" />
               <EventLocationDetails
-                location={eventPageData.venue}
-                label={eventPageData.venue.label}
-                address={canViewExactAddress ? eventPageData.venue.address : undefined}
+                location={location}
+                venue={venue}
               />
               <div className="event-page__divider" />
               <EventReviews

@@ -60,13 +60,13 @@ export async function getOneEvent(): Promise<EventComplete> {
     hosts: [ORGANISERS.achi, ORGANISERS.peter],
     communityId: 'polylogue-madrid',
     venue: {
-      id: 'polylogue',
-      name: 'Espacio Polylogue',
-      label: 'Palacio',
-      lat: 40.4254,
-      lng: -3.7038,
-      address: 'Calle de la Escalinata 8, 28013 Madrid',
-      nearestMetro: 'Ópera',
+      id: 'palacio',
+      name: 'Madrid Palacio',
+      label: 'Madrid Palacio, Opera',
+      lat: 40.4155,
+      lng: -3.7141,
+      address: 'Palacio',
+      nearestMetro: 'Opera',
     },
     description: `<p>
         5 Speakers, 5 minute presentations, 5 diverse topics! 🙌⚡️

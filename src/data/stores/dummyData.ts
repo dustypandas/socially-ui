@@ -610,7 +610,7 @@ export const events: EventBasic[] = [
     imageUrl: './assets/dummy-data/event-lightning.avif',
     slug: 'lightning-talks',
     startTime: getTimestampFromNow(2, 13, 30),
-    mapLocation: { label: 'Madrid Palacio', lat: 40.4155, lng: -3.7141 },
+    mapLocation: { label: 'Madrid Palacio, Opera', lat: 40.4155, lng: -3.7141 },
     attendeesSummary: getDynamicAttendees(47),
     ratingValue: 4.7,
     ratingsCount: 95,

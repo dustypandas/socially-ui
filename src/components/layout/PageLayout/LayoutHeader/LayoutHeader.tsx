@@ -96,14 +96,8 @@ export function LayoutHeader({
                 Join us
               </a>
             )}
-            {isLoggedIn && (
-              <button
-                type="button"
-                className="layout-header__nav-link layout-header__nav-link--mobile-only layout-header__nav-link--button"
-                onClick={handleLogout}
-              >
-                Log out
-              </button>
+            {isLoggedIn && accountActionsHtml(
+              'layout-header__nav-link layout-header__nav-link--mobile-only',
             )}
           </nav>
           {isLoggedIn && sessionUser && (
@@ -124,20 +118,7 @@ export function LayoutHeader({
               </button>
               {isAccountMenuOpen && (
                 <div className="layout-header__account-menu">
-                  <a
-                    href={profileHref}
-                    className="layout-header__account-item"
-                    onClick={closeAccountMenu}
-                  >
-                    My profile
-                  </a>
-                  <button
-                    type="button"
-                    className="layout-header__account-item"
-                    onClick={handleLogout}
-                  >
-                    Log out
-                  </button>
+                  {accountActionsHtml('layout-header__account-item')}
                 </div>
               )}
             </div>
@@ -146,6 +127,35 @@ export function LayoutHeader({
       </div>
     </header>
   );
+
+  function accountActionsHtml(className: string) {
+    const accountLinks = [
+      { label: 'My profile', href: profileHref },
+      { label: 'Account settings', href: '#/account-settings-ui' },
+    ];
+
+    return (
+      <>
+        {accountLinks.map(link => (
+          <a
+            key={link.label}
+            href={link.href}
+            className={className}
+            onClick={closeAllMenus}
+          >
+            {link.label}
+          </a>
+        ))}
+        <button
+          type="button"
+          className={className}
+          onClick={handleLogout}
+        >
+          Log out
+        </button>
+      </>
+    );
+  }
 
   function accountAvatar() {
     if (!sessionUser) return null;
@@ -183,6 +193,11 @@ export function LayoutHeader({
     setIsMobileMenuOpen(false);
   }
 
+  function closeAllMenus() {
+    closeAccountMenu();
+    closeMobileMenu();
+  }
+
   function handleLogoClick(event: React.MouseEvent<HTMLAnchorElement>) {
     if (isHomePage) {
       event.preventDefault();
@@ -191,8 +206,7 @@ export function LayoutHeader({
   }
 
   async function handleLogout() {
-    closeAccountMenu();
-    closeMobileMenu();
+    closeAllMenus();
     await logout();
     navigate('/landing-ui');
   }

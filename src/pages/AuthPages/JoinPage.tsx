@@ -7,9 +7,9 @@ import {
 } from '@src/common-libs/helpers';
 import { AuthJoinAllSteps, PageLayout, type JoinStep } from '@src/components';
 import { useSession } from '@src/providers/SessionProvider';
+import { AuthPage } from './AuthPage';
 import { getAuthSuccessRedirect } from './helpers/getAuthSuccessRedirect';
 import { clearPendingJoin, takePendingJoinEmail } from './helpers/pendingJoin';
-import './auth-page.css';
 
 type JoinPageProps = {
   initialStep?: JoinStep;
@@ -37,7 +37,7 @@ export function JoinPage({ initialStep }: JoinPageProps = {}) {
 
   return (
     <PageLayout hasStaticHeader>
-      <section className="auth-page">
+      <AuthPage>
         <div className="width-container">
           <AuthJoinAllSteps
             loginHref={loginHref}
@@ -47,7 +47,7 @@ export function JoinPage({ initialStep }: JoinPageProps = {}) {
             onComplete={handleComplete}
           />
         </div>
-      </section>
+      </AuthPage>
     </PageLayout>
   );
 

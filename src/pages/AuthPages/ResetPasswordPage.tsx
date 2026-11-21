@@ -1,11 +1,11 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getPathWithQuery, getSafeRedirectPath } from '@src/common-libs/helpers';
 import { PageLayout } from '@src/components';
+import { AuthPage } from './AuthPage';
 import {
   AuthResetPasswordAllSteps,
   type ResetPasswordStep,
 } from './components/AuthResetPasswordAllSteps';
-import './auth-page.css';
 
 type ResetPasswordPageProps = {
   initialStep?: ResetPasswordStep;
@@ -23,7 +23,7 @@ export function ResetPasswordPage({ initialStep }: ResetPasswordPageProps = {}) 
 
   return (
     <PageLayout hasStaticHeader>
-      <section className="auth-page">
+      <AuthPage>
         <div className="width-container">
           <div className="auth-page__heading">
             <h1 className="auth-page__title">Reset my password</h1>
@@ -36,7 +36,7 @@ export function ResetPasswordPage({ initialStep }: ResetPasswordPageProps = {}) 
             }}
           />
         </div>
-      </section>
+      </AuthPage>
     </PageLayout>
   );
 }

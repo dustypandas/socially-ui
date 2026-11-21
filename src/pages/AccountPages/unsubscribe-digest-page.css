@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '../../globals.css';
+
+.unsubscribe-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--global-header-height) - 6rem);
+  padding: 2rem 0 4rem;
+}
+
+.unsubscribe-page .width-container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 18rem;
+  max-width: 26rem;
+  gap: 1.5rem;
+}
+
+.unsubscribe-page__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.unsubscribe-page__title {
+  @apply heading-h2;
+  margin: 0;
+  text-align: center;
+}
+
+.unsubscribe-page__status {
+  text-align: center;
+  color: var(--global-text-light);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.unsubscribe-page__form,
+.unsubscribe-page__reenable {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.unsubscribe-page__submit {
+  @apply btn-purple-white;
+}
+
+.unsubscribe-page__login {
+  @apply courier-inline;
+  text-align: center;
+  color: var(--global-purple);
+  text-decoration: none;
+}

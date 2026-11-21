@@ -26,7 +26,8 @@ export function PageLayout({
 }: PageLayoutProps) {
   const { pathname } = useLocation();
   const { isLoggedIn } = useSession();
-  const isAuthPage = AUTH_PATHS.has(pathname);
+  const isAuthPage = AUTH_PATHS.has(pathname)
+    || pathname.startsWith('/unsubscribe-digest-ui');
   const headerVariant: LayoutHeaderVariant = isAuthPage
     ? 'auth'
     : isLoggedIn ? 'loggedIn' : 'loggedOut';

@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+@import '../../globals.css';
+
+.account-settings {
+  position: relative;
+  z-index: theme(--z-index-page-content);
+  padding-bottom: 2rem;
+}
+
+.account-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.account-settings__label {
+  color: var(--global-text);
+  font-size: var(--font-size-md);
+}
+
+.account-settings__local {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem 0;
+}
+
+.account-settings__dummy-send {
+  @apply btn-white-purple;
+}
+
+.account-settings__dummy-status {
+  color: var(--global-text-light);
+  font-size: var(--font-size-sm);
+}
+
+.account-settings .error-message {
+  padding: 1rem;
+}

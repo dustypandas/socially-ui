@@ -15,6 +15,8 @@ import {
   IndexPage,
   InterestsPageClient,
   InterestPageClient,
+  AccountSettingsPage,
+  UnsubscribeDigestPage,
   LoginPage,
   MemberPageClient,
   ResetPasswordPage,
@@ -70,7 +72,10 @@ createRoot(document.getElementById('root')!).render(
           <Route path='/join-ui' element={<JoinPage />} />
           <Route path='/join-verify-ui' element={<JoinPage initialStep="verify" />} />
           <Route path='/join-final-ui' element={<JoinFinalPage />} />
-          {/* part 0.3 - create content */}
+          {/* part 0.4 - weekly digest */}
+          <Route path='/account-settings-ui' element={<AccountSettingsPage />} />
+          <Route path='/unsubscribe-digest-ui' element={<UnsubscribeDigestPage />} />
+          {/* part 0.5 - create content */}
           <Route path='/create-event-ui' element={<EventEditPageClient />} />
           <Route path='/edit-event-ui' element={<EventEditPageClient variant="edit" />} />
           <Route path='/create-community-ui' element={<CommunityEditPageClient />} />

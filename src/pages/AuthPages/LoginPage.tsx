@@ -6,8 +6,8 @@ import {
 } from '@src/common-libs/helpers';
 import { AuthLogin, PageLayout } from '@src/components';
 import { useSession } from '@src/providers/SessionProvider';
+import { AuthPage } from './AuthPage';
 import { getAuthSuccessRedirect } from './helpers/getAuthSuccessRedirect';
-import './auth-page.css';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -32,7 +32,7 @@ export function LoginPage() {
 
   return (
     <PageLayout hasStaticHeader>
-      <section className="auth-page">
+      <AuthPage>
         <div className="width-container">
           <div className="auth-page__heading">
             <h1 className="auth-page__title">Welcome back</h1>
@@ -46,7 +46,7 @@ export function LoginPage() {
             onComplete={handleComplete}
           />
         </div>
-      </section>
+      </AuthPage>
     </PageLayout>
   );
 

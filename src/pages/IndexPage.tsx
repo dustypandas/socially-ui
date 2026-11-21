@@ -58,9 +58,9 @@ export function IndexPage() {
       </span>
     </div>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <a href='#/create-community-ui'>Create community</a>
       <span>
-        &emsp;<a href='#/edit-community-ui'>Edit community</a>
+        <a href='#/create-community-ui'>Create community</a>
+        &emsp;&emsp;&emsp;<a href='#/edit-community-ui'>(edit existing)</a>
       </span>
     </div>
 
@@ -77,6 +77,14 @@ export function IndexPage() {
       <span>
         &emsp;<a href='#/join-verify-ui'>Join verify</a>
         &emsp;&emsp;&emsp;<a href='#/join-final-ui'>Join final step</a>
+      </span>
+    </div>
+
+    <br/>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <a href='#/account-settings-ui'>Account settings ui</a>
+      <span>
+        &emsp;<a href='#/account-unsubscribe-digest-ui'>Unsubscribe digest ui</a>
       </span>
     </div>
 

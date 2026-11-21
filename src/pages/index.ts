@@ -1,4 +1,5 @@
 export * from './AuthPages';
+export * from './AccountPages';
 export * from './CommunitiesPage/CommunitiesPageClient';
 export * from './CommunityPage/CommunityPageClient';
 export * from './CommunityEditPage/CommunityEditPageClient';

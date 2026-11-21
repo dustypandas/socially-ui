@@ -4,7 +4,7 @@ export { AuthJoinInitial } from './AuthForms/AuthJoinInitial';
 export { AuthJoinFinal } from './AuthForms/AuthJoinFinal';
 export { AuthJoinVerify } from './AuthForms/AuthJoinVerify';
 export { ButtonsGroup } from './ButtonsGroup/ButtonsGroup';
-export { ToggleButton } from './ToggleButton/ToggleButton';
+export { ToggleSlider } from './ToggleSlider/ToggleSlider';
 export { ColumnsLayout, useColumnsLayout } from './layout/ColumnsLayout/ColumnsLayout';
 export { CommunityCard } from './CommunityCard/CommunityCard'
 export { CommunityLocations } from '../pages/CommunityPage/components/CommunityLocations/CommunityLocations';

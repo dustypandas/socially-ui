@@ -1,6 +1,6 @@
-import './toggle-button.css';
+import './toggle-slider.css';
 
-type ToggleButtonProps = {
+type ToggleSliderProps = {
   isOn: boolean;
   onToggle: (isOn: boolean) => void;
   onLabel?: string;
@@ -8,24 +8,25 @@ type ToggleButtonProps = {
   isDisabled?: boolean;
 };
 
-export function ToggleButton({
+export function ToggleSlider({
   isOn,
   onToggle,
   onLabel = 'On',
   offLabel = 'Off',
   isDisabled = false,
-}: ToggleButtonProps) {
+}: ToggleSliderProps) {
   return (
     <button
       type="button"
       className={[
-        'toggle-button',
-        isOn && 'toggle-button--on',
+        'toggle-slider',
+        isOn && 'toggle-slider--on',
       ].filter(Boolean).join(' ')}
       disabled={isDisabled}
       onClick={() => onToggle(!isOn)}
     >
-      {isOn ? onLabel : offLabel}
+      <span className="toggle-slider__label">{isOn ? onLabel : offLabel}</span>
+      <span className="toggle-slider__thumb" />
     </button>
   );
 }

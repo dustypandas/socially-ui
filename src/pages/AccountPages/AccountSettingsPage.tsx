@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getPathWithQuery } from '@src/common-libs/helpers';
-import { PageLayout, PageTitle, ToggleButton } from '@src/components';
+import { PageLayout, PageTitle, ToggleSlider } from '@src/components';
 import { getDigestPreference, setDigestPreference } from '@src/data';
 import { useSession } from '@src/providers/SessionProvider';
 import './account-settings.css';
@@ -32,7 +32,7 @@ export function AccountSettingsPage() {
           <PageTitle title="Account settings" />
           <div className="account-settings__row">
             <div className="account-settings__label">Weekly email</div>
-            <ToggleButton
+            <ToggleSlider
               isOn={isEnabled}
               isDisabled={isSaving}
               onToggle={handleToggle}
@@ -45,7 +45,7 @@ export function AccountSettingsPage() {
               disabled={isSendingDummy}
               onClick={handleDummySend}
             >
-              Send test weekly email
+              Send test digest email
             </button>
             {dummySendMessage && (
               <div className="account-settings__dummy-status">{dummySendMessage}</div>

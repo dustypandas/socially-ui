@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '../../globals.css';
+
+.toggle-slider {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  width: 4.25rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: none;
+  background: var(--light-shadow);
+  color: var(--global-text-light);
+  cursor: pointer;
+  @apply rounded-circle;
+}
+
+.toggle-slider--on {
+  justify-content: flex-start;
+  background: var(--global-btn-purple);
+  color: white;
+}
+
+.toggle-slider:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.toggle-slider__label {
+  @apply courier-inline;
+  padding-left: 0.1875rem; /* on label is narrower */
+  line-height: 1;
+}
+
+.toggle-slider__thumb {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  background: white;
+  transition: transform 0.2s ease;
+  @apply rounded-circle;
+  @apply btn-shadow;
+}
+
+.toggle-slider--on .toggle-slider__thumb {
+  transform: translateX(2.25rem);
+}

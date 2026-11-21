@@ -16,14 +16,7 @@
   align-items: stretch;
   min-width: 18rem;
   max-width: 26rem;
-  gap: 1.5rem;
-}
-
-.unsubscribe-page__heading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .unsubscribe-page__title {
@@ -32,27 +25,67 @@
   text-align: center;
 }
 
-.unsubscribe-page__status {
+.unsubscribe-page__message,
+.unsubscribe-page__message-2,
+.unsubscribe-page__message-completed {
   text-align: center;
   color: var(--global-text-light);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-lg);
   line-height: 1.5;
 }
 
-.unsubscribe-page__form,
-.unsubscribe-page__reenable {
+.unsubscribe-page__message-2 {
+  font-size: var(--font-size-sm);
+  margin: 0 1rem;
+}
+
+.unsubscribe-page__message-completed {
+  font-size: var(--font-size-md);
+  margin: 1rem;
+  animation: unsubscribeMessageSlideIn 0.6s ease-out forwards;
+}
+
+@keyframes unsubscribeMessageSlideIn {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.unsubscribe-page__feedback {
+  min-height: 2rem;
+  margin: 0 1rem;
+  line-height: 1.5;
+  text-align: left;
+  @apply text-input;
+  width: auto;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.unsubscribe-page__form {
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  gap: 0.75rem;
 }
 
 .unsubscribe-page__submit {
+  width: auto;
   @apply btn-purple-white;
+  margin: 0.25rem 1rem 0;
 }
 
 .unsubscribe-page__login {
-  @apply courier-inline;
   text-align: center;
   color: var(--global-purple);
   text-decoration: none;
+  cursor: pointer;
+  @apply courier-inline;
+  @apply wiggle-link;
 }

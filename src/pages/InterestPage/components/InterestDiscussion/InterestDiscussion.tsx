@@ -2,7 +2,6 @@
 // // import { currentUser } from '@src/data';
 // import { addPost, addReply } from '@src/store/slices/postsSlice.js';
 // import { DiscussionComposer } from './DiscussionComposer.js';
-// import { PostCard } from './PostCard.js';
 // import './interest-discussion.css';
 
 // type InterestDiscussionProps = {
@@ -46,15 +45,7 @@
 //       {posts.length === 0 ? (
 //         <div className="interest-discussion__empty">No discussions yet</div>
 //       ) : (
-//         <div className="interest-discussion__list">
-//           {posts.map(post => (
-//             <PostCard
-//               key={post.id}
-//               post={post}
-//               onReplySubmit={body => handleAddReply(post.id, body)}
-//             />
-//           ))}
-//         </div>
+//         <div className="interest-discussion__list" />
 //       )}
 //     </section>
 //   );

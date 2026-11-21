@@ -20,6 +20,24 @@
   gap: 0.75rem;
 }
 
+.community-overlay-join__loading {
+  position: relative;
+  min-height: 4.5rem;
+}
+
+.community-overlay-join__loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-top-color: var(--global-text-muted);
+  border-radius: 50%;
+  animation: community-overlay-join-submit-spin 0.8s linear infinite;
+}
+
 .community-overlay-join__field {
   display: flex;
   flex-direction: column;

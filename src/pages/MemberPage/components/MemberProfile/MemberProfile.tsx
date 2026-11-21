@@ -6,33 +6,44 @@ type MemberProfileProps = {
 };
 
 export function MemberProfile({ member }: MemberProfileProps) {
-  const inCurrCitySinceLabel = getInCurrCitySinceLabel(member.inCurrCitySince);
+  const inCurrCitySinceLabel = member.inCurrCitySince
+    ? getInCurrCitySinceLabel(member.inCurrCitySince)
+    : '';
   const prevCountry = member.prevCountries[0];
   const prevCountriesCount = member.prevCountries.length - 1;
+  const hasDetails = inCurrCitySinceLabel || member.homeArea || prevCountry;
 
   return (
     <section className="member-profile">
       <img className="member-profile__avatar" src={member.imageUrl} />
       <h1 className="member-profile__name">{member.label}</h1>
-      <div className="member-profile__details">
-        <div className="member-profile__detail-group">
-          <div className="member-profile__detail-label">In Madrid since:</div>
-          <div className="member-profile__detail-value">{inCurrCitySinceLabel}</div>
-        </div>
-        <div className="member-profile__detail-group">
-          <div className="member-profile__detail-label">Near:</div>
-          <div className="member-profile__detail-value">{member.homeArea}</div>
-        </div>
-        <div className="member-profile__detail-group">
-          <div className="member-profile__detail-label">Previously lived in:</div>
-          <div className="member-profile__detail-value">
-            <div className="member-profile__previous-homes">{prevCountry}</div>
-            <div className="member-profile__previous-homes-count">
-              {prevCountriesCount > 0 && `+${prevCountriesCount} others`}
+      {hasDetails && (
+        <div className="member-profile__details">
+          {inCurrCitySinceLabel && (
+            <div className="member-profile__detail-group">
+              <div className="member-profile__detail-label">In Madrid since:</div>
+              <div className="member-profile__detail-value">{inCurrCitySinceLabel}</div>
             </div>
-          </div>
+          )}
+          {member.homeArea && (
+            <div className="member-profile__detail-group">
+              <div className="member-profile__detail-label">Near:</div>
+              <div className="member-profile__detail-value">{member.homeArea}</div>
+            </div>
+          )}
+          {prevCountry && (
+            <div className="member-profile__detail-group">
+              <div className="member-profile__detail-label">Previously lived in:</div>
+              <div className="member-profile__detail-value">
+                <div className="member-profile__previous-homes">{prevCountry}</div>
+                <div className="member-profile__previous-homes-count">
+                  {prevCountriesCount > 0 && `+${prevCountriesCount} others`}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
+      )}
       {/* <div className="member-profile__social-links">
         {member.socialLinks.map(link => (
           <a

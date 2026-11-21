@@ -84,7 +84,8 @@ export function IndexPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <a href='#/account-settings-ui'>Account settings ui</a>
       <span>
-        &emsp;<a href='#/account-unsubscribe-digest-ui'>Unsubscribe digest ui</a>
+        &emsp;<a href='#/unsubscribe-digest-ui'>Unsubscribe digest ui</a>
+        &emsp;&emsp;&emsp;<a href='#/unsubscribe-digest-ui-invalid'>(invalid token)</a>
       </span>
     </div>
 

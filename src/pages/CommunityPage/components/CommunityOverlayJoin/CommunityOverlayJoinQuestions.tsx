@@ -28,7 +28,7 @@ export function CommunityOverlayJoinQuestions({
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
   const isSubmitting = joinStatus === 'loading';
-  const isOverlayVisible = isOpen && (hasCompleted || fetchUserQuestionResponsesState === 'complete');
+  const isLoadingQuestions = !hasCompleted && fetchUserQuestionResponsesState !== 'complete';
   const overlayTitle = hasCompleted
     ? 'All done 👍'
     : intent !== AUTH_INTENTS.communityJoin
@@ -106,6 +106,7 @@ export function CommunityOverlayJoinQuestions({
 
   const isSubmitDisabled =
     isSubmitting
+    || isLoadingQuestions
     || questions.some(
       question => question.isRequired && !getResolvedResponse(question.questionId),
     );
@@ -142,7 +143,7 @@ export function CommunityOverlayJoinQuestions({
   };
 
   return (
-    <Overlay isOpen={isOverlayVisible} onClose={onClose} title={overlayTitle}>
+    <Overlay isOpen={isOpen} onClose={onClose} title={overlayTitle}>
       {hasCompleted ? (
         <div className="community-overlay-join__has-completed">
           <p className="community-overlay-join__subtitle">
@@ -168,7 +169,9 @@ export function CommunityOverlayJoinQuestions({
               {`Join ${communityName} to ${getJoinCommunityContextSubtitle(intent)}?`}
             </p>
           )}
-          {questions.map(question => (
+          {isLoadingQuestions ? (
+            <div className="community-overlay-join__loading" />
+          ) : questions.map(question => (
             <div key={question.questionId} className="community-overlay-join__field">
               <label
                 htmlFor={`community-join-${question.questionId}`}

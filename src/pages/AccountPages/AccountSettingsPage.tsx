@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { getPathWithQuery } from '@src/common-libs/helpers';
 import { PageLayout, PageTitle, ToggleSlider } from '@src/components';
 import { getDigestPreference, setDigestPreference } from '@src/data';
+import { isLocalApp } from '@src/helpers/isLocalApp';
 import { useSession } from '@src/providers/SessionProvider';
 import './account-settings.css';
 
@@ -38,19 +39,21 @@ export function AccountSettingsPage() {
               onToggle={handleToggle}
             />
           </div>
-          <div className="account-settings__local">
-            <button
-              type="button"
-              className="account-settings__dummy-send"
-              disabled={isSendingDummy}
-              onClick={handleDummySend}
-            >
-              Send test digest email
-            </button>
-            {dummySendMessage && (
-              <div className="account-settings__dummy-status">{dummySendMessage}</div>
-            )}
-          </div>
+          {isLocalApp() && (
+            <div className="account-settings__local-only">
+              <button
+                type="button"
+                className="account-settings__dummy-send"
+                disabled={isSendingDummy}
+                onClick={handleDummySend}
+              >
+                Send test digest email
+              </button>
+              {dummySendMessage && (
+                <div className="account-settings__dummy-status">{dummySendMessage}</div>
+              )}
+            </div>
+          )}
           {errorMessage && (
             <div className="error-message">{errorMessage}</div>
           )}

@@ -75,6 +75,7 @@ createRoot(document.getElementById('root')!).render(
           {/* part 0.4 - weekly digest */}
           <Route path='/account-settings-ui' element={<AccountSettingsPage />} />
           <Route path='/unsubscribe-digest-ui' element={<UnsubscribeDigestPage />} />
+          <Route path='/unsubscribe-digest-ui-invalid' element={<UnsubscribeDigestPage isInvalid />} />
           {/* part 0.5 - create content */}
           <Route path='/create-event-ui' element={<EventEditPageClient />} />
           <Route path='/edit-event-ui' element={<EventEditPageClient variant="edit" />} />
